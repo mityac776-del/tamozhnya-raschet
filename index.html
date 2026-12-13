@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Таможня.Расчёт — Калькулятор растаможки и пригона авто 2026</title>
+  <meta name="description" content="Точный расчёт растаможки и пригона авто в РФ в 2026 году: единая пошлина ЕТС, утильсбор строго по кВт (порог 117,68 кВт / 160 л.с.), параллельные гибриды, комиссия перевода и каталог проходных авто." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mityac776-del.github.io/tamozhnya-raschet/" />
+  <meta property="og:title" content="Таможня.Расчёт 2026 — Калькулятор растаможки и утильсбора по кВт" />
+  <meta property="og:description" content="Пошлина ЕТС, льготный и коммерческий утильсбор 2026 (лимит 117,68 кВт), спред банковского перевода, сравнение с ценой в РФ и каталог проходных авто." />
+  <meta property="og:image" content="https://mityac776-del.github.io/tamozhnya-raschet/og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F6F6F3" />
+  <link rel="canonical" href="https://mityac776-del.github.io/tamozhnya-raschet/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Таможня.Расчёт — Калькулятор растаможки авто 2026",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, Android",
+    "inLanguage": "ru"
+  }
+  </script>
+  <!-- YANDEX_METRIKA_SLOT: вставьте сюда счётчик Яндекс.Метрики после привязки домена -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Таможня.Расчёт</span>
+        <span class="brand-year">2026</span>
+      </div>
+      <div class="topbar-rates">
+        <div id="ratesStrip" class="rates-inline"></div>
+        <button id="refreshRatesBtn" class="btn-ghost-sm" type="button" title="Обновить курсы ЦБ РФ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>ЦБ РФ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-content">
+    <section class="intro" id="calcTop">
+      <div class="intro-copy">
+        <h1>Калькулятор растаможки и пригона авто</h1>
+        <p>Пошлина ЕТС, утильсбор строго по кВт (порог 117,68 кВт), параллельные гибриды, спред перевода и сравнение с рынком РФ.</p>
+      </div>
+      <div class="presets-bar">
+        <span class="micro-label">Быстрые примеры</span>
+        <div id="presetsGrid" class="presets-row"></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Расчёт стоимости">
+      <!-- Left: Parameters -->
+      <div class="surface form-panel">
+        <div class="block">
+          <div class="field-head">
+            <span class="field-label">Страна покупки</span>
+            <span class="field-meta">подставит валюту и типовую логистику</span>
+          </div>
+          <div class="seg-control cols-4" id="countrySeg" role="group" aria-label="Страна покупки">
+            <button type="button" class="seg-item active" data-country="cn"><span class="iso">CN</span> Китай</button>
+            <button type="button" class="seg-item" data-country="kr"><span class="iso">KR</span> Корея</button>
+            <button type="button" class="seg-item" data-country="jp"><span class="iso">JP</span> Япония</button>
+            <button type="button" class="seg-item" data-country="eu"><span class="iso">EU</span> Европа</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid-2">
+          <div class="block">
+            <label class="field-label" for="carPrice">Стоимость авто по инвойсу</label>
+            <div class="currency-input">
+              <input id="carPrice" type="number" min="100" step="1000" value="118000" inputmode="numeric" />
+              <select id="currency" aria-label="Валюта">
+                <option value="CNY">CNY</option>
+                <option value="KRW">KRW</option>
+                <option value="JPY">JPY</option>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+                <option value="RUB">RUB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="block">
+            <span class="field-label">Возраст автомобиля</span>
+            <div class="seg-control cols-3" id="ageSeg" role="group" aria-label="Возраст">
+              <button type="button" class="seg-item" data-age="new">До 3 лет</button>
+              <button type="button" class="seg-item active" data-age="mid">3–5 лет</button>
+              <button type="button" class="seg-item" data-age="old">5+ лет</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="field-label">Силовая установка</span>
+          <div class="seg-control cols-4" id="fuelSeg" role="group" aria-label="Тип двигателя">
+            <button type="button" class="seg-item active" data-fuel="ice">ДВС</button>
+            <button type="button" class="seg-item" data-fuel="parallel">Парал. гибрид</button>
+            <button type="button" class="seg-item" data-fuel="series">Посл. гибрид</button>
+            <button type="button" class="seg-item" data-fuel="ev">Электро</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="block" id="ccWrap">
+            <label class="field-label" for="engineCc">Объём двигателя, см³</label>
+            <input id="engineCc" type="number" min="500" max="6500" step="100" value="1998" inputmode="numeric" />
+          </div>
+          <div class="block">
+            <div class="field-head">
+              <label class="field-label" for="powerVal" id="powerMainLabel">Мощность двигателя</label>
+              <span class="field-meta" id="hpLimitHint">лимит 117,68 кВт</span>
+            </div>
+            <div class="currency-input">
+              <input id="powerVal" type="number" min="1" max="1500" step="0.1" value="155" inputmode="decimal" />
+              <select id="powerUnit" aria-label="Единица мощности">
+                <option value="hp">л.с.</option>
+                <option value="kw">кВт</option>
+              </select>
+            </div>
+            <div class="field-meta" id="powerConvertHint"></div>
+          </div>
+        </div>
+
+        <!-- Extra electric motor 30-min power field (shown only for Parallel Hybrid!) -->
+        <div class="block hidden" id="hybridElecWrap">
+          <div class="field-head">
+            <label class="field-label" for="elecKw">30-минутная мощность электромотора, кВт</label>
+            <span class="field-meta">ФТС суммирует ДВС + электромотор</span>
+          </div>
+          <input id="elecKw" type="number" min="0" max="400" step="1" value="35" inputmode="decimal" />
+        </div>
+
+        <div class="block">
+          <span class="field-label">Статус ввоза</span>
+          <div class="seg-control cols-2" id="purposeSeg" role="group" aria-label="Статус ввоза">
+            <button type="button" class="seg-item active" data-purpose="personal">Для себя (12 мес. без продажи)</button>
+            <button type="button" class="seg-item" data-purpose="resale">Перепродажа / Юрлицо</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="block">
+          <div class="extras-header">
+            <div>
+              <span class="field-label">Логистика, оформление и перевод</span>
+              <div class="field-meta">Автовоз, СВХ, СБКТС, ЭПТС и банковский спред оплаты инвойса</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="includeExtras" checked />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="grid-4 extras-fields" id="extrasInputs">
+            <div class="sub-field">
+              <label for="bankSpreadPct">Перевод / спред, %</label>
+              <input id="bankSpreadPct" type="number" min="0" max="15" step="0.5" value="3" inputmode="decimal" />
+            </div>
+            <div class="sub-field">
+              <label for="costDelivery">Доставка, ₽</label>
+              <input id="costDelivery" type="number" step="10000" value="220000" inputmode="numeric" />
+            </div>
+            <div class="sub-field">
+              <label for="costBroker">СБКТС / СВХ, ₽</label>
+              <input id="costBroker" type="number" step="5000" value="115000" inputmode="numeric" />
+            </div>
+            <div class="sub-field">
+              <label for="costCommission">Подбор, ₽</label>
+              <input id="costCommission" type="number" step="5000" value="70000" inputmode="numeric" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sticky Receipt / Summary -->
+      <aside class="surface receipt-panel">
+        <div class="receipt-top">
+          <span class="micro-label">Итоговая стоимость в РФ</span>
+          <div id="totalPrice" class="total-figure">0 ₽</div>
+          <div id="totalSub" class="total-caption"></div>
+        </div>
+
+        <div id="utilAlert" class="status-note"></div>
+
+        <div class="composition">
+          <div id="stackBar" class="comp-bar" aria-hidden="true"></div>
+          <div class="comp-legend">
+            <span><i class="sw sw-car"></i>Авто</span>
+            <span><i class="sw sw-duty"></i>Пошлина</span>
+            <span><i class="sw sw-util"></i>Утильсбор</span>
+            <span><i class="sw sw-log"></i>Перевод/Доставка</span>
+          </div>
+        </div>
+
+        <div id="breakdown" class="receipt-rows"></div>
+
+        <!-- Compare vs RF Market -->
+        <div class="rf-compare">
+          <label class="field-meta" for="rfMarketPrice">Сравнить с ценой аналога в РФ (Авито / Авто.ру)</label>
+          <input id="rfMarketPrice" type="number" min="0" step="50000" placeholder="Например, 3 200 000 ₽" inputmode="numeric" />
+          <div id="rfCompareOut" class="rf-compare-out hidden"></div>
+        </div>
+
+        <div class="receipt-actions">
+          <button id="copyBtn" class="btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span id="copyBtnText">Скопировать смету</span>
+          </button>
+          <button id="saveHistoryBtn" class="btn-secondary" type="button">В сравнение</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- YANDEX_RTB_SLOT_1: сюда вставляется нативный блок РСЯ -->
+
+    <!-- Saved Comparisons -->
+    <section id="historySection" class="surface comparison-panel hidden">
+      <div class="section-head">
+        <h2>Сохранённые расчёты</h2>
+        <button id="clearHistoryBtn" class="btn-link" type="button">Очистить список</button>
+      </div>
+      <div id="historyList" class="comparison-grid"></div>
+    </section>
+
+    <!-- Catalog of Eligible <= 117.68 kW Cars (SEO Magnet + Real Utility) -->
+    <section class="surface catalog-panel" id="catalog">
+      <div class="catalog-head">
+        <div>
+          <h2>Проходные авто до 117,68 кВт (160 л.с.) под льготный утиль 2026</h2>
+          <p class="field-meta">Реальные импортные моторы с утильсбором 5 200 ₽ (3–5 лет) — нажмите на строку, чтобы подставить в расчёт</p>
+        </div>
+        <div class="catalog-tools">
+          <div class="seg-control cols-4 compact-seg" id="catFilterSeg">
+            <button type="button" class="seg-item active" data-cat="all">Все</button>
+            <button type="button" class="seg-item" data-cat="cn">CN</button>
+            <button type="button" class="seg-item" data-cat="kr">KR</button>
+            <button type="button" class="seg-item" data-cat="jp">JP</button>
+          </div>
+          <input id="catSearch" class="cat-search" type="search" placeholder="Поиск модели..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cat-table">
+          <thead>
+            <tr>
+              <th>Модель</th>
+              <th>Страна</th>
+              <th>Двигатель</th>
+              <th>Мощность</th>
+              <th>Ориентир цены</th>
+              <th>Под ключ (оценка)</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- YANDEX_RTB_SLOT_2: сюда вставляется второй блок РСЯ -->
+
+    <!-- Rules Reference -->
+    <section class="rules-section">
+      <div class="rule-col">
+        <h3>Единая пошлина и банковский перевод</h3>
+        <p>Для авто 3–5 лет ставка фиксирована по объёму (1,5–3,6 €/см³). В реальном бюджете важно закладывать банковский спред и комиссию за перевод валюты по инвойсу (обычно 2–5% к курсу ЦБ РФ).</p>
+      </div>
+      <div class="rule-col">
+        <h3>Утильсбор 2026: кВт и гибриды</h3>
+        <p>ФТС смотрит мощность <strong>строго в киловаттах</strong> по инвойсу, заводскому сертификату и каталогам: льгота действует ровно <strong>до 117,68 кВт включительно</strong> (58,84 кВт для EV и посл. гибридов). У <strong>параллельных гибридов</strong> суммируется ДВС + 30-мин мощность электромотора, а VAG 1.5 TSI (118 кВт) превышает лимит на 0,32 кВт.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Таможня.Расчёт · Справочный расчёт по ставкам ФТС и ЦБ РФ на 2026 год</span>
+      <span>Итоговая сумма уточняется на дату подачи ПТД</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
