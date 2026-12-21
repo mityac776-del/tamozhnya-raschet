@@ -3,7 +3,7 @@
   "short_name": "Растаможка 2026",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#080d1a",
-  "theme_color": "#0b1020",
+  "background_color": "#f4f5f7",
+  "theme_color": "#f4f5f7",
   "lang": "ru"
 }
