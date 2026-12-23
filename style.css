@@ -2362,25 +2362,24 @@ input[type="number"] {
   white-space: nowrap;
 }
 
-/* 50-Car Architectural Dark Grid */
+/* 50-Car Architectural Dark Grid with 16:10 Editorial Photography */
 .dark-catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .v-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px;
+  padding: 0;
   background: #101217;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--r-sm);
   color: var(--ink-on-dark);
   text-align: left;
+  overflow: hidden;
   cursor: pointer;
   transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
 }
@@ -2393,52 +2392,94 @@ input[type="number"] {
     border-color: rgba(255, 255, 255, 0.24);
     background: #14171D;
   }
+  .v-card:hover .v-card-media img {
+    transform: scale(1.03);
+  }
   .v-card:hover .v-card-go svg {
     transform: translate(2px, -2px);
   }
 }
 
 .v-card.is-comm {
-  border-color: rgba(232, 104, 91, 0.24);
+  border-color: rgba(232, 104, 91, 0.28);
 }
 
-.v-card-top {
+.v-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #171A21;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.v-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 380ms var(--ease-out);
+}
+
+.v-card-media-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 10, 12, 0.62) 0%, rgba(9, 10, 12, 0.04) 38%, rgba(16, 18, 23, 0.14) 72%, #101217 100%);
+  pointer-events: none;
+}
+
+.v-card-overlay-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-
-.v-card-meta-left {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-on-dark-3);
 }
 
 .v-card-iso {
-  padding: 2px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  background: rgba(9, 10, 12, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 3px;
-  color: var(--ink-on-dark-2);
+  color: rgba(244, 243, 239, 0.9);
+  white-space: nowrap;
 }
 
 .v-card-util {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
+  padding: 3px 7px;
+  background: rgba(9, 10, 12, 0.74);
+  border: 1px solid rgba(84, 196, 132, 0.36);
+  border-radius: 3px;
   white-space: nowrap;
   color: var(--ok-dark);
 }
 .v-card-util.is-comm {
+  border-color: rgba(232, 104, 91, 0.42);
   color: var(--warn-dark);
 }
 .v-card-util.is-caution {
+  border-color: rgba(229, 167, 68, 0.42);
   color: var(--caution-dark);
+}
+
+.v-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 14px 18px 18px;
 }
 
 .v-card-name {

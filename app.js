@@ -191,64 +191,64 @@
   // 50 отобранных реальных автомобилей: 46 строго проходных до 117,68 кВт (льготный утиль 5 200 ₽) + 4 показательных выше порога
   const CATALOG_50 = [
     // Корея (KR) — 12 проходных моделей
-    { name: 'Kia Seltos 2.0 (G4NH)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 18500000, cur: 'KRW', rf: 2850000, note: 'Надёжный атмосферник и автомат — один из самых ликвидных вариантов из Кореи.' },
-    { name: 'Hyundai Avante / Elantra 1.6', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 15800000, cur: 'KRW', rf: 2350000, note: 'Малый объём 1.6 л и большой запас до порога кВт — экономичная растаможка.' },
-    { name: 'Kia K3 1.6 (Smartstream)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14500000, cur: 'KRW', rf: 2200000, note: 'Современный корейский C-класс по цене подержанного B-сегмента в РФ.' },
-    { name: 'Hyundai Kona 2.0', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 17900000, cur: 'KRW', rf: 2750000, note: 'Компактный городской кроссовер с ярким дизайном и богатыми комплектациями.' },
-    { name: 'Kia Soul 1.6 (G4FG)', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1591, kw: 90.5, hp: 123, price: 14900000, cur: 'KRW', rf: 2250000, note: 'Просторный салон при компактной длине и классический 6-ступенчатый автомат.' },
-    { name: 'Hyundai Sonata DN8 2.0 (G4NM)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 19800000, cur: 'KRW', rf: 3050000, note: 'Бизнес-седан ровно по верхней границе льготы — проверяйте 117,6 кВт в инвойсе.' },
-    { name: 'Kia K5 DL3 2.0 (CVVL)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 20500000, cur: 'KRW', rf: 3150000, note: 'Популярный фастбэк-седан с версией 160 л.с. ровно на границе 117,68 кВт.' },
-    { name: 'Hyundai Tucson NX4 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 22400000, cur: 'KRW', rf: 3450000, note: 'Полноразмерный семейный кроссовер на классическом 2.0 атмо под льготу.' },
-    { name: 'Kia Sportage NQ5 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 23100000, cur: 'KRW', rf: 3550000, note: 'Актуальное поколение NQ5 с корейским 2.0 мотором без коммерческого утиля.' },
-    { name: 'Hyundai Venue 1.6', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14200000, cur: 'KRW', rf: 2150000, note: 'Высокая посадка, простой мотор 1.6 и минимальная стоимость владения.' },
-    { name: 'Kia Morning / Picanto 1.0', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 998, kw: 55.9, hp: 76, price: 10800000, cur: 'KRW', rf: 1520000, note: 'Минимальная ставка пошлины 1,5 €/см³ благодаря объёму до 1 000 см³.' },
-    { name: 'Hyundai Casper 1.0 Turbo', country: 'kr', body: 'fun', age: 'mid', fuel: 'ice', cc: 998, kw: 73.5, hp: 100, price: 13600000, cur: 'KRW', rf: 1850000, note: 'Харизматичный мини-кроссовер с турбо 1.0 и минимальной пошлиной 1,5 €/см³.' },
+    { slug: 'kia-seltos', name: 'Kia Seltos 2.0 (G4NH)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 18500000, cur: 'KRW', rf: 2850000, note: 'Надёжный атмосферник и автомат — один из самых ликвидных вариантов из Кореи.' },
+    { slug: 'hyundai-elantra', name: 'Hyundai Avante / Elantra 1.6', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 15800000, cur: 'KRW', rf: 2350000, note: 'Малый объём 1.6 л и большой запас до порога кВт — экономичная растаможка.' },
+    { slug: 'kia-k3', name: 'Kia K3 1.6 (Smartstream)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14500000, cur: 'KRW', rf: 2200000, note: 'Современный корейский C-класс по цене подержанного B-сегмента в РФ.' },
+    { slug: 'hyundai-kona', name: 'Hyundai Kona 2.0', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 17900000, cur: 'KRW', rf: 2750000, note: 'Компактный городской кроссовер с ярким дизайном и богатыми комплектациями.' },
+    { slug: 'kia-soul', name: 'Kia Soul 1.6 (G4FG)', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1591, kw: 90.5, hp: 123, price: 14900000, cur: 'KRW', rf: 2250000, note: 'Просторный салон при компактной длине и классический 6-ступенчатый автомат.' },
+    { slug: 'hyundai-sonata', name: 'Hyundai Sonata DN8 2.0 (G4NM)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 19800000, cur: 'KRW', rf: 3050000, note: 'Бизнес-седан ровно по верхней границе льготы — проверяйте 117,6 кВт в инвойсе.' },
+    { slug: 'kia-k5', name: 'Kia K5 DL3 2.0 (CVVL)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 20500000, cur: 'KRW', rf: 3150000, note: 'Популярный фастбэк-седан с версией 160 л.с. ровно на границе 117,68 кВт.' },
+    { slug: 'hyundai-tucson', name: 'Hyundai Tucson NX4 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 22400000, cur: 'KRW', rf: 3450000, note: 'Полноразмерный семейный кроссовер на классическом 2.0 атмо под льготу.' },
+    { slug: 'kia-sportage', name: 'Kia Sportage NQ5 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 23100000, cur: 'KRW', rf: 3550000, note: 'Актуальное поколение NQ5 с корейским 2.0 мотором без коммерческого утиля.' },
+    { slug: 'hyundai-venue', name: 'Hyundai Venue 1.6', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14200000, cur: 'KRW', rf: 2150000, note: 'Высокая посадка, простой мотор 1.6 и минимальная стоимость владения.' },
+    { slug: 'kia-morning', name: 'Kia Morning / Picanto 1.0', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 998, kw: 55.9, hp: 76, price: 10800000, cur: 'KRW', rf: 1520000, note: 'Минимальная ставка пошлины 1,5 €/см³ благодаря объёму до 1 000 см³.' },
+    { slug: 'hyundai-casper', name: 'Hyundai Casper 1.0 Turbo', country: 'kr', body: 'fun', age: 'mid', fuel: 'ice', cc: 998, kw: 73.5, hp: 100, price: 13600000, cur: 'KRW', rf: 1850000, note: 'Харизматичный мини-кроссовер с турбо 1.0 и минимальной пошлиной 1,5 €/см³.' },
 
     // Китай (CN) — 12 проходных моделей
-    { name: 'Mazda CX-5 2.0 (SkyActiv CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 114.0, hp: 155, price: 118000, cur: 'CNY', rf: 3150000, note: 'Японская инженерия, чистые 114 кВт и отличная управляемость.' },
-    { name: 'Mazda 3 Axela 2.0 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 89000, cur: 'CNY', rf: 2550000, note: 'Один из самых красивых седанов C-класса с атмосферным 2.0 и АКПП.' },
-    { name: 'Mazda CX-30 2.0 (CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 94000, cur: 'CNY', rf: 2680000, note: 'Компактный кроссовер с премиальным интерьером и 116 кВт под льготу.' },
-    { name: 'Toyota Corolla 1.5 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1490, kw: 89.0, hp: 121, price: 78000, cur: 'CNY', rf: 2250000, note: 'Пошлина 1,7 €/см³ за счёт объёма до 1,5 л и проверенная надёжность Toyota.' },
-    { name: 'Skoda Karoq 1.4 TSI (110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 96000, cur: 'CNY', rf: 2650000, note: 'Мотор EA211 1.4 TSI (110 кВт) идеально проходит и по объёму, и по мощности.' },
-    { name: 'Audi A3L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 132000, cur: 'CNY', rf: 3150000, note: 'Удлинённый седан Audi из Китая: пошлина 1,7 €/см³ и утиль 5 200 ₽.' },
-    { name: 'Audi Q2L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 124000, cur: 'CNY', rf: 2980000, note: 'Компактный премиальный кроссовер с низким таможенным сбором.' },
-    { name: 'Audi Q3 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 146000, cur: 'CNY', rf: 3450000, note: 'Полноценный кроссовер Audi в бюджете массовых моделей РФ.' },
-    { name: 'VW T-Roc / Tharu 1.4 TSI', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 104000, cur: 'CNY', rf: 2780000, note: 'Европейская платформа MQB и проверенная связка 1.4 TSI + DSG.' },
-    { name: 'VW Bora / Lavida 1.5 (атмо)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 83.0, hp: 113, price: 74000, cur: 'CNY', rf: 2150000, note: 'Простой атмосферник 1.5 + классический автомат Aisin.' },
-    { name: 'Geely Coolray / Binyue 1.5 (атмо)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 93.0, hp: 126, price: 68000, cur: 'CNY', rf: 2050000, note: 'Один из самых бюджетных современных кроссоверов под ключ.' },
-    { name: 'Honda Civic 180 Turbo (95 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 95.0, hp: 129, price: 98000, cur: 'CNY', rf: 2650000, note: 'Версия 180 Turbo (95 кВт) проходит по льготе в отличие от 240 Turbo.' },
+    { slug: 'mazda-cx5', name: 'Mazda CX-5 2.0 (SkyActiv CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 114.0, hp: 155, price: 118000, cur: 'CNY', rf: 3150000, note: 'Японская инженерия, чистые 114 кВт и отличная управляемость.' },
+    { slug: 'mazda-3', name: 'Mazda 3 Axela 2.0 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 89000, cur: 'CNY', rf: 2550000, note: 'Один из самых красивых седанов C-класса с атмосферным 2.0 и АКПП.' },
+    { slug: 'mazda-cx30', name: 'Mazda CX-30 2.0 (CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 94000, cur: 'CNY', rf: 2680000, note: 'Компактный кроссовер с премиальным интерьером и 116 кВт под льготу.' },
+    { slug: 'toyota-corolla', name: 'Toyota Corolla 1.5 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1490, kw: 89.0, hp: 121, price: 78000, cur: 'CNY', rf: 2250000, note: 'Пошлина 1,7 €/см³ за счёт объёма до 1,5 л и проверенная надёжность Toyota.' },
+    { slug: 'skoda-karoq', name: 'Skoda Karoq 1.4 TSI (110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 96000, cur: 'CNY', rf: 2650000, note: 'Мотор EA211 1.4 TSI (110 кВт) идеально проходит и по объёму, и по мощности.' },
+    { slug: 'audi-a3l', name: 'Audi A3L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 132000, cur: 'CNY', rf: 3150000, note: 'Удлинённый седан Audi из Китая: пошлина 1,7 €/см³ и утиль 5 200 ₽.' },
+    { slug: 'audi-q2l', name: 'Audi Q2L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 124000, cur: 'CNY', rf: 2980000, note: 'Компактный премиальный кроссовер с низким таможенным сбором.' },
+    { slug: 'audi-q3', name: 'Audi Q3 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 146000, cur: 'CNY', rf: 3450000, note: 'Полноценный кроссовер Audi в бюджете массовых моделей РФ.' },
+    { slug: 'vw-troc', name: 'VW T-Roc / Tharu 1.4 TSI', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 104000, cur: 'CNY', rf: 2780000, note: 'Европейская платформа MQB и проверенная связка 1.4 TSI + DSG.' },
+    { slug: 'vw-lavida', name: 'VW Bora / Lavida 1.5 (атмо)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 83.0, hp: 113, price: 74000, cur: 'CNY', rf: 2150000, note: 'Простой атмосферник 1.5 + классический автомат Aisin.' },
+    { slug: 'geely-coolray', name: 'Geely Coolray / Binyue 1.5 (атмо)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 93.0, hp: 126, price: 68000, cur: 'CNY', rf: 2050000, note: 'Один из самых бюджетных современных кроссоверов под ключ.' },
+    { slug: 'honda-civic', name: 'Honda Civic 180 Turbo (95 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 95.0, hp: 129, price: 98000, cur: 'CNY', rf: 2650000, note: 'Версия 180 Turbo (95 кВт) проходит по льготе в отличие от 240 Turbo.' },
 
     // Япония (JP) — 14 проходных моделей (включая родстер, рамный 4×4, хот-хэтч и минивэны)
-    { name: 'Mazda MX-5 Roadster 1.5 (ND)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1496, kw: 97.0, hp: 132, price: 2250000, cur: 'JPY', rf: 2850000, note: 'Настоящий заднеприводный родстер с пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
-    { name: 'Suzuki Jimny Sierra 1.5 AWD (JB74)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1462, kw: 75.0, hp: 102, price: 2150000, cur: 'JPY', rf: 2750000, note: 'Культовый рамный внедорожник с понижайкой и минимальной пошлиной 1.5 л.' },
-    { name: 'Suzuki Swift Sport 1.4 Turbo (ZC33S)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1373, kw: 103.0, hp: 140, price: 1750000, cur: 'JPY', rf: 2350000, note: 'Вес меньше тонны и 140 турбосил — лучший бюджетный хот-хэтч под льготу.' },
-    { name: 'Honda Stepwgn 1.5 Turbo (RP/RP6)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 110.3, hp: 150, price: 2450000, cur: 'JPY', rf: 2950000, note: 'Эталонный семейный минивэн с дверью Waku-Waku и турбомотором 1.5.' },
-    { name: 'Honda Freed 1.5 (L15B)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 95.0, hp: 129, price: 1650000, cur: 'JPY', rf: 2150000, note: 'Компактвэн на 6–7 мест с ровным полом и сдвижными дверями.' },
-    { name: 'Honda Vezel 1.5 (RU1 / RV3)', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1950000, cur: 'JPY', rf: 2450000, note: 'Японский бестселлер с трансформируемым салоном Magic Seats.' },
-    { name: 'Honda Fit 1.5 (GR1)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1250000, cur: 'JPY', rf: 1750000, note: 'Свежее поколение GR1: минимальный расход и просторнее многих кроссоверов.' },
-    { name: 'Toyota Yaris Cross 1.5', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1850000, cur: 'JPY', rf: 2350000, note: 'Компактный городской кроссовер Toyota на новой платформе TNGA-B.' },
-    { name: 'Subaru Impreza 1.6 AWD', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1599, kw: 85.0, hp: 115, price: 1420000, cur: 'JPY', rf: 1980000, note: 'Симметричный полный привод и комплекс безопасности EyeSight.' },
-    { name: 'Toyota C-HR 1.2 Turbo AWD', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1197, kw: 85.0, hp: 116, price: 1680000, cur: 'JPY', rf: 2250000, note: 'Яркий купе-кроссовер с полным приводом и пошлиной до 1,5 л.' },
-    { name: 'Toyota Corolla Touring 1.8 (атмо)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1797, kw: 103.0, hp: 140, price: 1720000, cur: 'JPY', rf: 2350000, note: 'Практичный универсал с низким центром тяжести и большим багажником.' },
-    { name: 'Toyota Sienta 1.5', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1580000, cur: 'JPY', rf: 2050000, note: 'Уютный городской 7-местный компактвэн с электроприводом дверей.' },
-    { name: 'Toyota Voxy / Noah 2.0 (3ZR)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1986, kw: 112.0, hp: 152, price: 2650000, cur: 'JPY', rf: 3350000, note: 'Полноразмерный японский минивэн с надёжным 2.0 мотором до 117 кВт.' },
-    { name: 'Mitsubishi Delica Mini 0.66T AWD', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 658, kw: 47.0, hp: 64, price: 1380000, cur: 'JPY', rf: 1720000, note: 'Кей-кар с брутальным образом Delica, полным приводом и пошлиной 1,5 €/см³.' },
+    { slug: 'mazda-mx5', name: 'Mazda MX-5 Roadster 1.5 (ND)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1496, kw: 97.0, hp: 132, price: 2250000, cur: 'JPY', rf: 2850000, note: 'Настоящий заднеприводный родстер с пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
+    { slug: 'suzuki-jimny', name: 'Suzuki Jimny Sierra 1.5 AWD (JB74)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1462, kw: 75.0, hp: 102, price: 2150000, cur: 'JPY', rf: 2750000, note: 'Культовый рамный внедорожник с понижайкой и минимальной пошлиной 1.5 л.' },
+    { slug: 'suzuki-swift-sport', name: 'Suzuki Swift Sport 1.4 Turbo (ZC33S)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1373, kw: 103.0, hp: 140, price: 1750000, cur: 'JPY', rf: 2350000, note: 'Вес меньше тонны и 140 турбосил — лучший бюджетный хот-хэтч под льготу.' },
+    { slug: 'honda-stepwgn', name: 'Honda Stepwgn 1.5 Turbo (RP/RP6)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 110.3, hp: 150, price: 2450000, cur: 'JPY', rf: 2950000, note: 'Эталонный семейный минивэн с дверью Waku-Waku и турбомотором 1.5.' },
+    { slug: 'honda-freed', name: 'Honda Freed 1.5 (L15B)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 95.0, hp: 129, price: 1650000, cur: 'JPY', rf: 2150000, note: 'Компактвэн на 6–7 мест с ровным полом и сдвижными дверями.' },
+    { slug: 'honda-vezel', name: 'Honda Vezel 1.5 (RU1 / RV3)', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1950000, cur: 'JPY', rf: 2450000, note: 'Японский бестселлер с трансформируемым салоном Magic Seats.' },
+    { slug: 'honda-fit', name: 'Honda Fit 1.5 (GR1)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1250000, cur: 'JPY', rf: 1750000, note: 'Свежее поколение GR1: минимальный расход и просторнее многих кроссоверов.' },
+    { slug: 'toyota-yaris-cross', name: 'Toyota Yaris Cross 1.5', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1850000, cur: 'JPY', rf: 2350000, note: 'Компактный городской кроссовер Toyota на новой платформе TNGA-B.' },
+    { slug: 'subaru-impreza', name: 'Subaru Impreza 1.6 AWD', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1599, kw: 85.0, hp: 115, price: 1420000, cur: 'JPY', rf: 1980000, note: 'Симметричный полный привод и комплекс безопасности EyeSight.' },
+    { slug: 'toyota-chr', name: 'Toyota C-HR 1.2 Turbo AWD', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1197, kw: 85.0, hp: 116, price: 1680000, cur: 'JPY', rf: 2250000, note: 'Яркий купе-кроссовер с полным приводом и пошлиной до 1,5 л.' },
+    { slug: 'toyota-corolla-touring', name: 'Toyota Corolla Touring 1.8 (атмо)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1797, kw: 103.0, hp: 140, price: 1720000, cur: 'JPY', rf: 2350000, note: 'Практичный универсал с низким центром тяжести и большим багажником.' },
+    { slug: 'toyota-sienta', name: 'Toyota Sienta 1.5', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1580000, cur: 'JPY', rf: 2050000, note: 'Уютный городской 7-местный компактвэн с электроприводом дверей.' },
+    { slug: 'toyota-voxy', name: 'Toyota Voxy / Noah 2.0 (3ZR)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1986, kw: 112.0, hp: 152, price: 2650000, cur: 'JPY', rf: 3350000, note: 'Полноразмерный японский минивэн с надёжным 2.0 мотором до 117 кВт.' },
+    { slug: 'mitsubishi-delica-mini', name: 'Mitsubishi Delica Mini 0.66T AWD', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 658, kw: 47.0, hp: 64, price: 1380000, cur: 'JPY', rf: 1720000, note: 'Кей-кар с брутальным образом Delica, полным приводом и пошлиной 1,5 €/см³.' },
 
     // Европа (EU) — 8 премиальных и драйверских проходных моделей ≤ 117,68 кВт
-    { name: 'BMW 118i (F40, 1.5T 103 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1499, kw: 103.0, hp: 140, price: 19800, cur: 'EUR', rf: 3450000, note: 'Настоящий европейский BMW с объёмом 1 499 см³ (1,7 €/см³) и льготным утилем.' },
-    { name: 'BMW X1 sDrive18i (1.5T 100 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 22500, cur: 'EUR', rf: 3850000, note: 'Премиальный компактный кроссовер BMW с пошлиной 1,7 €/см³.' },
-    { name: 'Mercedes-Benz A 180 (W177, 100 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 20900, cur: 'EUR', rf: 3650000, note: 'Цифровой кокпит MBUX, 1,33 турбо и чистая льгота по утильсбору.' },
-    { name: 'Mercedes-Benz CLA 180 (C118, 100 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 23800, cur: 'EUR', rf: 4100000, note: 'Безрамочный купе-седан с минимальной пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
-    { name: 'MINI Cooper 1.5 Turbo (F56, 100 кВт)', country: 'eu', body: 'fun', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 18400, cur: 'EUR', rf: 3200000, note: 'Картинговая рулёжка, мотор BMW B38 1.5T и проходные 100 кВт.' },
-    { name: 'Volvo XC40 T3 (1.5T 115 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1477, kw: 115.0, hp: 156, price: 23200, cur: 'EUR', rf: 3950000, note: 'Шведский дизайн и безопасность: 1 477 см³ и 115 кВт строго в лимите.' },
-    { name: 'VW Golf 8 1.5 TSI (110 кВт EU)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18900, cur: 'EUR', rf: 3350000, note: 'Европейская прошивка 110 кВт — в отличие от китайской 118 кВт проходит по льготе.' },
-    { name: 'Skoda Octavia A8 1.5 TSI (110 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18500, cur: 'EUR', rf: 3250000, note: 'Огромный лифтбек с пошлиной 1,7 €/см³ и 110 кВт без коммерческого утиля.' },
+    { slug: 'bmw-118i', name: 'BMW 118i (F40, 1.5T 103 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1499, kw: 103.0, hp: 140, price: 19800, cur: 'EUR', rf: 3450000, note: 'Настоящий европейский BMW с объёмом 1 499 см³ (1,7 €/см³) и льготным утилем.' },
+    { slug: 'bmw-x1', name: 'BMW X1 sDrive18i (1.5T 100 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 22500, cur: 'EUR', rf: 3850000, note: 'Премиальный компактный кроссовер BMW с пошлиной 1,7 €/см³.' },
+    { slug: 'mercedes-a180', name: 'Mercedes-Benz A 180 (W177, 100 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 20900, cur: 'EUR', rf: 3650000, note: 'Цифровой кокпит MBUX, 1,33 турбо и чистая льгота по утильсбору.' },
+    { slug: 'mercedes-cla180', name: 'Mercedes-Benz CLA 180 (C118, 100 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 23800, cur: 'EUR', rf: 4100000, note: 'Безрамочный купе-седан с минимальной пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
+    { slug: 'mini-cooper', name: 'MINI Cooper 1.5 Turbo (F56, 100 кВт)', country: 'eu', body: 'fun', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 18400, cur: 'EUR', rf: 3200000, note: 'Картинговая рулёжка, мотор BMW B38 1.5T и проходные 100 кВт.' },
+    { slug: 'volvo-xc40', name: 'Volvo XC40 T3 (1.5T 115 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1477, kw: 115.0, hp: 156, price: 23200, cur: 'EUR', rf: 3950000, note: 'Шведский дизайн и безопасность: 1 477 см³ и 115 кВт строго в лимите.' },
+    { slug: 'vw-golf8', name: 'VW Golf 8 1.5 TSI (110 кВт EU)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18900, cur: 'EUR', rf: 3350000, note: 'Европейская прошивка 110 кВт — в отличие от китайской 118 кВт проходит по льготе.' },
+    { slug: 'skoda-octavia', name: 'Skoda Octavia A8 1.5 TSI (110 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18500, cur: 'EUR', rf: 3250000, note: 'Огромный лифтбек с пошлиной 1,7 €/см³ и 110 кВт без коммерческого утиля.' },
 
     // 4 показательных модели выше порога 117,68 кВт / 58,84 кВт (для наглядного сравнения!)
-    { name: 'VW 1.5 TSI (CN, 118 кВт — ловушка)', country: 'cn', body: 'hatch', age: 'new', fuel: 'ice', cc: 1498, kw: 118.0, hp: 160.4, price: 128000, cur: 'CNY', rf: 3250000, note: 'Превышает порог на 0,32 кВт — вместо 3 400 ₽ начисляется коммерческий утиль 900 000 ₽.' },
-    { name: 'Toyota RAV4 2.0 (CN, 171 л.с.)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1987, kw: 125.8, hp: 171, price: 138000, cur: 'CNY', rf: 3650000, note: 'Пример кроссовера выше лимита: коммерческий утильсбор добавляет ~1,49 млн ₽.' },
-    { name: 'BMW 320i (G20, 2.0T 135 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 135.0, hp: 184, price: 27500, cur: 'EUR', rf: 5400000, note: 'Заднеприводная «тройка» выше порога 117,68 кВт — сравните бюджет с 118i и CLA 180.' },
-    { name: 'Zeekr 001 EV (272 л.с.)', country: 'cn', body: 'fun', age: 'new', fuel: 'ev', cc: 0, kw: 200.1, hp: 272, price: 225000, cur: 'CNY', rf: 6100000, note: 'Электромобиль свыше 58,84 кВт: пошлина 15% + акциз + НДС 20% + коммерческий утиль.' }
+    { slug: 'vw-15tsi-cn', name: 'VW 1.5 TSI (CN, 118 кВт — ловушка)', country: 'cn', body: 'hatch', age: 'new', fuel: 'ice', cc: 1498, kw: 118.0, hp: 160.4, price: 128000, cur: 'CNY', rf: 3250000, note: 'Превышает порог на 0,32 кВт — вместо 3 400 ₽ начисляется коммерческий утиль 900 000 ₽.' },
+    { slug: 'toyota-rav4', name: 'Toyota RAV4 2.0 (CN, 171 л.с.)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1987, kw: 125.8, hp: 171, price: 138000, cur: 'CNY', rf: 3650000, note: 'Пример кроссовера выше лимита: коммерческий утильсбор добавляет ~1,49 млн ₽.' },
+    { slug: 'bmw-320i', name: 'BMW 320i (G20, 2.0T 135 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 135.0, hp: 184, price: 27500, cur: 'EUR', rf: 5400000, note: 'Заднеприводная «тройка» выше порога 117,68 кВт — сравните бюджет с 118i и CLA 180.' },
+    { slug: 'zeekr-001', name: 'Zeekr 001 EV (272 л.с.)', country: 'cn', body: 'fun', age: 'new', fuel: 'ev', cc: 0, kw: 200.1, hp: 272, price: 225000, cur: 'CNY', rf: 6100000, note: 'Электромобиль свыше 58,84 кВт: пошлина 15% + акциз + НДС 20% + коммерческий утиль.' }
   ];
 
   const state = {
@@ -1482,39 +1482,49 @@
         : `Выше РФ на ~${rubCompact(Math.abs(savings))}`;
 
       card.innerHTML = `
-        <div>
-          <div class="v-card-top">
-            <div class="v-card-meta-left">
-              <span class="v-card-iso">${item.country.toUpperCase()}</span>
-              <span>${BODY_LABELS[item.body] || ''}</span>
-              <span>· ${AGE_LABELS[item.age]}</span>
-            </div>
+        <div class="v-card-media">
+          <img
+            src="assets/catalog/${item.slug}.webp"
+            width="640"
+            height="400"
+            alt="${item.name}"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="v-card-media-scrim" aria-hidden="true"></div>
+          <div class="v-card-overlay-top">
+            <span class="v-card-iso">${item.country.toUpperCase()} · ${BODY_LABELS[item.body] || ''}</span>
             <span class="v-card-util ${fillClass}">${utilLabel}</span>
           </div>
-          <h3 class="v-card-name">${item.name}</h3>
-          <p class="v-card-note">${item.note}</p>
         </div>
 
-        <div class="v-kw-meter">
-          <div class="v-kw-row">
-            <span>${ccLabel}</span>
-            <span><strong>${item.kw.toFixed(1)} кВт</strong> · ${Math.round(item.hp)} л.с.</span>
+        <div class="v-card-content">
+          <div>
+            <h3 class="v-card-name">${item.name}</h3>
+            <p class="v-card-note">${item.note}</p>
           </div>
-          <div class="v-kw-track" aria-hidden="true">
-            <span class="v-kw-fill ${fillClass}" style="width:${pct.toFixed(1)}%"></span>
-          </div>
-        </div>
 
-        <div class="v-card-bottom">
-          <div class="v-card-price-block">
-            <span class="v-card-invoice">${item.price.toLocaleString('ru-RU')} ${item.cur}</span>
-            <span class="v-card-total">~${rub(est.total)}</span>
-            <span class="v-card-savings ${savings < 0 ? 'is-loss' : ''}">${savText}</span>
+          <div class="v-kw-meter">
+            <div class="v-kw-row">
+              <span>${ccLabel} · ${AGE_LABELS[item.age]}</span>
+              <span><strong>${item.kw.toFixed(1)} кВт</strong> · ${Math.round(item.hp)} л.с.</span>
+            </div>
+            <div class="v-kw-track" aria-hidden="true">
+              <span class="v-kw-fill ${fillClass}" style="width:${pct.toFixed(1)}%"></span>
+            </div>
           </div>
-          <span class="v-card-go">
-            <span>В расчёт</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </span>
+
+          <div class="v-card-bottom">
+            <div class="v-card-price-block">
+              <span class="v-card-invoice">${item.price.toLocaleString('ru-RU')} ${item.cur}</span>
+              <span class="v-card-total">~${rub(est.total)}</span>
+              <span class="v-card-savings ${savings < 0 ? 'is-loss' : ''}">${savText}</span>
+            </div>
+            <span class="v-card-go">
+              <span>В расчёт</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </div>
         </div>
       `;
 
