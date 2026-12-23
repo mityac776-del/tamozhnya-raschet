@@ -54,12 +54,9 @@
       tag: 'Льгота 5 200 ₽',
       comm: false,
       accent: '#B8322A',
-      img1600: 'assets/cars/cx5-1600.webp',
-      img900: 'assets/cars/cx5-900.webp',
-      alt: 'Красная Mazda CX-5 у горного озера на рассвете',
-      sceneLoc: 'КИТАЙ · ГОРНОЕ ОЗЕРО',
-      sceneEyebrow: 'Проходной атмосферник · льготный утиль',
-      sceneNote: '114,0 кВт — укладывается в порог ФТС 117,68 кВт с запасом. Утильсбор 5 200 ₽ вместо 1,49 млн ₽.'
+      img1600: 'assets/studio/cx5-s1-studio.webp',
+      img900: 'assets/studio/cx5-s1-studio.webp',
+      alt: 'Красная Mazda CX-5 2.0 на чёрном студийном фоне'
     },
     {
       id: 'seltos',
@@ -78,12 +75,9 @@
       tag: 'Льгота 5 200 ₽',
       comm: false,
       accent: '#C87941',
-      img1600: 'assets/cars/seltos-1600.webp',
-      img900: 'assets/cars/seltos-900.webp',
-      alt: 'Тёмно-синяя Kia Seltos на прибрежной дороге в закатном свете',
-      sceneLoc: 'КОРЕЯ · ПРИБРЕЖНОЕ ШОССЕ',
-      sceneEyebrow: 'Корейский бестселлер · чистая льгота',
-      sceneNote: '109,6 кВт (149 л.с.) на внутреннем рынке Кореи — одна из самых предсказуемых моделей по растаможке в 2026 году.'
+      img1600: 'assets/studio/seltos-s1-studio.webp',
+      img900: 'assets/studio/seltos-s1-studio.webp',
+      alt: 'Тёмно-синяя Kia Seltos 2.0 на чёрном студийном фоне'
     },
     {
       id: 'rav4',
@@ -104,10 +98,7 @@
       accent: '#5E8FA3',
       img1600: 'assets/cars/rav4-1600.webp',
       img900: 'assets/cars/rav4-900.webp',
-      alt: 'Графитовая Toyota RAV4 на влажном горном перевале',
-      sceneLoc: 'КИТАЙ · ГОРНЫЙ ПЕРЕВАЛ',
-      sceneEyebrow: 'Выше порога 117,68 кВт · коммерческий утиль',
-      sceneNote: '171 л.с. (125,8 кВт) превышает лимит ФТС: к пошлине добавляется коммерческий утильсбор почти 1,5 млн ₽.'
+      alt: 'Графитовая Toyota RAV4 2.0'
     },
     {
       id: 'zeekr',
@@ -126,12 +117,9 @@
       tag: 'Электро · НДС 20%',
       comm: true,
       accent: '#B5BBC4',
-      img1600: 'assets/cars/zeekr-1600.webp',
-      img900: 'assets/cars/zeekr-900.webp',
-      alt: 'Белый Zeekr 001 возле минималистичной бетонной архитектуры',
-      sceneLoc: 'КИТАЙ · АРХИТЕКТУРА',
-      sceneEyebrow: 'Электромобиль · пошлина 15% + акциз + НДС 20%',
-      sceneNote: 'Для электрокаров свыше 58,84 кВт (80 л.с.) расчёт идёт по полной ставке: пошлина, акциз по мощности, НДС и коммерческий утиль.'
+      img1600: 'assets/studio/zeekr-s1-studio.webp',
+      img900: 'assets/studio/zeekr-s1-studio.webp',
+      alt: 'Белый Zeekr 001 EV на тёмном фоне'
     },
     {
       id: 'vag15',
@@ -177,8 +165,138 @@
     }
   ];
 
-  // 4 signature film scenes for the pinned Scroll Experience
-  const CINEMA_SCENES = CAR_PRESETS.slice(0, 4);
+  // 3 flagship cars × 3 slides each = 9 horizontal-glide slides on vertical scroll
+  const CINEMA_STORY = [
+    // CAR 0: Mazda CX-5 2.0 (CN)
+    {
+      carIdx: 0, subIdx: 0, presetId: 'cx5',
+      img: 'assets/studio/cx5-s1-studio.webp',
+      alt: 'Mazda CX-5 2.0 — экстерьер и оптика',
+      tag: 'КИТАЙ · СЛАЙД 1 ИЗ 3 · ЭКСТЕРЬЕР',
+      heading: 'Kodo-дизайн и матричная LED-оптика',
+      note: 'Проходной атмосферный 2.0 мощностью 114,0 кВт — укладывается в порог ФТС 117,68 кВт с запасом.',
+      features: [
+        'Адаптивные матричные LED-фары с омывателем',
+        'Фирменная окраска Soul Red Crystal и 19" диски',
+        'Дорожный просвет 200 мм и шумоизоляция двойными стёклами',
+        'Льготный утилизационный сбор 5 200 ₽ вместо 1,49 млн ₽'
+      ]
+    },
+    {
+      carIdx: 0, subIdx: 1, presetId: 'cx5',
+      img: 'assets/studio/cx5-s2-cockpit.webp',
+      alt: 'Mazda CX-5 2.0 — открываем двери: салон и кокпит',
+      tag: 'КИТАЙ · СЛАЙД 2 ИЗ 3 · САЛОН',
+      heading: 'Открываем двери: салон и эргономика водителя',
+      note: 'Водительский кокпит собран вокруг классических тактильных регуляторов и натуральной кожи Nappa.',
+      features: [
+        'Кожа Nappa с прострочкой, электропривод и память кресел',
+        'Проекционный дисплей HUD прямо на лобовое стекло',
+        'Аудиосистема Bose (10 динамиков) и бесключевой доступ',
+        'Подогрев передних и задних сидений, руля и зоны дворников'
+      ]
+    },
+    {
+      carIdx: 0, subIdx: 2, presetId: 'cx5',
+      img: 'assets/studio/cx5-s3-road.webp',
+      alt: 'Mazda CX-5 2.0 — двигатель и ассистенты на трассе',
+      tag: 'КИТАЙ · СЛАЙД 3 ИЗ 3 · ТЕХНОЛОГИИ',
+      heading: 'Атмосферник SkyActiv-G 2.0 и классический 6-АКПП',
+      note: 'Ресурсная связка без турбины и робота — предсказуемое обслуживание и высокая ликвидность в РФ.',
+      features: [
+        'Двигатель 1 998 см³ (155 л.с. / 114,0 кВт) и 6-ступенчатый автомат',
+        'Адаптивный круиз-контроль MRCC и удержание в полосе',
+        'Контроль слепых зон BSM и камеры кругового обзора 360°',
+        'Перенесите модель в калькулятор одним нажатием справа'
+      ]
+    },
+    // CAR 1: Kia Seltos 2.0 (KR)
+    {
+      carIdx: 1, subIdx: 0, presetId: 'seltos',
+      img: 'assets/studio/seltos-s1-studio.webp',
+      alt: 'Kia Seltos 2.0 — экстерьер и LED Star-Map',
+      tag: 'КОРЕЯ · СЛАЙД 1 ИЗ 3 · ЭКСТЕРЬЕР',
+      heading: 'Светодиодная подпись Star-Map и корейская сборка',
+      note: '109,6 кВт (149 л.с.) на внутреннем рынке Кореи — 8 кВт чистого запаса до лимита ФТС.',
+      features: [
+        'Обновлённая светодиодная оптика Star-Map и решётка Tiger Nose',
+        'Двухцветные 18" литые диски и заводская тонировка',
+        'Чистая история страховых выплат и техосмотров в Корее',
+        'Льготный утильсбор 5 200 ₽ при ввозе для личного пользования'
+      ]
+    },
+    {
+      carIdx: 1, subIdx: 1, presetId: 'seltos',
+      img: 'assets/studio/seltos-s2-interior.webp',
+      alt: 'Kia Seltos 2.0 — открываем двери: салон и мультимедиа',
+      tag: 'КОРЕЯ · СЛАЙД 2 ИЗ 3 · САЛОН',
+      heading: 'Открываем двери: салон и зимний комфорт',
+      note: 'Корейские версии Seltos богаче дилерских комплектаций РФ за счёт вентиляции кресел и ассистентов.',
+      features: [
+        'Вентиляция и подогрев передних кресел, подогрев руля',
+        'Широкоформатная мультимедиа с CarPlay / Android Auto',
+        'Камеры 360°, автопарковка и дистанционный запуск с ключа',
+        'Просторный второй ряд с регулировкой наклона спинки'
+      ]
+    },
+    {
+      carIdx: 1, subIdx: 2, presetId: 'seltos',
+      img: 'assets/studio/seltos-s3-road.webp',
+      alt: 'Kia Seltos 2.0 — мотор 2.0 G4NH и Drive Wise',
+      tag: 'КОРЕЯ · СЛАЙД 3 ИЗ 3 · ТЕХНОЛОГИИ',
+      heading: 'Проверенный 2.0 G4NH и пакет Drive Wise',
+      note: 'Один из самых выгодных проходных кроссоверов 3–5 лет по соотношению цены и оснащения.',
+      features: [
+        'Атмосферный 1 999 см³ (149 л.с. / 109,6 кВт) + плавный IVT',
+        'Ассистент предотвращения столкновений FCA и контроль полосы',
+        'Электропривод крышки багажника и беспроводная зарядка',
+        'Бюджет под ключ ниже аналогов на рынке РФ'
+      ]
+    },
+    // CAR 2: Zeekr 001 EV (CN)
+    {
+      carIdx: 2, subIdx: 0, presetId: 'zeekr',
+      img: 'assets/studio/zeekr-s1-studio.webp',
+      alt: 'Zeekr 001 EV — экстерьер Shooting Brake',
+      tag: 'КИТАЙ · СЛАЙД 1 ИЗ 3 · ЭКСТЕРЬЕР',
+      heading: 'Электрический Shooting Brake на платформе SEA',
+      note: 'Показательный пример расчёта электромобиля: пошлина 15%, акциз, НДС 20% и коммерческий утиль.',
+      features: [
+        'Безрамочные двери с электроприводом и автодоводчиками',
+        'Пневмоподвеска с изменением клиренса 117–200 мм',
+        'Запас хода до 741 км (CLTC) и быстрая зарядка 800V',
+        'Коэффициент аэродинамики Cd 0.23 и 21" кованые колёса'
+      ]
+    },
+    {
+      carIdx: 2, subIdx: 1, presetId: 'zeekr',
+      img: 'assets/studio/zeekr-s2-interior.webp',
+      alt: 'Zeekr 001 EV — открываем безрамочные двери: кокпит',
+      tag: 'КИТАЙ · СЛАЙД 2 ИЗ 3 · САЛОН',
+      heading: 'Открываем безрамочные двери: цифровой кокпит',
+      note: 'Минималистичная архитектура салона с парящим OLED-дисплеем и отделкой Nappa + Alcantara.',
+      features: [
+        'Парящий 15,4" OLED-экран и проекция дополненной реальности AR-HUD',
+        'Сиденья с вентиляцией, массажем и электрорегулировкой поддержки',
+        'Панорамная электрохромная крыша с 10 зонами затемнения',
+        'Премиальная акустика Yamaha и трёхзонный климат-контроль'
+      ]
+    },
+    {
+      carIdx: 2, subIdx: 2, presetId: 'zeekr',
+      img: 'assets/studio/zeekr-s3-rear.webp',
+      alt: 'Zeekr 001 EV — задняя оптика и расчёт электромобиля',
+      tag: 'КИТАЙ · СЛАЙД 3 ИЗ 3 · ТЕХНОЛОГИИ',
+      heading: 'Динамика, багажник 2 144 л и полная таможня EV',
+      note: 'При мощности 200,1 кВт (выше порога 58,84 кВт для EV) калькулятор автоматически считает полную ставку.',
+      features: [
+        'Сквозной LED-монофонарь и кузов лифтбек объёмом до 2 144 л',
+        'Комплекс автопилота NZP с лидаром и круговыми камерами',
+        'Точный расчёт: пошлина 15% + акциз по л.с. + НДС 20%',
+        'Нажмите «В калькулятор», чтобы сравнить со стоимостью в РФ'
+      ]
+    }
+  ];
 
   const BODY_LABELS = {
     suv: 'Кроссовер',
@@ -967,50 +1085,67 @@
   }
 
   /* ==========================================================================
-     SCROLL EXPERIENCE — 4-SCENE CINEMATIC AUTOMOTIVE PRESENTATION
-     Zero scroll-jacking: native scrollY drives compositor clip-path & transforms
+     MULTI-SLIDE HORIZONTAL SCROLL SHOWCASE (3 CARS × 3 SLIDES = 9 SLIDES)
+     Vertical scroll glides outgoing car RIGHT and incoming slide in from LEFT
      ========================================================================== */
   let cinemaTitleTimer = null;
+  let lastCinemaCarIdx = -1;
 
-  function updateCinemaHud(idx, force = false) {
-    if (!force && idx === state.activeCinemaIdx) return;
-    state.activeCinemaIdx = idx;
-    const scene = CINEMA_SCENES[idx];
-    if (!scene) return;
-
-    const est = computeVehicleEstimate(scene);
+  function updateCinemaHud(slideIdx, force = false) {
+    if (!force && slideIdx === state.activeCinemaIdx) return;
+    state.activeCinemaIdx = slideIdx;
+    const item = CINEMA_STORY[slideIdx];
+    if (!item) return;
+    const preset = CAR_PRESETS.find((p) => p.id === item.presetId) || CAR_PRESETS[0];
+    const est = computeVehicleEstimate(preset);
     const safe = Math.max(1, est.total);
     const pCar = (est.priceRub / safe) * 100;
     const pDuty = ((est.dutyRub + est.clearance) / safe) * 100;
     const pUtil = (est.util.amount / safe) * 100;
     const pLog = (est.logisticsTotal / safe) * 100;
 
-    document.getElementById('cinemaChapterNum').textContent = `${String(idx + 1).padStart(2, '0')} / 04`;
-    document.getElementById('cinemaLocation').textContent = scene.sceneLoc;
-    document.getElementById('cinemaEyebrow').textContent = scene.sceneEyebrow;
-    document.getElementById('cinemaNote').textContent = scene.sceneNote;
-    document.getElementById('cinemaAccentRule').style.backgroundColor = scene.accent;
-    document.getElementById('cinemaAtmosphere').style.background =
-      `radial-gradient(circle at 18% 82%, ${scene.accent}, transparent 58%)`;
+    document.getElementById('cinemaChapterNum').textContent =
+      `${String(slideIdx + 1).padStart(2, '0')} / ${String(CINEMA_STORY.length).padStart(2, '0')}`;
+    document.getElementById('cinemaLocation').textContent = item.tag;
+    document.getElementById('cinemaSlideHeading').textContent = item.heading;
+    document.getElementById('cinemaNote').textContent = item.note;
+    document.getElementById('cinemaAccentRule').style.backgroundColor = preset.accent;
 
-    const titleEl = document.getElementById('cinemaTitle');
-    clearTimeout(cinemaTitleTimer);
-    if (force || prefersReducedMotion()) {
-      titleEl.textContent = scene.name;
-      titleEl.classList.remove('is-swapping');
-    } else {
-      titleEl.classList.add('is-swapping');
-      cinemaTitleTimer = setTimeout(() => {
-        titleEl.textContent = scene.name;
-        requestAnimationFrame(() => titleEl.classList.remove('is-swapping'));
-      }, 130);
+    // Update animated feature list for current slide
+    const featEl = document.getElementById('cinemaFeatures');
+    if (featEl) {
+      featEl.innerHTML = item.features.map((f) => `<li>${f}</li>`).join('');
     }
 
+    // Animate car title only when switching between different vehicles
+    const titleEl = document.getElementById('cinemaTitle');
+    if (force || lastCinemaCarIdx !== item.carIdx) {
+      lastCinemaCarIdx = item.carIdx;
+      clearTimeout(cinemaTitleTimer);
+      if (force || prefersReducedMotion()) {
+        titleEl.textContent = preset.name;
+        titleEl.classList.remove('is-swapping');
+      } else {
+        titleEl.classList.add('is-swapping');
+        cinemaTitleTimer = setTimeout(() => {
+          titleEl.textContent = preset.name;
+          requestAnimationFrame(() => titleEl.classList.remove('is-swapping'));
+        }, 120);
+      }
+    }
+
+    // Sync top car tabs & sub-step pills
+    document.querySelectorAll('#cinemaCarTabs .ccar-tab').forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === item.carIdx);
+    });
+    document.querySelectorAll('#cinemaSubsteps .substep-btn').forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === item.subIdx);
+    });
+
     document.getElementById('cSpecEngine').textContent =
-      scene.fuel === 'ev' ? 'Электропривод' : `${scene.cc.toLocaleString('ru-RU')} см³ · ${FUEL_LABELS[scene.fuel]}`;
+      preset.fuel === 'ev' ? 'Электропривод' : `${preset.cc.toLocaleString('ru-RU')} см³ · ${FUEL_LABELS[preset.fuel]}`;
     document.getElementById('cSpecPower').textContent =
       `${Math.round(est.totalHp)} л.с. · ${est.totalKw.toFixed(1)} кВт`;
-    document.getElementById('cSpecAge').textContent = AGE_LABELS[scene.age];
     document.getElementById('cSpecUtil').textContent =
       `${rub(est.util.amount)} (${est.util.isCommercial ? 'комм.' : 'льгота'})`;
 
@@ -1022,30 +1157,39 @@
     document.getElementById('cStructureMeta').textContent =
       `Авто ${Math.round(pCar)}% · Таможня ${Math.round(pDuty + pUtil)}% · Пригон ${Math.round(pLog)}%`;
 
-    document.getElementById('cValCar').textContent = rubCompact(est.priceRub);
-    document.getElementById('cValDuty').textContent = rubCompact(est.dutyRub + est.clearance);
-    document.getElementById('cValUtil').textContent = rubCompact(est.util.amount);
-    document.getElementById('cValLog').textContent = rubCompact(est.logisticsTotal);
-
     document.getElementById('cinemaPriceShort').textContent = rubShortMln(est.total);
     document.getElementById('cinemaPriceExact').textContent = rub(est.total);
-
-    document.querySelectorAll('.rail-btn').forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === idx);
-    });
   }
 
   function initScrollCinema() {
     const track = document.getElementById('cinema');
-    const slides = Array.from(document.querySelectorAll('.cinema-slide'));
-    const railFill = document.getElementById('cinemaRailFill');
+    const viewport = document.getElementById('cinemaSlidesViewport');
+    const progressFill = document.getElementById('cinemaProgressFill');
     const header = document.getElementById('siteHeader');
     const gallery = document.querySelector('.gallery-surface');
     const heroBackdrop = document.querySelector('.hero-backdrop-type');
     const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-    const sections = ['calcTop', 'cinema', 'catalog', 'rules'].map((id) => document.getElementById(id));
+    const sections = ['calcTop', 'cinema', 'rules'].map((id) => document.getElementById(id));
+
+    // Mount all 9 horizontal-glide slides cleanly inside viewport
+    if (viewport) {
+      viewport.innerHTML = CINEMA_STORY.map((s, i) => `
+        <figure class="cinema-hslide" data-slide="${i}">
+          <img src="${s.img}" width="1280" height="720" alt="${s.alt}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
+        </figure>
+      `).join('');
+    }
+    const slides = Array.from(document.querySelectorAll('.cinema-hslide'));
 
     let rafId = null;
+
+    function scrollToSlide(targetIdx) {
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(CINEMA_STORY.length - 1, targetIdx));
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const targetY = track.offsetTop + (clamped / (CINEMA_STORY.length - 1)) * scrollable;
+      window.scrollTo({ top: targetY, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
 
     function renderScrollFrame() {
       rafId = null;
@@ -1053,7 +1197,6 @@
       const vh = window.innerHeight || 900;
       const reduce = prefersReducedMotion();
 
-      // Header scroll & light-gallery tone adaptation (dark catalog ALWAYS stays obsidian)
       header.classList.toggle('is-scrolled', scrollY > 40);
       if (state.activeView === 'catalog') {
         header.classList.remove('is-light');
@@ -1065,7 +1208,6 @@
         header.classList.toggle('is-light', gTop <= 62);
       }
 
-      // Active navigation link sync
       let currentSection = 'calcTop';
       for (const sec of sections) {
         if (!sec) continue;
@@ -1074,51 +1216,50 @@
       }
       navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === currentSection));
 
-      // Subtle hero backdrop parallax (GPU translate3d only, zero layout)
       if (heroBackdrop && !reduce && scrollY < vh * 1.1) {
-        const shift = Math.min(scrollY * 0.14, 90);
+        const shift = Math.min(scrollY * 0.1, 60);
         heroBackdrop.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
       }
 
-      // Cinema Pinned Scene Progress (0..3 across 4 scenes)
       if (!track) return;
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(1, track.offsetHeight - vh);
       const rawProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
-      const sceneFloat = rawProgress * (CINEMA_SCENES.length - 1);
+      const slideFloat = rawProgress * (CINEMA_STORY.length - 1);
 
-      if (railFill) {
-        railFill.style.transform = `scaleY(${Math.max(0.08, rawProgress).toFixed(4)})`;
+      if (progressFill) {
+        progressFill.style.transform = `scaleX(${Math.max(0.06, rawProgress).toFixed(4)})`;
       }
 
-      const activeIdx = Math.min(CINEMA_SCENES.length - 1, Math.round(sceneFloat));
+      const activeIdx = Math.min(CINEMA_STORY.length - 1, Math.round(slideFloat));
       updateCinemaHud(activeIdx, false);
 
-      // Update per-slide clip-path wipe + gentle camera scale
+      // Horizontal glide: scrolling DOWN slides outgoing car RIGHT (+100%) and brings next slide in from LEFT!
       slides.forEach((slide, i) => {
         if (reduce) {
-          slide.style.clipPath = 'inset(0 0 0 0)';
-          slide.style.opacity = i === activeIdx ? '1' : '0';
           slide.style.transform = 'none';
+          slide.style.opacity = i === activeIdx ? '1' : '0';
           return;
         }
-
-        if (i === 0) {
-          const outP = Math.max(0, Math.min(1, sceneFloat));
-          const scale = 1.03 - outP * 0.05;
-          slide.style.clipPath = 'inset(0 0 0 0)';
-          slide.style.opacity = (1 - outP * 0.55).toFixed(3);
-          slide.style.transform = `scale(${scale.toFixed(4)})`;
+        const delta = slideFloat - i; // 0 = active center, +1 = exited to the right, -1 = waiting on the left
+        if (delta <= -1 || delta >= 1) {
+          slide.style.opacity = '0';
+          slide.style.transform = delta >= 1 ? 'translate3d(105%, 0, 0)' : 'translate3d(-32%, 0, 0)';
+        } else if (delta >= 0) {
+          // Outgoing slide glides smoothly to the RIGHT
+          const tx = delta * 105;
+          const op = Math.max(0, 1 - delta * 1.15);
+          slide.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(${(1 - delta * 0.04).toFixed(4)})`;
+          slide.style.opacity = op.toFixed(3);
+          slide.style.zIndex = '2';
         } else {
-          const enterP = Math.max(0, Math.min(1, sceneFloat - (i - 1)));
-          const outP = Math.max(0, Math.min(1, sceneFloat - i));
-          const insetTop = (1 - enterP) * 100;
-          const scale = 1.09 - enterP * 0.07 - outP * 0.04;
-          const opacity = enterP > 0 ? Math.max(0.45, 1 - outP * 0.55) : 0;
-
-          slide.style.clipPath = `inset(${insetTop.toFixed(2)}% 0 0 0)`;
-          slide.style.opacity = opacity.toFixed(3);
-          slide.style.transform = `scale(${scale.toFixed(4)})`;
+          // Incoming slide glides cleanly in from the LEFT into center
+          const enter = 1 + delta; // 0 -> 1
+          const tx = -(1 - enter) * 26;
+          const sc = 1.045 - enter * 0.045;
+          slide.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(${sc.toFixed(4)})`;
+          slide.style.opacity = Math.min(1, enter * 1.15).toFixed(3);
+          slide.style.zIndex = '1';
         }
       });
     }
@@ -1132,26 +1273,30 @@
     window.addEventListener('scroll', requestScrollRender, { passive: true });
     window.addEventListener('resize', requestScrollRender, { passive: true });
 
-    // Clickable chapter jumps (native smooth scroll to exact scene offset)
-    document.querySelectorAll('.rail-btn').forEach((btn) => {
+    // Top car chapter jumps
+    document.querySelectorAll('#cinemaCarTabs .ccar-tab').forEach((btn) => {
+      btn.addEventListener('click', () => scrollToSlide(Number(btn.dataset.jumpSlide)));
+    });
+
+    // Sub-step jumps (01 Экстерьер / 02 Салон / 03 Технологии for active car)
+    document.querySelectorAll('#cinemaSubsteps .substep-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.jumpScene);
-        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        const targetY = track.offsetTop + (idx / (CINEMA_SCENES.length - 1)) * scrollable;
-        window.scrollTo({ top: targetY, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        const cur = CINEMA_STORY[state.activeCinemaIdx] || CINEMA_STORY[0];
+        scrollToSlide(cur.carIdx * 3 + Number(btn.dataset.sub));
       });
     });
 
-    // Transfer current cinema car to calculator in one tap
+    // Transfer current showcase car to calculator in one click
     document.getElementById('cinemaTransferBtn').addEventListener('click', () => {
-      const scene = CINEMA_SCENES[state.activeCinemaIdx];
-      if (!scene) return;
-      loadVehicleIntoCalc(scene);
+      const item = CINEMA_STORY[state.activeCinemaIdx];
+      const preset = CAR_PRESETS.find((p) => p.id === item?.presetId);
+      if (!preset) return;
+      loadVehicleIntoCalc(preset);
       document.getElementById('calcTop').scrollIntoView({
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
         block: 'start'
       });
-      showToast(`Подставлено в калькулятор: ${scene.name}`);
+      showToast(`Подставлено в калькулятор: ${preset.name}`);
     });
 
     updateCinemaHud(0, true);
@@ -1274,7 +1419,7 @@
   }
 
   /* ==========================================================================
-     WELCOME INTRO ANIMATION (117.68 kW CALIBRATION + SHUTTER REVEAL)
+     WELCOME INTRO ANIMATION: LED HEADLIGHTS IGNITION -> CAR EMERGES ON BLACK
      ========================================================================== */
   function runWelcomeIntro() {
     const overlay = document.getElementById('introOverlay');
@@ -1286,28 +1431,24 @@
       return;
     }
 
-    const valEl = document.getElementById('introGaugeVal');
-    const lblEl = document.getElementById('introGaugeLabel');
-    const fillEl = document.getElementById('introGaugeFill');
     const skipBtn = document.getElementById('introSkipBtn');
-
     let finished = false;
-    let rafHandle = null;
+    const timers = [];
 
     function finishIntro(instant = false) {
       if (finished) return;
       finished = true;
-      if (rafHandle) cancelAnimationFrame(rafHandle);
+      timers.forEach((t) => clearTimeout(t));
       window.removeEventListener('keydown', onKeySkip);
 
       overlay.classList.add('is-revealing');
       if (heroStage) {
         heroStage.classList.add('is-entering');
-        setTimeout(() => heroStage.classList.remove('is-entering'), 900);
+        setTimeout(() => heroStage.classList.remove('is-entering'), 820);
       }
       setTimeout(() => {
         overlay.classList.add('is-done');
-      }, instant ? 260 : 640);
+      }, instant ? 240 : 540);
     }
 
     function onKeySkip(e) {
@@ -1320,31 +1461,12 @@
     overlay.addEventListener('click', () => finishIntro(true));
     window.addEventListener('keydown', onKeySkip);
 
-    const start = performance.now();
-    const duration = 900;
-
-    function tick(now) {
-      if (finished) return;
-      const t = Math.min(1, (now - start) / duration);
-      // Cubic ease-out calibration curve
-      const eased = 1 - Math.pow(1 - t, 3);
-      const currentKw = eased * ICE_KW_LIMIT;
-      if (valEl) valEl.textContent = `${currentKw.toFixed(2).padStart(6, '0')} кВт`;
-      if (fillEl) fillEl.style.transform = `scaleX(${eased.toFixed(4)})`;
-
-      if (t < 1) {
-        rafHandle = requestAnimationFrame(tick);
-      } else {
-        if (valEl) {
-          valEl.textContent = '117,68 кВт';
-          valEl.classList.add('is-locked');
-        }
-        if (lblEl) lblEl.textContent = 'ПОРОГ ЛЬГОТНОГО УТИЛЬСБОРА · ОК';
-        setTimeout(() => finishIntro(false), 320);
-      }
-    }
-
-    rafHandle = requestAnimationFrame(tick);
+    // Beat 1 (first frame): LED headlights ignite sharply out of pitch-black darkness
+    requestAnimationFrame(() => overlay.classList.add('is-ignited'));
+    // Beat 2 (760ms): Sculpted car emerges smoothly from the black void behind its lit headlights
+    timers.push(setTimeout(() => overlay.classList.add('is-car-visible'), 760));
+    // Beat 3 (1980ms): Seamless dissolve directly into the pitch-black Hero stage
+    timers.push(setTimeout(() => finishIntro(false), 1980));
   }
 
   /* ==========================================================================

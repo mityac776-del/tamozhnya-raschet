@@ -5,11 +5,11 @@
    ========================================================================== */
 
 :root {
-  /* Dark Cinema Tokens */
-  --obsidian: #090A0C;
-  --obsidian-2: #111317;
-  --obsidian-surface: rgba(16, 18, 23, 0.78);
-  --obsidian-surface-solid: #14161B;
+  /* Dark Cinema Tokens (Exact pitch-black studio #050608 for 100% seamless car integration) */
+  --obsidian: #050608;
+  --obsidian-2: #0D0F13;
+  --obsidian-surface: rgba(14, 16, 21, 0.86);
+  --obsidian-surface-solid: #111318;
   --obsidian-border: rgba(255, 255, 255, 0.11);
   --obsidian-border-strong: rgba(255, 255, 255, 0.22);
   --ink-on-dark: #F4F3EF;
@@ -144,24 +144,27 @@ button, [role="button"] {
 }
 
 /* ==========================================================================
-   WELCOME INTRO ANIMATION (CALIBRATION 000.00 -> 117.68 kW + SHUTTER WIPE)
+   WELCOME INTRO ANIMATION: LED HEADLIGHTS IGNITION -> CAR EMERGES ON BLACK
    ========================================================================== */
 .intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: var(--obsidian);
+  background: #050608;
   color: var(--ink-on-dark);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 620ms var(--ease-in-out), opacity 240ms ease;
+  gap: 20px;
+  opacity: 1;
+  transition: opacity 520ms var(--ease-out), transform 620ms var(--ease-out);
   isolation: isolate;
 }
 
 .intro-overlay.is-revealing {
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: scale(1.025);
   pointer-events: none;
 }
 
@@ -169,94 +172,85 @@ button, [role="button"] {
   display: none;
 }
 
-.intro-stage {
+.intro-car-stage {
   position: relative;
+  width: min(880px, 94vw);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.intro-headlights {
+  opacity: 0;
+  filter: brightness(0.4);
+  transition: opacity 420ms var(--ease-out), filter 560ms var(--ease-out);
   z-index: 2;
-  width: min(760px, calc(100vw - 40px));
+}
+
+.intro-overlay.is-ignited .intro-headlights {
+  opacity: 1;
+  filter: brightness(1.32);
+}
+
+.intro-front-car {
+  opacity: 0;
+  transform: scale(0.955);
+  transition: opacity 780ms var(--ease-out), transform 920ms var(--ease-out);
+  z-index: 3;
+}
+
+.intro-overlay.is-car-visible .intro-front-car {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.intro-brand-lockup {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 460ms var(--ease-out), transform 520ms var(--ease-out);
+  margin-top: -18px;
+  z-index: 4;
+}
+
+.intro-overlay.is-car-visible .intro-brand-lockup {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .intro-eyebrow {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-  color: rgba(244, 243, 239, 0.7);
-}
-
-.intro-word-mask {
-  overflow: hidden;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(244, 243, 239, 0.56);
 }
 
 .intro-word {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.1rem, 2.4vw, 1.65rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  white-space: nowrap;
+  letter-spacing: 0.04em;
   color: var(--ink-on-dark);
-  animation: introWordRise 420ms var(--ease-out) both;
-}
-
-.intro-gauge {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
-}
-
-.intro-gauge-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
-}
-
-.intro-gauge-label {
-  color: rgba(244, 243, 239, 0.62);
-}
-
-.intro-gauge-val {
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  color: var(--ink-on-dark);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  transition: color 180ms ease;
-}
-.intro-gauge-val.is-locked {
-  color: var(--ok-dark);
-}
-
-.intro-gauge-track {
-  position: relative;
-  width: 100%;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.intro-gauge-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--scene-accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
 }
 
 .intro-skip {
   position: fixed;
   right: var(--gutter);
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  z-index: 3;
+  z-index: 5;
   height: 36px;
   padding: 0 14px;
   background: rgba(255, 255, 255, 0.05);
@@ -278,14 +272,6 @@ button, [role="button"] {
     background: rgba(255, 255, 255, 0.12);
     color: var(--ink-on-dark);
   }
-}
-
-@keyframes introFadeUp {
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes introWordRise {
-  from { transform: translate3d(0, 32%, 0); opacity: 0.25; }
-  to { transform: translate3d(0, 0, 0); opacity: 1; }
 }
 
 /* ---------- Primary View Tabs inside Persistent Header ---------- */
@@ -582,84 +568,50 @@ button, [role="button"] {
 }
 
 /* ==========================================================================
-   SCREEN 1: HERO SPATIAL COMPOSITION
+   SCREEN 1: SEAMLESS BLACK HERO (VEHICLE STAGE LEFT + MONEY/CALC RIGHT)
    ========================================================================== */
 .hero-stage {
   position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: var(--obsidian);
+  justify-content: center;
+  background: #050608;
   padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Full-bleed Photographic Canvas */
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.hero-photo-layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 520ms var(--ease-out), transform 760ms var(--ease-out), filter 260ms ease;
-  pointer-events: none;
-}
-
-.hero-photo-layer.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.hero-photo-layer.is-leaving {
-  opacity: 0;
-  transform: scale(0.985);
-  filter: blur(2px);
-}
-
-.hero-photo-layer img {
+/* Spatial Grid: Left Seamless Car Stage + Right Money/Calculator */
+.hero-layout {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 34% 58%;
-}
-
-/* One-shot hero entrance choreography (Lead = 0ms) */
-.hero-stage.is-entering .hero-photo-layer.is-active {
-  animation: heroPhotoEnter 720ms var(--ease-out) both;
-}
-@keyframes heroPhotoEnter {
-  from { opacity: 0.55; transform: scale(1.045); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* Directional Atmospheric Scrim (preserves full car brilliance on left, anchors UI on right & bottom) */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(9, 10, 12, 0.28) 0%, rgba(9, 10, 12, 0.08) 40%, rgba(9, 10, 12, 0.64) 66%, rgba(9, 10, 12, 0.88) 100%),
-    linear-gradient(180deg, rgba(9, 10, 12, 0.60) 0%, rgba(9, 10, 12, 0.04) 26%, rgba(9, 10, 12, 0.26) 54%, rgba(9, 10, 12, 0.78) 76%, rgba(9, 10, 12, 0.94) 100%);
-  pointer-events: none;
-}
-
-/* Oversized Kinetic Backdrop Wordmark */
-.hero-backdrop-type {
-  position: absolute;
-  top: calc(var(--header-h) + clamp(18px, 4vh, 52px));
-  left: 0;
-  right: 0;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 var(--gutter);
-  z-index: 2;
+  padding: clamp(16px, 2.5vh, 32px) var(--gutter) clamp(40px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(360px, 430px);
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: center;
+  flex: 1;
+}
+
+/* Left Seamless Studio Showcase */
+.hero-editorial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Oversized Kinetic Backdrop Wordmark sitting behind the car silhouette */
+.hero-backdrop-type {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(-74px, -6.5vw, -36px);
   pointer-events: none;
   overflow: hidden;
 }
@@ -672,15 +624,15 @@ button, [role="button"] {
 .backdrop-word {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7.6vw, 7.4rem);
+  font-size: clamp(2.4rem, 5.6vw, 5.6rem);
   font-weight: 500;
-  line-height: 0.94;
+  line-height: 0.96;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: rgba(244, 243, 239, 0.14);
+  color: rgba(244, 243, 239, 0.09);
   white-space: nowrap;
   transform: translate3d(0, 0, 0);
-  transition: transform 460ms var(--ease-out), opacity 320ms ease;
+  transition: transform 420ms var(--ease-out), opacity 280ms ease;
 }
 
 .backdrop-word.is-swapping {
@@ -688,46 +640,69 @@ button, [role="button"] {
   transform: translate3d(0, 26%, 0);
 }
 
-.hero-stage.is-entering .backdrop-word {
-  animation: maskRise 640ms var(--ease-out) 80ms both;
+/* Seamless Pitch-Black Studio Vehicle Canvas (zero rectangular border!) */
+.hero-seamless-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 46svh;
+  overflow: hidden;
+  background: #050608;
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 62%, transparent 100%);
 }
 
-@keyframes maskRise {
-  from { opacity: 0; transform: translate3d(0, 100%, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+.hero-photo-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(-4%, 0, 0) scale(1.03);
+  transition: opacity 480ms var(--ease-out), transform 680ms var(--ease-out), filter 240ms ease;
+  pointer-events: none;
 }
 
-/* Spatial Grid over Full-Bleed Stage */
-.hero-layout {
+.hero-photo-layer.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hero-photo-layer.is-leaving {
+  opacity: 0;
+  transform: translate3d(6%, 0, 0) scale(0.985);
+  filter: blur(2px);
+}
+
+.hero-photo-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-info-cluster {
   position: relative;
   z-index: 3;
-  width: 100%;
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: clamp(20px, 3vh, 36px) var(--gutter) clamp(38px, 4.8vh, 56px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 430px);
-  gap: clamp(24px, 3.8vw, 56px);
-  align-items: end;
-  flex: 1;
-}
-
-/* Left Editorial Showcase */
-.hero-editorial {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 18px;
-  min-width: 0;
-  padding-bottom: 6px;
+  gap: 14px;
+  margin-top: -12px;
 }
 
-.hero-stage.is-entering .hero-editorial {
-  animation: editorialRise 540ms var(--ease-out) 140ms both;
+.hero-stage.is-entering .hero-seamless-stage {
+  animation: heroPhotoEnter 680ms var(--ease-out) both;
+}
+@keyframes heroPhotoEnter {
+  from { opacity: 0.4; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero-stage.is-entering .hero-info-cluster {
+  animation: editorialRise 520ms var(--ease-out) 110ms both;
 }
 
 @keyframes editorialRise {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -1579,12 +1554,14 @@ input[type="number"] {
 }
 
 /* ==========================================================================
-   SCREEN 2: CINEMATIC SCROLL EXPERIENCE (4-SCENE AUTOMOTIVE FILM)
+   SCREEN 2: MULTI-SLIDE HORIZONTAL SCROLL SHOWCASE (3 CARS × 3 SLIDES)
+   Scrolling vertically slides each car photo RIGHT -> next slide / next car
    ========================================================================== */
 .cinema-track {
   position: relative;
-  height: 440vh;
-  background: var(--obsidian);
+  height: 760vh;
+  background: #050608;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .cinema-sticky {
@@ -1593,111 +1570,204 @@ input[type="number"] {
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: var(--obsidian);
+  background: #050608;
   isolation: isolate;
 }
 
-.cinema-stage-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.cinema-slide {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  will-change: clip-path, transform, opacity;
-}
-
-.cinema-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 42% 54%;
-  transform-origin: center center;
-}
-
-.cinema-atmosphere {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 18% 82%, var(--scene-accent), transparent 58%);
-  opacity: 0.16;
-  pointer-events: none;
-  transition: opacity 400ms ease;
-}
-
-.cinema-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(9, 10, 12, 0.72) 0%, rgba(9, 10, 12, 0.14) 26%, rgba(9, 10, 12, 0.22) 55%, rgba(9, 10, 12, 0.94) 100%),
-    linear-gradient(90deg, rgba(9, 10, 12, 0.56) 0%, rgba(9, 10, 12, 0.12) 48%, rgba(9, 10, 12, 0.36) 100%);
-  pointer-events: none;
-}
-
-.cinema-hud {
+.cinema-shell {
   position: relative;
   z-index: 3;
   height: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: calc(var(--header-h) + clamp(20px, 3vh, 42px)) var(--gutter) clamp(24px, 3.6vh, 44px);
+  padding: calc(var(--header-h) + clamp(16px, 2.6vh, 32px)) var(--gutter) clamp(20px, 3vh, 36px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: clamp(16px, 2.4vh, 28px);
 }
 
-.cinema-top {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 560px;
-}
-
-.cinema-chapter-meta {
+/* Top Car Chapters Bar */
+.cinema-topbar {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.cinema-car-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cinema-car-tabs::-webkit-scrollbar { display: none; }
+
+.ccar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-xs);
+  color: var(--ink-on-dark-2);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease, border-color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+}
+.ccar-tab span {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  opacity: 0.6;
+}
+.ccar-tab:active { transform: scale(0.97); }
+.ccar-tab.is-active {
+  background: var(--ink-on-dark);
+  border-color: var(--ink-on-dark);
+  color: var(--obsidian);
+  font-weight: 600;
+}
+
+.cinema-slide-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .chapter-num {
-  color: var(--ink-on-dark);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.chapter-loc {
-  color: var(--ink-on-dark-2);
-}
-
-.cinema-accent-rule {
-  width: 64px;
-  height: 2px;
-  background: var(--scene-accent);
-  transition: background-color 480ms var(--ease-out);
-}
-
-.cinema-title-area {
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-  margin-bottom: clamp(18px, 3vh, 32px);
-}
-
-.cinema-eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-on-dark-2);
-  transition: opacity 240ms ease;
+}
+
+.cinema-progress-track {
+  width: 110px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.cinema-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink-on-dark);
+  transform-origin: left center;
+  transform: scaleX(0.11);
+  will-change: transform;
+}
+
+/* Main Split Stage: Horizontal-Swipe Photo Left + Story/Features/Price Right */
+.cinema-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(350px, 460px);
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: center;
+}
+
+.cinema-visual-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cinema-slides-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 58svh;
+  overflow: hidden;
+  background: #050608;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.cinema-hslide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.cinema-hslide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cinema-substeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.substep-btn {
+  height: 34px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--r-xs);
+  color: var(--ink-on-dark-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color var(--dur-hover) ease, border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
+}
+.substep-btn.is-active {
+  color: var(--ink-on-dark);
+  border-color: var(--scene-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Right Story & Features Column */
+.cinema-story-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.cinema-story-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cinema-story-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-car-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-3);
+}
+
+.story-accent-rule {
+  width: 36px;
+  height: 2px;
+  background: var(--scene-accent);
+  transition: background-color 360ms var(--ease-out);
 }
 
 .cinema-title-window {
@@ -1707,97 +1777,127 @@ input[type="number"] {
 .cinema-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.8vw, 4.4rem);
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: var(--ink-on-dark);
-  transition: transform 420ms var(--ease-out), opacity 280ms ease;
+  transition: transform 320ms var(--ease-out), opacity 240ms ease;
 }
 .cinema-title.is-swapping {
   opacity: 0;
-  transform: translate3d(0, 32%, 0);
+  transform: translate3d(0, 28%, 0);
+}
+
+.cinema-slide-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  letter-spacing: -0.01em;
 }
 
 .cinema-note {
   margin: 0;
-  max-width: 540px;
-  font-size: 15.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink-on-dark-2);
-  transition: opacity 260ms ease;
 }
 
-/* Bottom Cinema Telemetry Grid */
-.cinema-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.5fr);
-  gap: clamp(20px, 3vw, 48px);
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  align-items: end;
-}
-
-.cinema-specs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-}
-
-.cspec {
+/* Staggered Slide Features List */
+.cinema-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 9px;
+}
+
+.cinema-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 2px solid var(--scene-accent);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-on-dark);
+  animation: featIn 340ms var(--ease-out) both;
+}
+.cinema-features li:nth-child(2) { animation-delay: 45ms; }
+.cinema-features li:nth-child(3) { animation-delay: 85ms; }
+.cinema-features li:nth-child(4) { animation-delay: 120ms; }
+
+@keyframes featIn {
+  from { opacity: 0; transform: translate3d(-10px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.cinema-features li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--scene-accent);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+/* Compact Live Finance Block inside Cinema */
+.cinema-finance-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.cinema-specs-inline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .cspec-k {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-on-dark-3);
 }
 
 .cspec-v {
-  font-size: 14px;
+  display: block;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-on-dark);
   font-variant-numeric: tabular-nums;
-}
-
-.cinema-finance {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) auto;
-  gap: 24px;
-  align-items: end;
+  margin-top: 2px;
 }
 
 .cinema-bar-wrap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  gap: 6px;
 }
 
 .cinema-bar-labels {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.04em;
   color: var(--ink-on-dark-3);
   white-space: nowrap;
-}
-.cinema-bar-labels span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .cinema-bar {
   display: flex;
-  height: 6px;
+  height: 5px;
   width: 100%;
   border-radius: 2px;
   overflow: hidden;
@@ -1807,54 +1907,27 @@ input[type="number"] {
 
 .cbar-seg {
   height: 100%;
-  transition: flex-basis 460ms var(--ease-out);
+  transition: flex-basis 420ms var(--ease-out);
 }
 .cbar-car { background: var(--seg-car); }
 .cbar-duty { background: var(--seg-duty); }
 .cbar-util { background: var(--seg-util); }
 .cbar-log { background: var(--seg-log); }
 
-.cinema-bar-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 11.5px;
-  color: var(--ink-on-dark-2);
-  font-variant-numeric: tabular-nums;
-}
-.cinema-bar-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.cinema-bar-legend b {
-  font-weight: 500;
-  color: var(--ink-on-dark);
-}
-.cinema-bar-legend i {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-}
-.dot-car { background: var(--seg-car); }
-.dot-duty { background: var(--seg-duty); }
-.dot-util { background: var(--seg-util); }
-.dot-log { background: var(--seg-log); }
-
 .cinema-action-block {
   display: flex;
-  align-items: flex-end;
-  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .cinema-price-col {
-  text-align: right;
+  text-align: left;
 }
 
 .cinema-price-main {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
@@ -1872,61 +1945,6 @@ input[type="number"] {
 .cinema-transfer-btn {
   white-space: nowrap;
   padding: 0 20px;
-}
-
-/* Right-Edge Chapter Progress Rail */
-.cinema-rail {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  z-index: 5;
-}
-
-.rail-track {
-  position: absolute;
-  right: -14px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-}
-
-.rail-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--ink-on-dark);
-  transform-origin: top;
-  transform: scaleY(0.25);
-}
-
-.rail-btn {
-  width: 40px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  background: none;
-  border: none;
-  color: var(--ink-on-dark-3);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
-}
-.rail-btn.is-active {
-  color: var(--ink-on-dark);
-  font-weight: 600;
-}
-.rail-btn:active {
-  transform: scale(0.95);
 }
 
 /* ==========================================================================
@@ -3013,30 +3031,30 @@ input[type="number"] {
     min-height: auto;
     justify-content: flex-start;
   }
-  .hero-media {
-    height: min(62svh, 520px);
-    bottom: auto;
-  }
-  .hero-scrim {
-    background:
-      linear-gradient(180deg, rgba(9, 10, 12, 0.56) 0%, rgba(9, 10, 12, 0.08) 34%, rgba(9, 10, 12, 0.58) 72%, var(--obsidian) 100%);
-  }
-  .hero-backdrop-type {
-    top: calc(var(--header-h) + 18px);
-  }
   .hero-layout {
     grid-template-columns: 1fr;
-    padding-top: min(34svh, 280px);
+    padding-top: 16px;
     gap: 24px;
-    padding-bottom: 36px;
+    padding-bottom: 32px;
   }
-  .hero-editorial {
-    gap: 14px;
+  .hero-backdrop-type {
+    margin-bottom: -24px;
+  }
+  .hero-seamless-stage {
+    max-height: 38svh;
   }
   .scroll-cue {
     position: static;
     transform: none;
     margin: 0 auto 24px;
+  }
+  .cinema-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-content: start;
+  }
+  .cinema-slides-viewport {
+    max-height: 36svh;
   }
   .rules-grid {
     grid-template-columns: 1fr;
@@ -3082,27 +3100,26 @@ input[type="number"] {
     height: 32px;
   }
 
-  .hero-media {
-    height: 46svh;
-    min-height: 290px;
-    max-height: 400px;
-  }
-  .hero-photo-layer img {
-    object-position: 36% 58%;
-  }
-  .hero-backdrop-type {
-    top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
-  }
-  .backdrop-word {
-    font-size: clamp(2.1rem, 11vw, 3.4rem);
-  }
   .hero-layout {
-    padding-top: calc(30svh);
-    gap: 20px;
+    padding-top: 10px;
+    gap: 18px;
     padding-bottom: 24px;
   }
+  .hero-backdrop-type {
+    margin-bottom: -18px;
+  }
+  .backdrop-word {
+    font-size: clamp(1.8rem, 10vw, 2.8rem);
+  }
+  .hero-seamless-stage {
+    max-height: 29svh;
+  }
+  .hero-info-cluster {
+    margin-top: -6px;
+    gap: 12px;
+  }
   .hero-model-title {
-    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+    font-size: clamp(1.55rem, 6.8vw, 2.15rem);
   }
   .hero-specs-line {
     font-size: 13.5px;
@@ -3112,7 +3129,7 @@ input[type="number"] {
     justify-content: space-between;
   }
   .hero-turnkey-val {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
   }
   .hero-detail-link {
     font-size: 13px;
@@ -3140,104 +3157,75 @@ input[type="number"] {
     font-size: 1.55rem;
   }
 
-  /* Mobile Scroll Cinema — Dedicated Vertical Editorial Composition */
+  /* Mobile Horizontal-Slide Cinema */
   .cinema-track {
-    height: 380vh;
+    height: 620vh;
   }
-  .cinema-stage-media {
-    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
-    height: 44svh;
-    min-height: 260px;
-    max-height: 390px;
-    bottom: auto;
+  .cinema-shell {
+    padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px) var(--gutter) calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
   }
-  .cinema-slide img {
-    object-position: 34% 58%;
+  .cinema-topbar {
+    padding-bottom: 8px;
   }
-  .cinema-scrim {
-    inset: 0 0 -2px 0;
-    background:
-      linear-gradient(180deg, rgba(9, 10, 12, 0.56) 0%, rgba(9, 10, 12, 0.04) 24%, rgba(9, 10, 12, 0.25) 62%, rgba(9, 10, 12, 0.92) 86%, var(--obsidian) 98%);
-  }
-  .cinema-hud {
-    padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px) var(--gutter) calc(18px + env(safe-area-inset-bottom, 0px));
-  }
-  .cinema-rail {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    order: -1;
-    margin-bottom: 4px;
-  }
-  .rail-track {
+  .cinema-progress-track {
     display: none;
   }
-  .rail-btn {
-    width: auto;
-    height: 30px;
+  .ccar-tab {
+    height: 32px;
     padding: 0 10px;
-    border-radius: var(--r-xs);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(9, 10, 12, 0.45);
-    justify-content: center;
+    font-size: 12px;
   }
-  .rail-btn.is-active {
-    background: var(--ink-on-dark);
-    color: var(--obsidian);
-    border-color: var(--ink-on-dark);
+  .cinema-slides-viewport {
+    max-height: 27svh;
   }
-  .cinema-top {
-    gap: 8px;
-  }
-  .cinema-title-area {
-    margin-bottom: 12px;
+  .cinema-substeps {
     gap: 6px;
   }
+  .substep-btn {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 10.5px;
+  }
+  .cinema-story-col {
+    gap: 10px;
+  }
   .cinema-title {
-    font-size: clamp(1.55rem, 7vw, 2.15rem);
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+  .cinema-slide-heading {
+    font-size: 14px;
   }
   .cinema-note {
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
-  .cinema-bottom {
-    padding-top: 12px;
-    gap: 12px;
-  }
-  .cinema-specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
-  }
-  .cspec-v {
-    font-size: 13px;
-  }
-  .cinema-finance {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .cinema-bar-labels {
-    font-size: 10px;
-  }
-  .cinema-bar-legend {
     display: none;
   }
-  .cinema-action-block {
-    justify-content: space-between;
-    align-items: center;
+  .cinema-features {
+    gap: 6px;
   }
-  .cinema-price-col {
-    text-align: left;
+  .cinema-features li {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+  .cinema-finance-card {
+    padding-top: 10px;
+    gap: 10px;
+  }
+  .cinema-specs-inline {
+    gap: 6px;
+  }
+  .cspec-v {
+    font-size: 12px;
+  }
+  .cinema-bar-wrap {
+    display: none;
   }
   .cinema-price-main {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
   .cinema-transfer-btn {
-    height: 44px;
-    padding: 0 16px;
-    font-size: 13.5px;
+    height: 42px;
+    padding: 0 15px;
+    font-size: 13px;
   }
 
   /* Dark Catalog Mobile Composition */
