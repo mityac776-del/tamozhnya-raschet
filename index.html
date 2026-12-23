@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,20 +52,51 @@
 <body>
   <a href="#calcTop" class="skip-link">Перейти к калькулятору</a>
 
+  <!-- Welcome Intro Animation (1.15s calibration reveal, instant skip, respects reduced-motion) -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+    <div class="hairline-grid hairline-grid--dark" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-eyebrow">ФТС РФ · СТАВКИ 2026</div>
+      <div class="intro-word-mask">
+        <div class="intro-word">ТАМОЖНЯ.РАСЧЁТ</div>
+      </div>
+      <div class="intro-gauge">
+        <div class="intro-gauge-head">
+          <span class="intro-gauge-label" id="introGaugeLabel">КАЛИБРОВКА ПОРОГА УТИЛЬСБОРА</span>
+          <span class="intro-gauge-val" id="introGaugeVal">000.00 кВт</span>
+        </div>
+        <div class="intro-gauge-track">
+          <span class="intro-gauge-fill" id="introGaugeFill"></span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="intro-skip" id="introSkipBtn">Пропустить</button>
+  </div>
+
   <!-- Persistent Architectural Header -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#calcTop" class="brand" aria-label="Таможня.Расчёт 2026">
+      <a href="#calcTop" class="brand" id="brandHomeLink" aria-label="Таможня.Расчёт 2026">
         <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-full">Таможня.Расчёт</span>
         <span class="brand-short" aria-hidden="true">Т.Р</span>
         <span class="brand-year">2026</span>
       </a>
 
-      <nav class="site-nav" aria-label="Разделы сайта">
-        <a href="#calcTop" class="nav-link is-active" data-nav="calcTop">Калькулятор</a>
+      <!-- Primary View Tabs (visible on desktop AND mobile) -->
+      <div class="view-tabs" id="mainViewTabs" role="tablist" aria-label="Режим работы">
+        <span class="view-tabs-thumb" aria-hidden="true"></span>
+        <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view="main">Калькулятор</button>
+        <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="catalog">
+          <span>Каталог</span>
+          <span class="view-tab-count">50</span>
+        </button>
+      </div>
+
+      <nav class="site-nav" aria-label="Разделы главной">
         <a href="#cinema" class="nav-link" data-nav="cinema">Обзор моделей</a>
-        <a href="#catalog" class="nav-link" data-nav="catalog">Проходные авто</a>
         <a href="#rules" class="nav-link" data-nav="rules">Правила 2026</a>
       </nav>
 
@@ -80,6 +111,10 @@
   </header>
 
   <main>
+    <!-- ================================================================
+         TAB 1: MAIN EXPERIENCE (HERO + SCROLL CINEMA + RULES)
+         ================================================================ -->
+    <div class="tab-view is-active" id="viewMain" role="tabpanel">
     <!-- ================================================================
          SCREEN 1: HERO SPATIAL COMPOSITION (VEHICLE STAGE + CALCULATOR)
          ================================================================ -->
@@ -517,45 +552,21 @@
         </div>
       </section>
 
-      <!-- Catalog of 18 Passable Cars <= 117.68 kW -->
-      <section id="catalog" class="gallery-section" aria-label="Каталог проходных автомобилей">
+      <!-- Catalog Teaser linking directly into the Dedicated Dark 50-Car Catalog Tab -->
+      <section id="catalogTeaser" class="gallery-section" aria-label="Переход в полный каталог 50 автомобилей">
         <div class="gallery-wrap">
-          <div class="section-header section-header--split">
-            <div>
-              <span class="section-index">БАЗА ФТС · 18 МОДЕЛЕЙ</span>
-              <h2 class="section-title">Проходные авто до 117,68 кВт</h2>
-              <p class="section-lead">Реальные импортные моторы с льготным утильсбором 5 200 ₽ (3–5 лет). Нажмите на любую строку, чтобы загрузить параметры в калькулятор.</p>
+          <div class="catalog-teaser-box">
+            <div class="catalog-teaser-copy">
+              <span class="section-index">ОТДЕЛЬНАЯ ВКЛАДКА · 50 МОДЕЛЕЙ · CN / KR / JP / EU</span>
+              <h2 class="section-title">Каталог из 50 отобранных авто</h2>
+              <p class="section-lead">46 проходных моделей до 117,68 кВт с льготным утильсбором 5 200 ₽ — от Mazda MX-5, BMW 118i и Mercedes CLA 180 до Honda Stepwgn и Suzuki Jimny — плюс 4 показательных сравнения выше порога.</p>
             </div>
-            <div class="catalog-controls">
-              <div class="seg-track seg-track--light cols-4" id="catFilterSeg" role="group" aria-label="Фильтр по стране">
-                <span class="seg-thumb" aria-hidden="true"></span>
-                <button type="button" class="seg-btn is-active" data-cat="all">Все</button>
-                <button type="button" class="seg-btn" data-cat="cn">CN</button>
-                <button type="button" class="seg-btn" data-cat="kr">KR</button>
-                <button type="button" class="seg-btn" data-cat="jp">JP</button>
-              </div>
-              <div class="search-field">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="catSearch" type="search" placeholder="Поиск модели..." enterkeyhint="search" autocomplete="off" />
-              </div>
+            <div class="catalog-teaser-actions">
+              <button type="button" class="btn-solid-dark" id="openCatalogTabBtn">
+                <span>Открыть тёмный каталог (50 авто)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
             </div>
-          </div>
-
-          <div class="catalog-table-shell">
-            <table class="catalog-table">
-              <thead>
-                <tr>
-                  <th>Модель</th>
-                  <th>Страна</th>
-                  <th>Двигатель</th>
-                  <th>Мощность</th>
-                  <th>Инвойс</th>
-                  <th class="col-right">Под ключ (оценка)</th>
-                </tr>
-              </thead>
-              <tbody id="catalogBody"></tbody>
-            </table>
-            <div id="catalogEmpty" class="catalog-empty is-hidden">По этому запросу моделей не найдено.</div>
           </div>
         </div>
       </section>
@@ -596,6 +607,103 @@
         </div>
       </footer>
     </div>
+    </div><!-- /#viewMain -->
+
+    <!-- ================================================================
+         TAB 2: DEDICATED DARK OBSIDIAN CATALOG (50 CURATED VEHICLES)
+         ================================================================ -->
+    <section class="tab-view catalog-dark-view" id="viewCatalog" role="tabpanel" aria-label="Каталог 50 автомобилей" hidden>
+      <div class="hairline-grid hairline-grid--dark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="catalog-dark-wrap">
+        <header class="dark-cat-hero">
+          <div class="dark-cat-head-left">
+            <span class="dark-cat-kicker">ОТОБРАННАЯ БАЗА 2026 · ЖИВОЙ ПЕРЕСЧЁТ ПО КУРСАМ ЦБ РФ</span>
+            <h1 class="dark-cat-title">Каталог из 50 авто</h1>
+            <p class="dark-cat-lead">В приоритете интересные модели строго до 117,68 кВт с льготным утильсбором 5 200 ₽ — от европейского премиума и японских родстеров до практичных кроссоверов и минивэнов. Нажмите на любую карточку, чтобы перенести её в калькулятор.</p>
+          </div>
+          <div class="dark-cat-stats" aria-label="Сводка каталога">
+            <div class="dstat">
+              <span class="dstat-val" id="catStatTotal">50</span>
+              <span class="dstat-lbl">моделей в базе</span>
+            </div>
+            <div class="dstat">
+              <span class="dstat-val is-ok" id="catStatPref">46</span>
+              <span class="dstat-lbl">льготный утиль</span>
+            </div>
+            <div class="dstat">
+              <span class="dstat-val">4</span>
+              <span class="dstat-lbl">CN · KR · JP · EU</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Precision Filter Dock -->
+        <div class="dark-filter-dock" id="darkFilterDock">
+          <div class="dock-row-top">
+            <div class="seg-track cols-5" id="catFilterSeg" role="group" aria-label="Фильтр по стране">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" class="seg-btn is-active" data-cat="all">Все</button>
+              <button type="button" class="seg-btn" data-cat="cn">CN</button>
+              <button type="button" class="seg-btn" data-cat="kr">KR</button>
+              <button type="button" class="seg-btn" data-cat="jp">JP</button>
+              <button type="button" class="seg-btn" data-cat="eu">EU</button>
+            </div>
+
+            <div class="dark-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="catSearch" type="search" placeholder="Поиск: BMW, MX-5, Stepwgn, Jimny..." enterkeyhint="search" autocomplete="off" />
+            </div>
+
+            <div class="dark-sort-wrap">
+              <select id="catSort" aria-label="Сортировка каталога">
+                <option value="priority">Приоритет: льготные и доступные</option>
+                <option value="price_asc">Сначала дешевле под ключ</option>
+                <option value="price_desc">Сначала дороже под ключ</option>
+                <option value="savings">Максимальная выгода vs РФ</option>
+                <option value="power_desc">Мощнее в лимите кВт</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dock-row-bottom">
+            <div class="body-filter-strip" id="catBodyFilter" role="group" aria-label="Тип кузова">
+              <button type="button" class="body-chip is-active" data-body="all">Все кузова</button>
+              <button type="button" class="body-chip" data-body="suv">Кроссоверы</button>
+              <button type="button" class="body-chip" data-body="sedan">Седаны</button>
+              <button type="button" class="body-chip" data-body="hatch">Хэтч и универсалы</button>
+              <button type="button" class="body-chip" data-body="minivan">Минивэны</button>
+              <button type="button" class="body-chip" data-body="fun">Драйв и 4×4</button>
+            </div>
+
+            <div class="dock-right-controls">
+              <label class="pref-toggle-label">
+                <span class="switch">
+                  <input type="checkbox" id="catOnlyPref" />
+                  <span class="switch-track"></span>
+                </span>
+                <span>Только льготный утиль</span>
+              </label>
+              <span class="dock-count" id="catResultsCount">50 из 50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 50-Car Architectural Dark Grid -->
+        <div class="dark-catalog-grid" id="catalogGrid"></div>
+        <div id="catalogEmpty" class="dark-catalog-empty is-hidden">
+          <p>По выбранным фильтрам моделей не найдено.</p>
+          <button type="button" class="btn-outline-dark" id="resetCatFiltersBtn">Сбросить фильтры</button>
+        </div>
+
+        <footer class="dark-cat-footer">
+          <span>Таможня.Расчёт · Все цены рассчитываются на лету по актуальным курсам ЦБ РФ и ставкам ФТС 2026</span>
+          <button type="button" class="btn-outline-dark" id="backToCalcFooterBtn">Вернуться в калькулятор</button>
+        </footer>
+      </div>
+    </section>
   </main>
 
   <!-- ================================================================
@@ -670,6 +778,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

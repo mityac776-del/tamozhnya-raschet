@@ -180,29 +180,79 @@
   // 4 signature film scenes for the pinned Scroll Experience
   const CINEMA_SCENES = CAR_PRESETS.slice(0, 4);
 
-  // 18 реальных проходных импортных авто <= 117.68 кВт
-  const PASSABLE_CATALOG = [
-    { name: 'Kia Seltos 2.0 (G4NH)', country: 'kr', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 18500000, cur: 'KRW', rf: 2850000 },
-    { name: 'Hyundai Avante / Elantra 1.6', country: 'kr', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 15800000, cur: 'KRW', rf: 2350000 },
-    { name: 'Kia K3 1.6 (Smartstream)', country: 'kr', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14500000, cur: 'KRW', rf: 2200000 },
-    { name: 'Hyundai Kona 2.0', country: 'kr', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 17900000, cur: 'KRW', rf: 2750000 },
-    { name: 'Kia Soul 1.6 (G4FG)', country: 'kr', age: 'mid', fuel: 'ice', cc: 1591, kw: 90.5, hp: 123, price: 14900000, cur: 'KRW', rf: 2250000 },
-    { name: 'Mazda CX-5 2.0 (SkyActiv CN)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1998, kw: 114.0, hp: 155, price: 118000, cur: 'CNY', rf: 3150000 },
-    { name: 'Mazda 3 Axela 2.0 (CN)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 89000, cur: 'CNY', rf: 2550000 },
-    { name: 'Toyota Corolla 1.5 (CN)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1490, kw: 89.0, hp: 121, price: 78000, cur: 'CNY', rf: 2250000 },
-    { name: 'Skoda Karoq 1.4 TSI (110 кВт)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 96000, cur: 'CNY', rf: 2650000 },
-    { name: 'Audi A3L / Q2L 1.4 TFSI (110 кВт)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 132000, cur: 'CNY', rf: 3150000 },
-    { name: 'VW Bora / Lavida 1.5 (атмо)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1498, kw: 83.0, hp: 113, price: 74000, cur: 'CNY', rf: 2150000 },
-    { name: 'Geely Coolray / Binyue 1.5 (атмо)', country: 'cn', age: 'mid', fuel: 'ice', cc: 1499, kw: 93.0, hp: 126, price: 68000, cur: 'CNY', rf: 2050000 },
-    { name: 'Honda Stepwgn 1.5 Turbo', country: 'jp', age: 'mid', fuel: 'ice', cc: 1496, kw: 110.3, hp: 150, price: 2450000, cur: 'JPY', rf: 2950000 },
-    { name: 'Honda Freed 1.5 (L15B)', country: 'jp', age: 'mid', fuel: 'ice', cc: 1496, kw: 95.0, hp: 129, price: 1650000, cur: 'JPY', rf: 2150000 },
-    { name: 'Honda Vezel 1.5 (атмо)', country: 'jp', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1950000, cur: 'JPY', rf: 2450000 },
-    { name: 'Honda Fit 1.5 (GR1)', country: 'jp', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1250000, cur: 'JPY', rf: 1750000 },
-    { name: 'Toyota Yaris Cross 1.5', country: 'jp', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1850000, cur: 'JPY', rf: 2350000 },
-    { name: 'Subaru Impreza 1.6 AWD', country: 'jp', age: 'mid', fuel: 'ice', cc: 1599, kw: 85.0, hp: 115, price: 1420000, cur: 'JPY', rf: 1980000 }
+  const BODY_LABELS = {
+    suv: 'Кроссовер',
+    sedan: 'Седан',
+    hatch: 'Хэтч / Универсал',
+    minivan: 'Минивэн',
+    fun: 'Драйв / 4×4'
+  };
+
+  // 50 отобранных реальных автомобилей: 46 строго проходных до 117,68 кВт (льготный утиль 5 200 ₽) + 4 показательных выше порога
+  const CATALOG_50 = [
+    // Корея (KR) — 12 проходных моделей
+    { name: 'Kia Seltos 2.0 (G4NH)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 18500000, cur: 'KRW', rf: 2850000, note: 'Надёжный атмосферник и автомат — один из самых ликвидных вариантов из Кореи.' },
+    { name: 'Hyundai Avante / Elantra 1.6', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 15800000, cur: 'KRW', rf: 2350000, note: 'Малый объём 1.6 л и большой запас до порога кВт — экономичная растаможка.' },
+    { name: 'Kia K3 1.6 (Smartstream)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14500000, cur: 'KRW', rf: 2200000, note: 'Современный корейский C-класс по цене подержанного B-сегмента в РФ.' },
+    { name: 'Hyundai Kona 2.0', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 17900000, cur: 'KRW', rf: 2750000, note: 'Компактный городской кроссовер с ярким дизайном и богатыми комплектациями.' },
+    { name: 'Kia Soul 1.6 (G4FG)', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1591, kw: 90.5, hp: 123, price: 14900000, cur: 'KRW', rf: 2250000, note: 'Просторный салон при компактной длине и классический 6-ступенчатый автомат.' },
+    { name: 'Hyundai Sonata DN8 2.0 (G4NM)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 19800000, cur: 'KRW', rf: 3050000, note: 'Бизнес-седан ровно по верхней границе льготы — проверяйте 117,6 кВт в инвойсе.' },
+    { name: 'Kia K5 DL3 2.0 (CVVL)', country: 'kr', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1999, kw: 117.6, hp: 160, price: 20500000, cur: 'KRW', rf: 3150000, note: 'Популярный фастбэк-седан с версией 160 л.с. ровно на границе 117,68 кВт.' },
+    { name: 'Hyundai Tucson NX4 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 22400000, cur: 'KRW', rf: 3450000, note: 'Полноразмерный семейный кроссовер на классическом 2.0 атмо под льготу.' },
+    { name: 'Kia Sportage NQ5 2.0 (атмо)', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1999, kw: 114.7, hp: 156, price: 23100000, cur: 'KRW', rf: 3550000, note: 'Актуальное поколение NQ5 с корейским 2.0 мотором без коммерческого утиля.' },
+    { name: 'Hyundai Venue 1.6', country: 'kr', body: 'suv', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 14200000, cur: 'KRW', rf: 2150000, note: 'Высокая посадка, простой мотор 1.6 и минимальная стоимость владения.' },
+    { name: 'Kia Morning / Picanto 1.0', country: 'kr', body: 'hatch', age: 'mid', fuel: 'ice', cc: 998, kw: 55.9, hp: 76, price: 10800000, cur: 'KRW', rf: 1520000, note: 'Минимальная ставка пошлины 1,5 €/см³ благодаря объёму до 1 000 см³.' },
+    { name: 'Hyundai Casper 1.0 Turbo', country: 'kr', body: 'fun', age: 'mid', fuel: 'ice', cc: 998, kw: 73.5, hp: 100, price: 13600000, cur: 'KRW', rf: 1850000, note: 'Харизматичный мини-кроссовер с турбо 1.0 и минимальной пошлиной 1,5 €/см³.' },
+
+    // Китай (CN) — 12 проходных моделей
+    { name: 'Mazda CX-5 2.0 (SkyActiv CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 114.0, hp: 155, price: 118000, cur: 'CNY', rf: 3150000, note: 'Японская инженерия, чистые 114 кВт и отличная управляемость.' },
+    { name: 'Mazda 3 Axela 2.0 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 89000, cur: 'CNY', rf: 2550000, note: 'Один из самых красивых седанов C-класса с атмосферным 2.0 и АКПП.' },
+    { name: 'Mazda CX-30 2.0 (CN)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1998, kw: 116.0, hp: 158, price: 94000, cur: 'CNY', rf: 2680000, note: 'Компактный кроссовер с премиальным интерьером и 116 кВт под льготу.' },
+    { name: 'Toyota Corolla 1.5 (CN)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1490, kw: 89.0, hp: 121, price: 78000, cur: 'CNY', rf: 2250000, note: 'Пошлина 1,7 €/см³ за счёт объёма до 1,5 л и проверенная надёжность Toyota.' },
+    { name: 'Skoda Karoq 1.4 TSI (110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 96000, cur: 'CNY', rf: 2650000, note: 'Мотор EA211 1.4 TSI (110 кВт) идеально проходит и по объёму, и по мощности.' },
+    { name: 'Audi A3L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 132000, cur: 'CNY', rf: 3150000, note: 'Удлинённый седан Audi из Китая: пошлина 1,7 €/см³ и утиль 5 200 ₽.' },
+    { name: 'Audi Q2L 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 124000, cur: 'CNY', rf: 2980000, note: 'Компактный премиальный кроссовер с низким таможенным сбором.' },
+    { name: 'Audi Q3 35 TFSI (1.4T 110 кВт)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 146000, cur: 'CNY', rf: 3450000, note: 'Полноценный кроссовер Audi в бюджете массовых моделей РФ.' },
+    { name: 'VW T-Roc / Tharu 1.4 TSI', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1395, kw: 110.0, hp: 150, price: 104000, cur: 'CNY', rf: 2780000, note: 'Европейская платформа MQB и проверенная связка 1.4 TSI + DSG.' },
+    { name: 'VW Bora / Lavida 1.5 (атмо)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 83.0, hp: 113, price: 74000, cur: 'CNY', rf: 2150000, note: 'Простой атмосферник 1.5 + классический автомат Aisin.' },
+    { name: 'Geely Coolray / Binyue 1.5 (атмо)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 93.0, hp: 126, price: 68000, cur: 'CNY', rf: 2050000, note: 'Один из самых бюджетных современных кроссоверов под ключ.' },
+    { name: 'Honda Civic 180 Turbo (95 кВт)', country: 'cn', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1498, kw: 95.0, hp: 129, price: 98000, cur: 'CNY', rf: 2650000, note: 'Версия 180 Turbo (95 кВт) проходит по льготе в отличие от 240 Turbo.' },
+
+    // Япония (JP) — 14 проходных моделей (включая родстер, рамный 4×4, хот-хэтч и минивэны)
+    { name: 'Mazda MX-5 Roadster 1.5 (ND)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1496, kw: 97.0, hp: 132, price: 2250000, cur: 'JPY', rf: 2850000, note: 'Настоящий заднеприводный родстер с пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
+    { name: 'Suzuki Jimny Sierra 1.5 AWD (JB74)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1462, kw: 75.0, hp: 102, price: 2150000, cur: 'JPY', rf: 2750000, note: 'Культовый рамный внедорожник с понижайкой и минимальной пошлиной 1.5 л.' },
+    { name: 'Suzuki Swift Sport 1.4 Turbo (ZC33S)', country: 'jp', body: 'fun', age: 'mid', fuel: 'ice', cc: 1373, kw: 103.0, hp: 140, price: 1750000, cur: 'JPY', rf: 2350000, note: 'Вес меньше тонны и 140 турбосил — лучший бюджетный хот-хэтч под льготу.' },
+    { name: 'Honda Stepwgn 1.5 Turbo (RP/RP6)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 110.3, hp: 150, price: 2450000, cur: 'JPY', rf: 2950000, note: 'Эталонный семейный минивэн с дверью Waku-Waku и турбомотором 1.5.' },
+    { name: 'Honda Freed 1.5 (L15B)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1496, kw: 95.0, hp: 129, price: 1650000, cur: 'JPY', rf: 2150000, note: 'Компактвэн на 6–7 мест с ровным полом и сдвижными дверями.' },
+    { name: 'Honda Vezel 1.5 (RU1 / RV3)', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1950000, cur: 'JPY', rf: 2450000, note: 'Японский бестселлер с трансформируемым салоном Magic Seats.' },
+    { name: 'Honda Fit 1.5 (GR1)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1496, kw: 87.0, hp: 118, price: 1250000, cur: 'JPY', rf: 1750000, note: 'Свежее поколение GR1: минимальный расход и просторнее многих кроссоверов.' },
+    { name: 'Toyota Yaris Cross 1.5', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1850000, cur: 'JPY', rf: 2350000, note: 'Компактный городской кроссовер Toyota на новой платформе TNGA-B.' },
+    { name: 'Subaru Impreza 1.6 AWD', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1599, kw: 85.0, hp: 115, price: 1420000, cur: 'JPY', rf: 1980000, note: 'Симметричный полный привод и комплекс безопасности EyeSight.' },
+    { name: 'Toyota C-HR 1.2 Turbo AWD', country: 'jp', body: 'suv', age: 'mid', fuel: 'ice', cc: 1197, kw: 85.0, hp: 116, price: 1680000, cur: 'JPY', rf: 2250000, note: 'Яркий купе-кроссовер с полным приводом и пошлиной до 1,5 л.' },
+    { name: 'Toyota Corolla Touring 1.8 (атмо)', country: 'jp', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1797, kw: 103.0, hp: 140, price: 1720000, cur: 'JPY', rf: 2350000, note: 'Практичный универсал с низким центром тяжести и большим багажником.' },
+    { name: 'Toyota Sienta 1.5', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1490, kw: 88.0, hp: 120, price: 1580000, cur: 'JPY', rf: 2050000, note: 'Уютный городской 7-местный компактвэн с электроприводом дверей.' },
+    { name: 'Toyota Voxy / Noah 2.0 (3ZR)', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 1986, kw: 112.0, hp: 152, price: 2650000, cur: 'JPY', rf: 3350000, note: 'Полноразмерный японский минивэн с надёжным 2.0 мотором до 117 кВт.' },
+    { name: 'Mitsubishi Delica Mini 0.66T AWD', country: 'jp', body: 'minivan', age: 'mid', fuel: 'ice', cc: 658, kw: 47.0, hp: 64, price: 1380000, cur: 'JPY', rf: 1720000, note: 'Кей-кар с брутальным образом Delica, полным приводом и пошлиной 1,5 €/см³.' },
+
+    // Европа (EU) — 8 премиальных и драйверских проходных моделей ≤ 117,68 кВт
+    { name: 'BMW 118i (F40, 1.5T 103 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1499, kw: 103.0, hp: 140, price: 19800, cur: 'EUR', rf: 3450000, note: 'Настоящий европейский BMW с объёмом 1 499 см³ (1,7 €/см³) и льготным утилем.' },
+    { name: 'BMW X1 sDrive18i (1.5T 100 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 22500, cur: 'EUR', rf: 3850000, note: 'Премиальный компактный кроссовер BMW с пошлиной 1,7 €/см³.' },
+    { name: 'Mercedes-Benz A 180 (W177, 100 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 20900, cur: 'EUR', rf: 3650000, note: 'Цифровой кокпит MBUX, 1,33 турбо и чистая льгота по утильсбору.' },
+    { name: 'Mercedes-Benz CLA 180 (C118, 100 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1332, kw: 100.0, hp: 136, price: 23800, cur: 'EUR', rf: 4100000, note: 'Безрамочный купе-седан с минимальной пошлиной 1,7 €/см³ и утилем 5 200 ₽.' },
+    { name: 'MINI Cooper 1.5 Turbo (F56, 100 кВт)', country: 'eu', body: 'fun', age: 'mid', fuel: 'ice', cc: 1499, kw: 100.0, hp: 136, price: 18400, cur: 'EUR', rf: 3200000, note: 'Картинговая рулёжка, мотор BMW B38 1.5T и проходные 100 кВт.' },
+    { name: 'Volvo XC40 T3 (1.5T 115 кВт)', country: 'eu', body: 'suv', age: 'mid', fuel: 'ice', cc: 1477, kw: 115.0, hp: 156, price: 23200, cur: 'EUR', rf: 3950000, note: 'Шведский дизайн и безопасность: 1 477 см³ и 115 кВт строго в лимите.' },
+    { name: 'VW Golf 8 1.5 TSI (110 кВт EU)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18900, cur: 'EUR', rf: 3350000, note: 'Европейская прошивка 110 кВт — в отличие от китайской 118 кВт проходит по льготе.' },
+    { name: 'Skoda Octavia A8 1.5 TSI (110 кВт)', country: 'eu', body: 'hatch', age: 'mid', fuel: 'ice', cc: 1498, kw: 110.0, hp: 150, price: 18500, cur: 'EUR', rf: 3250000, note: 'Огромный лифтбек с пошлиной 1,7 €/см³ и 110 кВт без коммерческого утиля.' },
+
+    // 4 показательных модели выше порога 117,68 кВт / 58,84 кВт (для наглядного сравнения!)
+    { name: 'VW 1.5 TSI (CN, 118 кВт — ловушка)', country: 'cn', body: 'hatch', age: 'new', fuel: 'ice', cc: 1498, kw: 118.0, hp: 160.4, price: 128000, cur: 'CNY', rf: 3250000, note: 'Превышает порог на 0,32 кВт — вместо 3 400 ₽ начисляется коммерческий утиль 900 000 ₽.' },
+    { name: 'Toyota RAV4 2.0 (CN, 171 л.с.)', country: 'cn', body: 'suv', age: 'mid', fuel: 'ice', cc: 1987, kw: 125.8, hp: 171, price: 138000, cur: 'CNY', rf: 3650000, note: 'Пример кроссовера выше лимита: коммерческий утильсбор добавляет ~1,49 млн ₽.' },
+    { name: 'BMW 320i (G20, 2.0T 135 кВт)', country: 'eu', body: 'sedan', age: 'mid', fuel: 'ice', cc: 1998, kw: 135.0, hp: 184, price: 27500, cur: 'EUR', rf: 5400000, note: 'Заднеприводная «тройка» выше порога 117,68 кВт — сравните бюджет с 118i и CLA 180.' },
+    { name: 'Zeekr 001 EV (272 л.с.)', country: 'cn', body: 'fun', age: 'new', fuel: 'ev', cc: 0, kw: 200.1, hp: 272, price: 225000, cur: 'CNY', rf: 6100000, note: 'Электромобиль свыше 58,84 кВт: пошлина 15% + акциз + НДС 20% + коммерческий утиль.' }
   ];
 
   const state = {
+    activeView: 'main',
     country: 'cn',
     age: 'mid',
     fuel: 'ice',
@@ -211,6 +261,9 @@
     heroCarIndex: 0,
     activePhotoSlot: 'A',
     catFilter: 'all',
+    catBody: 'all',
+    catOnlyPref: false,
+    catSort: 'priority',
     catQuery: '',
     advancedOpen: false,
     drawerOpen: false,
@@ -559,7 +612,7 @@
      ========================================================================== */
   let textSwapTimer = null;
 
-  function setHeroVisual(preset) {
+  function setHeroVisual(preset, customTitle = null, customShort = null) {
     if (!preset) return;
     document.documentElement.style.setProperty('--scene-accent', preset.accent || '#B8322A');
 
@@ -575,7 +628,7 @@
       inImg.src = targetSrc;
       inImg.srcset = `${preset.img900} 900w, ${preset.img1600} 1344w`;
       inImg.sizes = '100vw';
-      inImg.alt = preset.alt || preset.name;
+      inImg.alt = customTitle || preset.alt || preset.name;
     }
 
     outgoing.classList.remove('is-active');
@@ -589,19 +642,21 @@
     state.activePhotoSlot = state.activePhotoSlot === 'A' ? 'B' : 'A';
 
     // Masked kinetic title update (interruptible)
+    const displayTitle = customTitle || preset.name;
+    const displayWord = customShort || preset.shortName || displayTitle.toUpperCase();
     const backWord = document.getElementById('heroBackdropWord');
     const titleInner = document.getElementById('heroTitleInner');
     clearTimeout(textSwapTimer);
 
     if (prefersReducedMotion()) {
-      backWord.textContent = preset.shortName || preset.name.toUpperCase();
-      titleInner.textContent = preset.name;
+      backWord.textContent = displayWord;
+      titleInner.textContent = displayTitle;
     } else {
       backWord.classList.add('is-swapping');
       titleInner.classList.add('is-swapping');
       textSwapTimer = setTimeout(() => {
-        backWord.textContent = preset.shortName || preset.name.toUpperCase();
-        titleInner.textContent = preset.name;
+        backWord.textContent = displayWord;
+        titleInner.textContent = displayTitle;
         requestAnimationFrame(() => {
           backWord.classList.remove('is-swapping');
           titleInner.classList.remove('is-swapping');
@@ -874,10 +929,11 @@
     state.customLabel = v.id ? null : v.name;
 
     if (v.img1600) {
-      setHeroVisual(v);
+      setHeroVisual(v, v.name, v.shortName);
     } else if (opts.fallbackVisualCountry) {
       const match = CAR_PRESETS.find((p) => p.country === opts.fallbackVisualCountry) || CAR_PRESETS[0];
-      setHeroVisual(match);
+      const shortWord = (v.name || '').split('(')[0].trim().split(/\s+/).slice(0, 2).join(' ').toUpperCase();
+      setHeroVisual(match, v.name, shortWord);
     }
 
     syncFuelUI();
@@ -997,8 +1053,13 @@
       const vh = window.innerHeight || 900;
       const reduce = prefersReducedMotion();
 
-      // Header scroll & light-gallery tone adaptation
+      // Header scroll & light-gallery tone adaptation (dark catalog ALWAYS stays obsidian)
       header.classList.toggle('is-scrolled', scrollY > 40);
+      if (state.activeView === 'catalog') {
+        header.classList.remove('is-light');
+        navLinks.forEach((a) => a.classList.remove('is-active'));
+        return;
+      }
       if (gallery) {
         const gTop = gallery.getBoundingClientRect().top;
         header.classList.toggle('is-light', gTop <= 62);
@@ -1213,54 +1274,275 @@
   }
 
   /* ==========================================================================
-     CATALOG & SAVED HISTORY
+     WELCOME INTRO ANIMATION (117.68 kW CALIBRATION + SHUTTER REVEAL)
+     ========================================================================== */
+  function runWelcomeIntro() {
+    const overlay = document.getElementById('introOverlay');
+    const heroStage = document.getElementById('calcTop');
+    if (!overlay) return;
+
+    if (prefersReducedMotion()) {
+      overlay.classList.add('is-done');
+      return;
+    }
+
+    const valEl = document.getElementById('introGaugeVal');
+    const lblEl = document.getElementById('introGaugeLabel');
+    const fillEl = document.getElementById('introGaugeFill');
+    const skipBtn = document.getElementById('introSkipBtn');
+
+    let finished = false;
+    let rafHandle = null;
+
+    function finishIntro(instant = false) {
+      if (finished) return;
+      finished = true;
+      if (rafHandle) cancelAnimationFrame(rafHandle);
+      window.removeEventListener('keydown', onKeySkip);
+
+      overlay.classList.add('is-revealing');
+      if (heroStage) {
+        heroStage.classList.add('is-entering');
+        setTimeout(() => heroStage.classList.remove('is-entering'), 900);
+      }
+      setTimeout(() => {
+        overlay.classList.add('is-done');
+      }, instant ? 260 : 640);
+    }
+
+    function onKeySkip(e) {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        finishIntro(true);
+      }
+    }
+
+    if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); finishIntro(true); });
+    overlay.addEventListener('click', () => finishIntro(true));
+    window.addEventListener('keydown', onKeySkip);
+
+    const start = performance.now();
+    const duration = 900;
+
+    function tick(now) {
+      if (finished) return;
+      const t = Math.min(1, (now - start) / duration);
+      // Cubic ease-out calibration curve
+      const eased = 1 - Math.pow(1 - t, 3);
+      const currentKw = eased * ICE_KW_LIMIT;
+      if (valEl) valEl.textContent = `${currentKw.toFixed(2).padStart(6, '0')} кВт`;
+      if (fillEl) fillEl.style.transform = `scaleX(${eased.toFixed(4)})`;
+
+      if (t < 1) {
+        rafHandle = requestAnimationFrame(tick);
+      } else {
+        if (valEl) {
+          valEl.textContent = '117,68 кВт';
+          valEl.classList.add('is-locked');
+        }
+        if (lblEl) lblEl.textContent = 'ПОРОГ ЛЬГОТНОГО УТИЛЬСБОРА · ОК';
+        setTimeout(() => finishIntro(false), 320);
+      }
+    }
+
+    rafHandle = requestAnimationFrame(tick);
+  }
+
+  /* ==========================================================================
+     PRIMARY TAB SWITCHER (MAIN CALCULATOR <-> DARK 50-CAR CATALOG)
+     ========================================================================== */
+  function switchView(view, opts = {}) {
+    if (view !== 'main' && view !== 'catalog') view = 'main';
+    state.activeView = view;
+
+    const mainEl = document.getElementById('viewMain');
+    const catEl = document.getElementById('viewCatalog');
+    const header = document.getElementById('siteHeader');
+    const tabsWrap = document.getElementById('mainViewTabs');
+    const thumb = tabsWrap?.querySelector('.view-tabs-thumb');
+
+    if (mainEl) mainEl.hidden = view !== 'main';
+    if (catEl) catEl.hidden = view !== 'catalog';
+
+    document.querySelectorAll('#mainViewTabs .view-tab').forEach((btn, idx) => {
+      const isAct = btn.dataset.view === view;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+      if (isAct && thumb) {
+        thumb.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
+      }
+    });
+
+    if (view === 'catalog') {
+      header.classList.remove('is-light');
+      updateSegThumb('catFilterSeg');
+      renderCatalog();
+    }
+
+    if (!opts.keepScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    if (!opts.skipHash) {
+      const nextHash = view === 'catalog' ? '#catalog' : (opts.anchor ? `#${opts.anchor}` : '#calcTop');
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', nextHash);
+        } else {
+          window.location.hash = nextHash;
+        }
+      } catch (e) {}
+    }
+
+    // Trigger scroll sync for header & sticky cinema
+    window.dispatchEvent(new Event('scroll'));
+  }
+
+  /* ==========================================================================
+     DARK 50-CAR CATALOG & SAVED HISTORY
      ========================================================================== */
   function renderCatalog() {
-    const body = document.getElementById('catalogBody');
+    const grid = document.getElementById('catalogGrid');
     const emptyEl = document.getElementById('catalogEmpty');
+    if (!grid) return;
+
     const q = state.catQuery.trim().toLowerCase();
-    const list = PASSABLE_CATALOG.filter((item) => {
+
+    // Compute live estimate for each vehicle using exact calculator formulas
+    const enriched = CATALOG_50.map((item) => {
+      const est = computeVehicleEstimate({
+        ...item,
+        unit: 'kw',
+        power: item.kw,
+        elecKw: 0,
+        purpose: 'personal'
+      });
+      const savings = (item.rf || 0) - est.total;
+      return { item, est, savings, isComm: est.util.isCommercial };
+    });
+
+    const totalPref = enriched.filter((x) => !x.isComm).length;
+    const statTotal = document.getElementById('catStatTotal');
+    const statPref = document.getElementById('catStatPref');
+    if (statTotal) statTotal.textContent = String(enriched.length);
+    if (statPref) statPref.textContent = String(totalPref);
+
+    let list = enriched.filter(({ item, isComm }) => {
       if (state.catFilter !== 'all' && item.country !== state.catFilter) return false;
-      if (q && !item.name.toLowerCase().includes(q)) return false;
+      if (state.catBody !== 'all' && item.body !== state.catBody) return false;
+      if (state.catOnlyPref && isComm) return false;
+      if (q) {
+        const hay = `${item.name} ${item.note} ${COUNTRY_PRESETS[item.country]?.name || ''} ${BODY_LABELS[item.body] || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
 
-    const countryNames = { cn: 'CN Китай', kr: 'KR Корея', jp: 'JP Япония' };
-    body.innerHTML = '';
+    // Sort
+    list.sort((a, b) => {
+      switch (state.catSort) {
+        case 'price_asc':
+          return a.est.total - b.est.total;
+        case 'price_desc':
+          return b.est.total - a.est.total;
+        case 'savings':
+          return b.savings - a.savings;
+        case 'power_desc':
+          if (a.isComm !== b.isComm) return a.isComm ? 1 : -1;
+          return b.item.kw - a.item.kw;
+        case 'priority':
+        default:
+          if (a.isComm !== b.isComm) return a.isComm ? 1 : -1;
+          return a.est.total - b.est.total;
+      }
+    });
+
+    const countEl = document.getElementById('catResultsCount');
+    if (countEl) countEl.textContent = `${list.length} из ${enriched.length}`;
+
+    grid.innerHTML = '';
     emptyEl.classList.toggle('is-hidden', list.length > 0);
 
-    for (const item of list) {
-      const tr = document.createElement('tr');
-      tr.tabIndex = 0;
-      const est = estimateRowTotal(item);
-      tr.innerHTML = `
-        <td class="cat-model">${item.name}</td>
-        <td><span class="cat-country">${countryNames[item.country]}</span></td>
-        <td>${(item.cc / 1000).toFixed(1)} л (${item.cc} см³)</td>
-        <td><strong>${item.kw} кВт</strong> · ${item.hp} л.с.</td>
-        <td>${item.price.toLocaleString('ru-RU')} ${item.cur}</td>
-        <td class="cat-est col-right">~${rub(est)}</td>
+    const frag = document.createDocumentFragment();
+    for (const { item, est, savings, isComm } of list) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      const isBorder = est.util.isBorderline;
+      card.className = 'v-card' + (isComm ? ' is-comm' : '');
+
+      const kwLim = est.util.kwLimit;
+      const pct = Math.min(100, (item.kw / kwLim) * 100);
+      const fillClass = isComm ? 'is-comm' : isBorder ? 'is-caution' : '';
+      const utilLabel = isComm
+        ? `Ком. утиль ${rubCompact(est.util.amount)}`
+        : `Льгота ${rub(est.util.amount)}`;
+
+      const ccLabel = item.fuel === 'ev' ? 'Электро' : `${(item.cc / 1000).toFixed(1)} л · ${item.cc} см³`;
+      const savText = savings >= 0
+        ? `Выгода ~${rubCompact(savings)} vs РФ`
+        : `Выше РФ на ~${rubCompact(Math.abs(savings))}`;
+
+      card.innerHTML = `
+        <div>
+          <div class="v-card-top">
+            <div class="v-card-meta-left">
+              <span class="v-card-iso">${item.country.toUpperCase()}</span>
+              <span>${BODY_LABELS[item.body] || ''}</span>
+              <span>· ${AGE_LABELS[item.age]}</span>
+            </div>
+            <span class="v-card-util ${fillClass}">${utilLabel}</span>
+          </div>
+          <h3 class="v-card-name">${item.name}</h3>
+          <p class="v-card-note">${item.note}</p>
+        </div>
+
+        <div class="v-kw-meter">
+          <div class="v-kw-row">
+            <span>${ccLabel}</span>
+            <span><strong>${item.kw.toFixed(1)} кВт</strong> · ${Math.round(item.hp)} л.с.</span>
+          </div>
+          <div class="v-kw-track" aria-hidden="true">
+            <span class="v-kw-fill ${fillClass}" style="width:${pct.toFixed(1)}%"></span>
+          </div>
+        </div>
+
+        <div class="v-card-bottom">
+          <div class="v-card-price-block">
+            <span class="v-card-invoice">${item.price.toLocaleString('ru-RU')} ${item.cur}</span>
+            <span class="v-card-total">~${rub(est.total)}</span>
+            <span class="v-card-savings ${savings < 0 ? 'is-loss' : ''}">${savText}</span>
+          </div>
+          <span class="v-card-go">
+            <span>В расчёт</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </div>
       `;
-      const pick = () => {
+
+      card.addEventListener('click', () => {
+        // Match hero photo if available, otherwise fallback by country
+        const presetMatch = CAR_PRESETS.find((p) => item.name.toLowerCase().includes(p.shortName.toLowerCase().split(' ')[0]) && p.country === item.country);
         loadVehicleIntoCalc(
-          { ...item, unit: 'kw', power: item.kw, elecKw: 0 },
+          {
+            ...item,
+            id: presetMatch ? presetMatch.id : null,
+            img1600: presetMatch ? presetMatch.img1600 : undefined,
+            img900: presetMatch ? presetMatch.img900 : undefined,
+            shortName: presetMatch ? presetMatch.shortName : item.name.toUpperCase().slice(0, 14),
+            accent: presetMatch ? presetMatch.accent : undefined,
+            unit: 'kw',
+            power: item.kw,
+            elecKw: 0
+          },
           { fallbackVisualCountry: item.country }
         );
-        document.getElementById('calcTop').scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start'
-        });
-        showToast(`Подставлено: ${item.name}`);
-      };
-      tr.addEventListener('click', pick);
-      tr.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          pick();
-        }
+        switchView('main');
+        showToast(`Подставлено в калькулятор: ${item.name}`);
       });
-      body.appendChild(tr);
+
+      frag.appendChild(card);
     }
+
+    grid.appendChild(frag);
   }
 
   function renderHistory() {
@@ -1346,6 +1628,71 @@
         setSeg('purposeSeg', 'purpose', b.dataset.purpose);
         calculate();
       });
+    });
+
+    // Primary View Tabs (Calculator <-> Dark 50-Car Catalog)
+    document.querySelectorAll('#mainViewTabs .view-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
+      if (state.activeView !== 'main') {
+        e.preventDefault();
+        switchView('main');
+      }
+    });
+
+    document.querySelectorAll('.site-nav .nav-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.nav;
+        if (state.activeView !== 'main') {
+          e.preventDefault();
+          switchView('main', { keepScroll: true, anchor: targetId });
+          requestAnimationFrame(() => {
+            document.getElementById(targetId)?.scrollIntoView({
+              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          });
+        }
+      });
+    });
+
+    document.getElementById('openCatalogTabBtn')?.addEventListener('click', () => switchView('catalog'));
+    document.getElementById('backToCalcFooterBtn')?.addEventListener('click', () => switchView('main'));
+
+    // Dark Catalog body chips, preferential toggle, sort & reset
+    document.querySelectorAll('#catBodyFilter .body-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.catBody = btn.dataset.body;
+        document.querySelectorAll('#catBodyFilter .body-chip').forEach((x) => x.classList.toggle('is-active', x === btn));
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('catOnlyPref')?.addEventListener('change', (e) => {
+      state.catOnlyPref = e.target.checked;
+      renderCatalog();
+    });
+
+    document.getElementById('catSort')?.addEventListener('change', (e) => {
+      state.catSort = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('resetCatFiltersBtn')?.addEventListener('click', () => {
+      state.catFilter = 'all';
+      state.catBody = 'all';
+      state.catOnlyPref = false;
+      state.catQuery = '';
+      state.catSort = 'priority';
+      document.getElementById('catSearch').value = '';
+      document.getElementById('catOnlyPref').checked = false;
+      document.getElementById('catSort').value = 'priority';
+      document.querySelectorAll('#catFilterSeg .seg-btn').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
+      document.querySelectorAll('#catBodyFilter .body-chip').forEach((x) => x.classList.toggle('is-active', x.dataset.body === 'all'));
+      updateSegThumb('catFilterSeg');
+      renderCatalog();
     });
 
     document.querySelectorAll('#catFilterSeg .seg-btn').forEach((b) => {
@@ -1462,14 +1809,8 @@
   }
 
   /* ==========================================================================
-     BOOTSTRAP (INSTANT INTERACTIVITY — ZERO LOADING GATE)
+     BOOTSTRAP
      ========================================================================== */
-  const heroStage = document.getElementById('calcTop');
-  if (heroStage && !prefersReducedMotion()) {
-    heroStage.classList.add('is-entering');
-    setTimeout(() => heroStage.classList.remove('is-entering'), 900);
-  }
-
   renderRates();
   bindEvents();
   initDrawerGestures();
@@ -1480,4 +1821,17 @@
   renderHistory();
   initScrollCinema();
   fetchCbrRates(false);
+
+  if (window.location.hash === '#catalog') {
+    switchView('catalog', { skipHash: true });
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#catalog' && state.activeView !== 'catalog') {
+      switchView('catalog', { skipHash: true });
+    } else if (window.location.hash !== '#catalog' && state.activeView === 'catalog') {
+      switchView('main', { skipHash: true });
+    }
+  });
+
+  runWelcomeIntro();
 })();
