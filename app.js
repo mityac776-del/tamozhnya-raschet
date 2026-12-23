@@ -1,5 +1,6 @@
-// Таможня.Расчёт — Калькулятор растаможки и пригона авто 2026
-// Учитывает: порог 117,68 кВт (58,84 кВт EV/посл.гибрид), параллельные гибриды, спред перевода, сравнение с РФ, каталог 18 проходных авто
+// Таможня.Расчёт 2026 — Editorial Automotive Web Experience
+// Бизнес-логика расчётов сохранена 1:1 (пошлина ЕТС, утильсбор строго по кВт: 117,68 / 58,84 кВт,
+// параллельные гибриды, спред перевода, курсы ЦБ РФ, сравнение с РФ, каталог 18 проходных авто).
 (() => {
   const KW_PER_HP = 0.73549875;
   const ICE_KW_LIMIT = 117.68;
@@ -16,22 +17,170 @@
   };
 
   const COUNTRY_PRESETS = {
-    cn: { cur: 'CNY', delivery: 220000, broker: 115000, commission: 70000 },
-    kr: { cur: 'KRW', delivery: 240000, broker: 115000, commission: 80000 },
-    jp: { cur: 'JPY', delivery: 210000, broker: 105000, commission: 60000 },
-    eu: { cur: 'EUR', delivery: 320000, broker: 130000, commission: 90000 }
+    cn: { name: 'Китай', cur: 'CNY', delivery: 220000, broker: 115000, commission: 70000 },
+    kr: { name: 'Корея', cur: 'KRW', delivery: 240000, broker: 115000, commission: 80000 },
+    jp: { name: 'Япония', cur: 'JPY', delivery: 210000, broker: 105000, commission: 60000 },
+    eu: { name: 'Европа', cur: 'EUR', delivery: 320000, broker: 130000, commission: 90000 }
+  };
+
+  const FUEL_LABELS = {
+    ice: 'ДВС',
+    parallel: 'Парал. гибрид',
+    series: 'Посл. гибрид',
+    ev: 'Электро'
+  };
+
+  const AGE_LABELS = {
+    new: 'До 3 лет',
+    mid: '3–5 лет',
+    old: '5+ лет'
   };
 
   const CAR_PRESETS = [
-    { id: 'seltos', name: 'Kia Seltos 2.0', country: 'kr', price: 18500000, cur: 'KRW', age: 'mid', fuel: 'ice', cc: 1999, power: 149, unit: 'hp', elecKw: 0, rfPrice: 2850000, tag: 'Льгота 5 200 ₽', comm: false },
-    { id: 'cx5', name: 'Mazda CX-5 2.0', country: 'cn', price: 118000, cur: 'CNY', age: 'mid', fuel: 'ice', cc: 1998, power: 155, unit: 'hp', elecKw: 0, rfPrice: 3150000, tag: 'Льгота 5 200 ₽', comm: false },
-    { id: 'vag15', name: 'VW 1.5 TSI (118 кВт)', country: 'cn', price: 128000, cur: 'CNY', age: 'new', fuel: 'ice', cc: 1498, power: 118, unit: 'kw', elecKw: 0, rfPrice: 3250000, tag: 'Ловушка >117,68 кВт', comm: true },
-    { id: 'rav4', name: 'Toyota RAV4 2.0 (CN)', country: 'cn', price: 138000, cur: 'CNY', age: 'mid', fuel: 'ice', cc: 1987, power: 171, unit: 'hp', elecKw: 0, rfPrice: 3650000, tag: '171 л.с. · ком. утиль', comm: true },
-    { id: 'camry_hyb', name: 'Toyota Camry Hybrid', country: 'cn', price: 145000, cur: 'CNY', age: 'mid', fuel: 'parallel', cc: 1987, power: 152, unit: 'hp', elecKw: 38, rfPrice: 3900000, tag: 'ДВС+Электро >117 кВт', comm: true },
-    { id: 'zeekr', name: 'Zeekr 001 EV', country: 'cn', price: 225000, cur: 'CNY', age: 'new', fuel: 'ev', cc: 0, power: 272, unit: 'hp', elecKw: 0, rfPrice: 6100000, tag: 'Электро · НДС 20%', comm: true }
+    {
+      id: 'cx5',
+      name: 'Mazda CX-5 2.0',
+      shortName: 'MAZDA CX-5',
+      country: 'cn',
+      price: 118000,
+      cur: 'CNY',
+      age: 'mid',
+      fuel: 'ice',
+      cc: 1998,
+      power: 155,
+      unit: 'hp',
+      elecKw: 0,
+      rfPrice: 3150000,
+      tag: 'Льгота 5 200 ₽',
+      comm: false,
+      accent: '#B8322A',
+      img1600: 'assets/cars/cx5-1600.webp',
+      img900: 'assets/cars/cx5-900.webp',
+      alt: 'Красная Mazda CX-5 у горного озера на рассвете',
+      sceneLoc: 'КИТАЙ · ГОРНОЕ ОЗЕРО',
+      sceneEyebrow: 'Проходной атмосферник · льготный утиль',
+      sceneNote: '114,0 кВт — укладывается в порог ФТС 117,68 кВт с запасом. Утильсбор 5 200 ₽ вместо 1,49 млн ₽.'
+    },
+    {
+      id: 'seltos',
+      name: 'Kia Seltos 2.0',
+      shortName: 'KIA SELTOS',
+      country: 'kr',
+      price: 18500000,
+      cur: 'KRW',
+      age: 'mid',
+      fuel: 'ice',
+      cc: 1999,
+      power: 149,
+      unit: 'hp',
+      elecKw: 0,
+      rfPrice: 2850000,
+      tag: 'Льгота 5 200 ₽',
+      comm: false,
+      accent: '#C87941',
+      img1600: 'assets/cars/seltos-1600.webp',
+      img900: 'assets/cars/seltos-900.webp',
+      alt: 'Тёмно-синяя Kia Seltos на прибрежной дороге в закатном свете',
+      sceneLoc: 'КОРЕЯ · ПРИБРЕЖНОЕ ШОССЕ',
+      sceneEyebrow: 'Корейский бестселлер · чистая льгота',
+      sceneNote: '109,6 кВт (149 л.с.) на внутреннем рынке Кореи — одна из самых предсказуемых моделей по растаможке в 2026 году.'
+    },
+    {
+      id: 'rav4',
+      name: 'Toyota RAV4 2.0',
+      shortName: 'TOYOTA RAV4',
+      country: 'cn',
+      price: 138000,
+      cur: 'CNY',
+      age: 'mid',
+      fuel: 'ice',
+      cc: 1987,
+      power: 171,
+      unit: 'hp',
+      elecKw: 0,
+      rfPrice: 3650000,
+      tag: '171 л.с. · ком. утиль',
+      comm: true,
+      accent: '#5E8FA3',
+      img1600: 'assets/cars/rav4-1600.webp',
+      img900: 'assets/cars/rav4-900.webp',
+      alt: 'Графитовая Toyota RAV4 на влажном горном перевале',
+      sceneLoc: 'КИТАЙ · ГОРНЫЙ ПЕРЕВАЛ',
+      sceneEyebrow: 'Выше порога 117,68 кВт · коммерческий утиль',
+      sceneNote: '171 л.с. (125,8 кВт) превышает лимит ФТС: к пошлине добавляется коммерческий утильсбор почти 1,5 млн ₽.'
+    },
+    {
+      id: 'zeekr',
+      name: 'Zeekr 001 EV',
+      shortName: 'ZEEKR 001',
+      country: 'cn',
+      price: 225000,
+      cur: 'CNY',
+      age: 'new',
+      fuel: 'ev',
+      cc: 0,
+      power: 272,
+      unit: 'hp',
+      elecKw: 0,
+      rfPrice: 6100000,
+      tag: 'Электро · НДС 20%',
+      comm: true,
+      accent: '#B5BBC4',
+      img1600: 'assets/cars/zeekr-1600.webp',
+      img900: 'assets/cars/zeekr-900.webp',
+      alt: 'Белый Zeekr 001 возле минималистичной бетонной архитектуры',
+      sceneLoc: 'КИТАЙ · АРХИТЕКТУРА',
+      sceneEyebrow: 'Электромобиль · пошлина 15% + акциз + НДС 20%',
+      sceneNote: 'Для электрокаров свыше 58,84 кВт (80 л.с.) расчёт идёт по полной ставке: пошлина, акциз по мощности, НДС и коммерческий утиль.'
+    },
+    {
+      id: 'vag15',
+      name: 'VW 1.5 TSI (118 кВт)',
+      shortName: 'VW 1.5 TSI',
+      country: 'cn',
+      price: 128000,
+      cur: 'CNY',
+      age: 'new',
+      fuel: 'ice',
+      cc: 1498,
+      power: 118,
+      unit: 'kw',
+      elecKw: 0,
+      rfPrice: 3250000,
+      tag: 'Ловушка >117,68 кВт',
+      comm: true,
+      accent: '#B66A2D',
+      img1600: 'assets/cars/vag15-1600.webp',
+      img900: 'assets/cars/vag15-900.webp',
+      alt: 'Серебристый хэтчбек VW 1.5 TSI под бетонной эстакадой в сумерках'
+    },
+    {
+      id: 'camry_hyb',
+      name: 'Toyota Camry Hybrid',
+      shortName: 'CAMRY HYBRID',
+      country: 'cn',
+      price: 145000,
+      cur: 'CNY',
+      age: 'mid',
+      fuel: 'parallel',
+      cc: 1987,
+      power: 152,
+      unit: 'hp',
+      elecKw: 38,
+      rfPrice: 3900000,
+      tag: 'ДВС+Электро >117 кВт',
+      comm: true,
+      accent: '#6F8B78',
+      img1600: 'assets/cars/camry_hyb-1600.webp',
+      img900: 'assets/cars/camry_hyb-900.webp',
+      alt: 'Изумрудно-графитовая Toyota Camry Hybrid у современного японского павильона'
+    }
   ];
 
-  // 18 реальных проходных импортных авто <= 117.68 кВт (58.84 кВт для посл. гибрида)
+  // 4 signature film scenes for the pinned Scroll Experience
+  const CINEMA_SCENES = CAR_PRESETS.slice(0, 4);
+
+  // 18 реальных проходных импортных авто <= 117.68 кВт
   const PASSABLE_CATALOG = [
     { name: 'Kia Seltos 2.0 (G4NH)', country: 'kr', age: 'mid', fuel: 'ice', cc: 1999, kw: 109.6, hp: 149, price: 18500000, cur: 'KRW', rf: 2850000 },
     { name: 'Hyundai Avante / Elantra 1.6', country: 'kr', age: 'mid', fuel: 'ice', cc: 1598, kw: 90.5, hp: 123, price: 15800000, cur: 'KRW', rf: 2350000 },
@@ -58,17 +207,47 @@
     age: 'mid',
     fuel: 'ice',
     purpose: 'personal',
-    activePreset: 'cx5',
+    activePresetId: 'cx5',
+    heroCarIndex: 0,
+    activePhotoSlot: 'A',
     catFilter: 'all',
-    catQuery: ''
+    catQuery: '',
+    advancedOpen: false,
+    drawerOpen: false,
+    activeCinemaIdx: 0,
+    customLabel: null
   };
 
   let lastCalc = null;
+  let lastTotalStr = '';
+  let lastDrawerTrigger = null;
   let history = [];
-  try { history = JSON.parse(localStorage.getItem('customs2026_hist') || '[]'); } catch (e) {}
+  try {
+    history = JSON.parse(localStorage.getItem('customs2026_hist') || '[]');
+  } catch (e) {
+    history = [];
+  }
 
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Formatting Helpers ---------- */
   function rub(n) {
     return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  }
+
+  function rubShortMln(n) {
+    const mln = n / 1000000;
+    if (mln >= 1) {
+      return 'от ' + mln.toFixed(1).replace('.', ',') + ' млн ₽';
+    }
+    return 'от ' + Math.round(n / 1000) + ' тыс. ₽';
+  }
+
+  function rubCompact(n) {
+    if (n >= 1000000) return (n / 1000000).toFixed(2).replace('.', ',') + ' млн';
+    if (n >= 1000) return Math.round(n / 1000) + ' тыс.';
+    return Math.round(n) + ' ₽';
   }
 
   function showToast(msg) {
@@ -76,40 +255,12 @@
     t.textContent = msg;
     t.classList.add('visible');
     clearTimeout(t._tm);
-    t._tm = setTimeout(() => t.classList.remove('visible'), 2200);
+    t._tm = setTimeout(() => t.classList.remove('visible'), 2300);
   }
 
-  async function fetchCbrRates(notify = false) {
-    try {
-      const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
-      if (!res.ok) throw new Error('cbr err');
-      const data = await res.json();
-      const v = data.Valute;
-      if (v.EUR) rates.EUR = v.EUR.Value / v.EUR.Nominal;
-      if (v.USD) rates.USD = v.USD.Value / v.USD.Nominal;
-      if (v.CNY) rates.CNY = v.CNY.Value / v.CNY.Nominal;
-      if (v.JPY) rates.JPY = v.JPY.Value / v.JPY.Nominal;
-      if (v.KRW) rates.KRW = v.KRW.Value / v.KRW.Nominal;
-      rates.date = (data.Date || '').slice(0, 10);
-      renderRates();
-      calculate();
-      renderCatalog();
-      if (notify) showToast('Курсы ЦБ РФ обновлены');
-    } catch (e) {
-      renderRates();
-      if (notify) showToast('Используются сохранённые курсы');
-    }
-  }
-
-  function renderRates() {
-    document.getElementById('ratesStrip').innerHTML = `
-      <span>EUR <strong>${rates.EUR.toFixed(1)}</strong></span>
-      <span>USD <strong>${rates.USD.toFixed(1)}</strong></span>
-      <span>CNY <strong>${rates.CNY.toFixed(2)}</strong></span>
-      <span>100 JPY <strong>${(rates.JPY * 100).toFixed(1)}</strong></span>
-    `;
-  }
-
+  /* ==========================================================================
+     CORE MATHEMATICAL ENGINE (EXACT UNCHANGED FORMULAS)
+     ========================================================================== */
   function calcClearanceFee(priceRub) {
     if (priceRub <= 200000) return 1067;
     if (priceRub <= 450000) return 2134;
@@ -209,6 +360,7 @@
         isCommercial: false,
         isBorderline,
         commercialAmount,
+        prefAmount,
         kwLimit,
         hpLimit,
         reason: isEvLimit
@@ -235,6 +387,39 @@
     };
   }
 
+  function computeVehicleEstimate(v) {
+    const pr = COUNTRY_PRESETS[v.country] || COUNTRY_PRESETS.cn;
+    const baseKw = v.unit === 'kw' ? v.power : v.power * KW_PER_HP;
+    const elecKw = v.fuel === 'parallel' ? (v.elecKw || 0) : 0;
+    const totalKw = baseKw + elecKw;
+    const totalHp = totalKw / KW_PER_HP;
+    const cc = v.fuel === 'ev' ? 0 : (v.cc || 1500);
+
+    const priceRub = v.price * (rates[v.cur] || 1);
+    const priceEur = priceRub / rates.EUR;
+    const clearance = calcClearanceFee(priceRub);
+    const duty = calcDuty(priceEur, v.age, v.fuel, cc, totalHp);
+    const util = calcUtilization2026(v.age, v.fuel, cc, totalKw, totalHp, v.purpose || 'personal');
+
+    const spreadPct = v.cur !== 'RUB' ? 3 : 0;
+    const bankFee = priceRub * (spreadPct / 100);
+    const logisticsTotal = bankFee + pr.delivery + pr.broker + pr.commission;
+    const total = priceRub + clearance + duty.dutyRub + util.amount + logisticsTotal;
+
+    return {
+      priceRub,
+      clearance,
+      dutyRub: duty.dutyRub,
+      dutyNote: duty.note,
+      util,
+      bankFee,
+      logisticsTotal,
+      total,
+      totalKw,
+      totalHp
+    };
+  }
+
   function estimateRowTotal(item) {
     const pr = COUNTRY_PRESETS[item.country];
     const priceRub = item.price * (rates[item.cur] || 1);
@@ -245,8 +430,242 @@
     return priceRub + bankFee + duty.dutyRub + clearance + util + pr.delivery + pr.broker + pr.commission;
   }
 
+  // Expose pure verification handle without changing any logic
+  window.__CUSTOMS_ENGINE__ = {
+    rates,
+    CAR_PRESETS,
+    computeVehicleEstimate,
+    estimateRowTotal
+  };
+
+  /* ==========================================================================
+     PER-DIGIT ODOMETER ANIMATION (ONLY CHANGED DIGITS ANIMATE, TABULAR WIDTH)
+     ========================================================================== */
+  function renderOdometer(container, nextText) {
+    if (nextText === lastTotalStr) return;
+
+    const prevChars = lastTotalStr ? Array.from(lastTotalStr) : [];
+    const nextChars = Array.from(nextText);
+    const reduce = prefersReducedMotion();
+    const isHigher =
+      parseInt(nextText.replace(/\D/g, ''), 10) >= parseInt(lastTotalStr.replace(/\D/g, '') || '0', 10);
+
+    // Align from the right so tens/hundreds/thousands keep their digit positions
+    const prevOffset = nextChars.length - prevChars.length;
+    const frag = document.createDocumentFragment();
+
+    nextChars.forEach((ch, idx) => {
+      const slot = document.createElement('span');
+      const isDigit = ch >= '0' && ch <= '9';
+      slot.className = 'odo-slot ' + (isDigit ? 'is-digit' : ch === ' ' ? 'is-space' : 'is-rub');
+
+      const span = document.createElement('span');
+      span.className = 'odo-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      slot.appendChild(span);
+
+      const prevCh = prevChars[idx - prevOffset];
+      if (!reduce && prevChars.length && isDigit && prevCh !== ch) {
+        const startY = isHigher ? '62%' : '-62%';
+        span.animate(
+          [
+            { transform: `translate3d(0, ${startY}, 0)`, opacity: 0.15 },
+            { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+          ],
+          {
+            duration: 240,
+            easing: 'cubic-bezier(0.23, 1, 0.32, 1)'
+          }
+        );
+      }
+
+      frag.appendChild(slot);
+    });
+
+    container.textContent = '';
+    container.appendChild(frag);
+    lastTotalStr = nextText;
+  }
+
+  /* ==========================================================================
+     SEGMENTED CONTROL SLIDING INDICATOR
+     ========================================================================== */
+  function updateSegThumb(containerId) {
+    const wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    const buttons = Array.from(wrap.querySelectorAll('.seg-btn'));
+    const activeIdx = Math.max(0, buttons.findIndex((b) => b.classList.contains('is-active')));
+    const thumb = wrap.querySelector('.seg-thumb');
+    if (thumb) {
+      thumb.style.transform = `translate3d(${activeIdx * 100}%, 0, 0)`;
+    }
+  }
+
+  function setSeg(containerId, key, val) {
+    state[key] = val;
+    document.querySelectorAll(`#${containerId} .seg-btn`).forEach((b) => {
+      b.classList.toggle('is-active', b.dataset[key] === val);
+    });
+    updateSegThumb(containerId);
+  }
+
+  /* ==========================================================================
+     CBR EXCHANGE RATES
+     ========================================================================== */
+  async function fetchCbrRates(notify = false) {
+    const btn = document.getElementById('refreshRatesBtn');
+    if (btn && notify) {
+      btn.classList.remove('is-spinning');
+      void btn.offsetWidth;
+      btn.classList.add('is-spinning');
+    }
+    try {
+      const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
+      if (!res.ok) throw new Error('cbr err');
+      const data = await res.json();
+      const v = data.Valute;
+      if (v.EUR) rates.EUR = v.EUR.Value / v.EUR.Nominal;
+      if (v.USD) rates.USD = v.USD.Value / v.USD.Nominal;
+      if (v.CNY) rates.CNY = v.CNY.Value / v.CNY.Nominal;
+      if (v.JPY) rates.JPY = v.JPY.Value / v.JPY.Nominal;
+      if (v.KRW) rates.KRW = v.KRW.Value / v.KRW.Nominal;
+      rates.date = (data.Date || '').slice(0, 10);
+      renderRates();
+      calculate();
+      renderCatalog();
+      updateCinemaHud(state.activeCinemaIdx, true);
+      if (notify) showToast('Курсы ЦБ РФ обновлены');
+    } catch (e) {
+      renderRates();
+      if (notify) showToast('Используются сохранённые курсы');
+    }
+  }
+
+  function renderRates() {
+    document.getElementById('ratesStrip').innerHTML = `
+      <span>EUR <strong>${rates.EUR.toFixed(1)}</strong></span>
+      <span>USD <strong>${rates.USD.toFixed(1)}</strong></span>
+      <span>CNY <strong>${rates.CNY.toFixed(2)}</strong></span>
+      <span>100 JPY <strong>${(rates.JPY * 100).toFixed(1)}</strong></span>
+    `;
+    const dateEl = document.getElementById('calcRateDate');
+    if (dateEl) {
+      dateEl.textContent = rates.date === 'базовый курс' ? 'ЦБ РФ · базовый' : `ЦБ РФ · ${rates.date}`;
+    }
+  }
+
+  /* ==========================================================================
+     HERO VEHICLE VISUAL SWITCHING (INTERRUPTIBLE DUAL-SLOT CROSSFADE)
+     ========================================================================== */
+  let textSwapTimer = null;
+
+  function setHeroVisual(preset) {
+    if (!preset) return;
+    document.documentElement.style.setProperty('--scene-accent', preset.accent || '#B8322A');
+
+    // Dual-layer crossfade (interruptible CSS transition — zero flicker on rapid clicks)
+    const slotA = document.getElementById('heroPhotoA');
+    const slotB = document.getElementById('heroPhotoB');
+    const incoming = state.activePhotoSlot === 'A' ? slotB : slotA;
+    const outgoing = state.activePhotoSlot === 'A' ? slotA : slotB;
+
+    const inImg = incoming.querySelector('img');
+    const targetSrc = preset.img1600;
+    if (inImg.getAttribute('src') !== targetSrc) {
+      inImg.src = targetSrc;
+      inImg.srcset = `${preset.img900} 900w, ${preset.img1600} 1344w`;
+      inImg.sizes = '100vw';
+      inImg.alt = preset.alt || preset.name;
+    }
+
+    outgoing.classList.remove('is-active');
+    outgoing.classList.add('is-leaving');
+    incoming.classList.remove('is-leaving');
+    // Force reflow only on the incoming layer so transition starts cleanly from current frame
+    void incoming.offsetWidth;
+    incoming.classList.add('is-active');
+    incoming.removeAttribute('aria-hidden');
+    outgoing.setAttribute('aria-hidden', 'true');
+    state.activePhotoSlot = state.activePhotoSlot === 'A' ? 'B' : 'A';
+
+    // Masked kinetic title update (interruptible)
+    const backWord = document.getElementById('heroBackdropWord');
+    const titleInner = document.getElementById('heroTitleInner');
+    clearTimeout(textSwapTimer);
+
+    if (prefersReducedMotion()) {
+      backWord.textContent = preset.shortName || preset.name.toUpperCase();
+      titleInner.textContent = preset.name;
+    } else {
+      backWord.classList.add('is-swapping');
+      titleInner.classList.add('is-swapping');
+      textSwapTimer = setTimeout(() => {
+        backWord.textContent = preset.shortName || preset.name.toUpperCase();
+        titleInner.textContent = preset.name;
+        requestAnimationFrame(() => {
+          backWord.classList.remove('is-swapping');
+          titleInner.classList.remove('is-swapping');
+        });
+      }, 140);
+    }
+
+    const idx = CAR_PRESETS.findIndex((p) => p.id === preset.id);
+    if (idx >= 0) {
+      state.heroCarIndex = idx;
+      document.getElementById('heroCounter').textContent =
+        `${String(idx + 1).padStart(2, '0')} / ${String(CAR_PRESETS.length).padStart(2, '0')}`;
+    }
+  }
+
+  function syncHeroLiveTelemetry(calc) {
+    const activePreset = CAR_PRESETS.find((p) => p.id === state.activePresetId);
+    const countryName = (COUNTRY_PRESETS[state.country]?.name || 'Импорт').toUpperCase();
+
+    document.getElementById('heroCountry').textContent = `${countryName} · ${calc.cur}`;
+
+    const badge = document.getElementById('heroUtilBadge');
+    badge.classList.remove('is-comm', 'is-caution');
+    if (calc.util.isCommercial) {
+      badge.classList.add('is-comm');
+      badge.textContent = `Ком. утиль ${rub(calc.util.amount)}`;
+    } else if (calc.util.isBorderline) {
+      badge.classList.add('is-caution');
+      badge.textContent = `Погранично · ${calc.kw.toFixed(1)} кВт`;
+    } else {
+      badge.textContent = `Льготный утиль ${rub(calc.util.amount)}`;
+    }
+
+    if (!activePreset && state.customLabel) {
+      document.getElementById('heroTitleInner').textContent = state.customLabel;
+    } else if (!activePreset) {
+      document.getElementById('heroTitleInner').textContent = 'Свой расчёт';
+    }
+
+    const ccPart = calc.fuel === 'ev' ? 'Электро' : `${calc.cc.toLocaleString('ru-RU')} см³`;
+    document.getElementById('heroSpecsLine').textContent =
+      `${ccPart} · ${Math.round(calc.hp)} л.с. (${calc.kw.toFixed(1)} кВт) · ${AGE_LABELS[state.age]} · ${FUEL_LABELS[calc.fuel]}`;
+
+    document.getElementById('heroTurnkeyShort').textContent = rubShortMln(calc.total);
+  }
+
+  /* ==========================================================================
+     MAIN CALCULATOR UPDATE
+     ========================================================================== */
   function calculate() {
-    const rawPrice = Math.max(0, Number(document.getElementById('carPrice').value) || 0);
+    const priceInput = document.getElementById('carPrice');
+    const rawPriceInput = Number(priceInput.value);
+    const priceCombo = document.getElementById('priceCombo');
+    const priceError = document.getElementById('priceError');
+
+    if (isNaN(rawPriceInput) || rawPriceInput < 0) {
+      priceCombo.classList.add('is-invalid');
+      priceError.textContent = 'Укажите положительную стоимость';
+    } else {
+      priceCombo.classList.remove('is-invalid');
+      priceError.textContent = '';
+    }
+
+    const rawPrice = Math.max(0, rawPriceInput || 0);
     const cur = document.getElementById('currency').value;
     const cc = state.fuel === 'ev' ? 0 : Math.max(500, Number(document.getElementById('engineCc').value) || 1500);
     const pVal = Math.max(1, Number(document.getElementById('powerVal').value) || 150);
@@ -259,17 +678,20 @@
     const totalHp = totalKw / KW_PER_HP;
 
     const limText = (state.fuel === 'ev' || state.fuel === 'series') ? '58,84' : '117,68';
+    const convEl = document.getElementById('powerConvertHint');
     if (state.fuel === 'parallel') {
-      document.getElementById('powerConvertHint').textContent = `ДВС ${baseKw.toFixed(1)} кВт + электро ${elecKw} кВт = ${totalKw.toFixed(2)} кВт (${totalHp.toFixed(1)} л.с.)`;
+      convEl.textContent = `ДВС ${baseKw.toFixed(1)} + электро ${elecKw} = ${totalKw.toFixed(2)} кВт (${totalHp.toFixed(1)} л.с.)`;
     } else {
-      document.getElementById('powerConvertHint').textContent = pUnit === 'kw'
-        ? `= ${totalHp.toFixed(2)} л.с. (лимит ФТС: ровно ${limText} кВт)`
-        : `= ${baseKw.toFixed(2)} кВт (ФТС считает строго по кВт в инвойсе/каталоге)`;
+      convEl.textContent = pUnit === 'kw'
+        ? `= ${totalHp.toFixed(2)} л.с. · лимит ФТС ровно ${limText} кВт`
+        : `= ${baseKw.toFixed(2)} кВт · ФТС считает строго по кВт`;
     }
 
     document.getElementById('extrasInputs').classList.toggle('disabled', !incExtras);
 
     const priceRub = rawPrice * (rates[cur] || 1);
+    document.getElementById('priceRubHint').textContent = `≈ ${rub(priceRub)}`;
+
     const priceEur = priceRub / rates.EUR;
     const clearance = calcClearanceFee(priceRub);
     const duty = calcDuty(priceEur, state.age, state.fuel, cc, totalHp);
@@ -283,159 +705,133 @@
     const logisticsTotal = bankFee + delivery + broker + commission;
 
     const total = priceRub + clearance + duty.dutyRub + util.amount + logisticsTotal;
-    lastCalc = { rawPrice, cur, priceRub, cc, hp: totalHp, kw: totalKw, fuel: state.fuel, clearance, dutyRub: duty.dutyRub, dutyNote: duty.note, util, spreadPct, bankFee, logisticsTotal, delivery, broker, commission, total };
 
-    document.getElementById('totalPrice').textContent = rub(total);
+    lastCalc = {
+      rawPrice, cur, priceRub, cc, hp: totalHp, kw: totalKw,
+      fuel: state.fuel, clearance, dutyRub: duty.dutyRub, dutyNote: duty.note,
+      util, spreadPct, bankFee, logisticsTotal, delivery, broker, commission, total
+    };
+
+    // Update Odometer Total (only changed digits animate)
+    const formattedTotal = rub(total);
+    renderOdometer(document.getElementById('totalPrice'), formattedTotal);
+
     const overpayPct = priceRub > 0 ? Math.round(((total - priceRub) / priceRub) * 100) : 0;
-    document.getElementById('totalSub').textContent = `Таможня, перевод и пригон: +${rub(total - priceRub)} (+${overpayPct}% к инвойсу)`;
+    const subText = `Таможня, перевод и пригон: +${rub(total - priceRub)} (+${overpayPct}% к инвойсу)`;
+    document.getElementById('totalSub').textContent = subText;
 
-    const alertEl = document.getElementById('utilAlert');
+    // Compact Utilization Pill in Monolith
+    const pill = document.getElementById('calcUtilPill');
+    pill.classList.remove('is-caution', 'is-comm');
     if (util.isCommercial) {
-      const savings = util.amount - (util.prefAmount || 5200);
-      alertEl.className = 'status-note warn';
-      alertEl.innerHTML = `<strong>${util.reason}</strong>${state.purpose === 'personal' && totalKw > util.kwLimit ? ` Версия до ${util.kwLimit} кВт (${util.hpLimit} л.с.) сэкономит <strong>${rub(savings)}</strong>.` : ''}`;
+      pill.classList.add('is-comm');
+      pill.textContent = `Ком. утиль ${rub(util.amount)}`;
     } else if (util.isBorderline) {
-      alertEl.className = 'status-note caution';
-      alertEl.innerHTML = `<strong>Пограничная мощность (${totalKw.toFixed(2)} кВт)!</strong> Формально льгота (${rub(util.amount)}) проходит до 117,68 кВт включительно, но перед покупкой проверь точные кВт в инвойсе и заводском сертификате: если там <strong>118 кВт</strong> (как у VAG 1.5 TSI — 160,44 л.с.), утильсбор вырастет до <strong>${rub(util.commercialAmount)}</strong>!`;
+      pill.classList.add('is-caution');
+      pill.textContent = `Погранично · ${rub(util.amount)}`;
     } else {
-      alertEl.className = 'status-note ok';
-      alertEl.innerHTML = `<strong>${util.reason}.</strong> Утильсбор составит всего <strong>${rub(util.amount)}</strong>.`;
+      pill.textContent = `Льготный утиль ${rub(util.amount)}`;
     }
 
-    const safe = Math.max(1, total);
+    // Advanced Summary Pill
+    document.getElementById('advancedSummary').textContent =
+      `${FUEL_LABELS[state.fuel]} · ${state.purpose === 'personal' ? 'Для себя' : 'Юрлицо'} · ${incExtras ? 'с логистикой' : 'без логистики'}`;
+
+    // Sync Hero Left Telemetry
+    syncHeroLiveTelemetry(lastCalc);
+
+    // Sync Detailed Breakdown Drawer
+    renderDrawerContent(lastCalc, formattedTotal, subText);
+  }
+
+  function renderDrawerContent(c, formattedTotal, subText) {
+    document.getElementById('drawerTotalPrice').textContent = formattedTotal;
+    document.getElementById('drawerTotalSub').textContent = subText;
+
+    const alertEl = document.getElementById('utilAlert');
+    if (c.util.isCommercial) {
+      const savings = c.util.amount - (c.util.prefAmount || 5200);
+      alertEl.className = 'status-banner warn';
+      alertEl.innerHTML = `<strong>${c.util.reason}</strong>${state.purpose === 'personal' && c.kw > c.util.kwLimit ? ` Версия до ${c.util.kwLimit} кВт (${c.util.hpLimit} л.с.) сэкономит <strong>${rub(savings)}</strong>.` : ''}`;
+    } else if (c.util.isBorderline) {
+      alertEl.className = 'status-banner caution';
+      alertEl.innerHTML = `<strong>Пограничная мощность (${c.kw.toFixed(2)} кВт)!</strong> Формально льгота (${rub(c.util.amount)}) проходит до 117,68 кВт включительно, но перед покупкой проверь точные кВт в инвойсе и заводском сертификате: если там <strong>118 кВт</strong> (как у VAG 1.5 TSI — 160,44 л.с.), утильсбор вырастет до <strong>${rub(c.util.commercialAmount)}</strong>!`;
+    } else {
+      alertEl.className = 'status-banner ok';
+      alertEl.innerHTML = `<strong>${c.util.reason}.</strong> Утильсбор составит всего <strong>${rub(c.util.amount)}</strong>.`;
+    }
+
+    const safe = Math.max(1, c.total);
+    const pCar = (c.priceRub / safe) * 100;
+    const pDuty = ((c.dutyRub + c.clearance) / safe) * 100;
+    const pUtil = (c.util.amount / safe) * 100;
+    const pLog = (c.logisticsTotal / safe) * 100;
+
+    document.getElementById('drawerChartPcts').textContent =
+      `Авто ${Math.round(pCar)}% · Таможня ${Math.round(pDuty + pUtil)}% · Пригон ${Math.round(pLog)}%`;
+
     document.getElementById('stackBar').innerHTML = `
-      <div class="comp-seg sw-car" style="width:${(priceRub / safe * 100).toFixed(1)}%"></div>
-      <div class="comp-seg sw-duty" style="width:${((duty.dutyRub + clearance) / safe * 100).toFixed(1)}%"></div>
-      <div class="comp-seg sw-util" style="width:${(util.amount / safe * 100).toFixed(1)}%"></div>
-      <div class="comp-seg sw-log" style="width:${(logisticsTotal / safe * 100).toFixed(1)}%"></div>
+      <div class="comp-seg sw-car" style="width:${pCar.toFixed(1)}%"></div>
+      <div class="comp-seg sw-duty" style="width:${pDuty.toFixed(1)}%"></div>
+      <div class="comp-seg sw-util" style="width:${pUtil.toFixed(1)}%"></div>
+      <div class="comp-seg sw-log" style="width:${pLog.toFixed(1)}%"></div>
     `;
 
+    const incExtras = document.getElementById('includeExtras').checked;
     document.getElementById('breakdown').innerHTML = `
       <div class="r-row">
-        <div><span class="r-row-label">Автомобиль по инвойсу</span><span class="r-row-sub">${rawPrice.toLocaleString('ru-RU')} ${cur}</span></div>
-        <span class="r-row-val">${rub(priceRub)}</span>
+        <div><span class="r-row-label">Автомобиль по инвойсу</span><span class="r-row-sub">${c.rawPrice.toLocaleString('ru-RU')} ${c.cur}</span></div>
+        <span class="r-row-val">${rub(c.priceRub)}</span>
       </div>
       <div class="r-row">
-        <div><span class="r-row-label">Таможенная пошлина</span><span class="r-row-sub">${duty.note}</span></div>
-        <span class="r-row-val">${rub(duty.dutyRub)}</span>
+        <div><span class="r-row-label">Таможенная пошлина</span><span class="r-row-sub">${c.dutyNote}</span></div>
+        <span class="r-row-val">${rub(c.dutyRub)}</span>
       </div>
       <div class="r-row">
         <div><span class="r-row-label">Таможенный сбор</span></div>
-        <span class="r-row-val">${rub(clearance)}</span>
+        <span class="r-row-val">${rub(c.clearance)}</span>
       </div>
-      <div class="r-row ${util.isCommercial ? 'warn' : 'ok'}">
-        <div><span class="r-row-label">Утилизационный сбор</span><span class="r-row-sub">${util.isCommercial ? 'коммерческий' : 'льготный'} · ${totalKw.toFixed(2)} кВт</span></div>
-        <span class="r-row-val">${rub(util.amount)}</span>
+      <div class="r-row ${c.util.isCommercial ? 'warn' : 'ok'}">
+        <div><span class="r-row-label">Утилизационный сбор</span><span class="r-row-sub">${c.util.isCommercial ? 'коммерческий' : 'льготный'} · ${c.kw.toFixed(2)} кВт</span></div>
+        <span class="r-row-val">${rub(c.util.amount)}</span>
       </div>
-      ${incExtras && bankFee > 0 ? `
+      ${incExtras && c.bankFee > 0 ? `
         <div class="r-row">
-          <div><span class="r-row-label">Банковский перевод и спред</span><span class="r-row-sub">${spreadPct}% от инвойса</span></div>
-          <span class="r-row-val">${rub(bankFee)}</span>
+          <div><span class="r-row-label">Банковский перевод и спред</span><span class="r-row-sub">${c.spreadPct}% от инвойса</span></div>
+          <span class="r-row-val">${rub(c.bankFee)}</span>
         </div>
       ` : ''}
       ${incExtras ? `
         <div class="r-row">
-          <div><span class="r-row-label">Доставка, СБКТС, подбор</span><span class="r-row-sub">${rub(delivery)} + ${rub(broker)} + ${rub(commission)}</span></div>
-          <span class="r-row-val">${rub(delivery + broker + commission)}</span>
+          <div><span class="r-row-label">Доставка, СБКТС, подбор</span><span class="r-row-sub">${rub(c.delivery)} + ${rub(c.broker)} + ${rub(c.commission)}</span></div>
+          <span class="r-row-val">${rub(c.delivery + c.broker + c.commission)}</span>
         </div>
       ` : ''}
     `;
 
-    // Compare against RF market price
+    // Sync RF Market comparison both inline & inside drawer
     const rfVal = Number(document.getElementById('rfMarketPrice').value) || 0;
     const rfOut = document.getElementById('rfCompareOut');
+    const rfInline = document.getElementById('rfCompareInline');
     if (rfVal > 100000) {
-      const diff = rfVal - total;
-      rfOut.classList.remove('hidden');
-      if (diff >= 0) {
-        rfOut.className = 'rf-compare-out win';
-        rfOut.textContent = `Выгода пригона: экономия ${rub(diff)} по сравнению с РФ`;
-      } else {
-        rfOut.className = 'rf-compare-out loss';
-        rfOut.textContent = `Пригон дороже рынка РФ на ${rub(Math.abs(diff))} — выгоднее купить в РФ`;
-      }
+      const diff = rfVal - c.total;
+      const cls = diff >= 0 ? 'win' : 'loss';
+      const msg = diff >= 0
+        ? `Выгода пригона: экономия ${rub(diff)} по сравнению с РФ`
+        : `Пригон дороже рынка РФ на ${rub(Math.abs(diff))} — выгоднее купить в РФ`;
+      rfOut.className = `rf-compare-out ${cls}`;
+      rfOut.textContent = msg;
+      rfInline.className = `rf-inline ${cls}`;
+      rfInline.textContent = msg;
     } else {
-      rfOut.classList.add('hidden');
+      rfOut.classList.add('is-hidden');
+      rfInline.classList.add('is-hidden');
     }
   }
 
-  function loadVehicleIntoCalc(v) {
-    applyCountry(v.country);
-    document.getElementById('carPrice').value = v.price;
-    document.getElementById('currency').value = v.cur;
-    setSeg('ageSeg', 'age', v.age);
-    setSeg('fuelSeg', 'fuel', v.fuel);
-    if (v.cc) document.getElementById('engineCc').value = v.cc;
-    document.getElementById('powerUnit').value = v.unit || 'kw';
-    document.getElementById('powerVal').value = v.power ?? v.kw;
-    if (typeof v.elecKw === 'number') document.getElementById('elecKw').value = v.elecKw;
-    document.getElementById('rfMarketPrice').value = v.rfPrice || v.rf || '';
-    syncFuelUI();
-    calculate();
-  }
-
-  function renderPresets() {
-    const grid = document.getElementById('presetsGrid');
-    grid.innerHTML = '';
-    for (const p of CAR_PRESETS) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'preset-btn' + (state.activePreset === p.id ? ' selected' : '');
-      const pText = p.unit === 'kw' ? `${p.power} кВт` : `${p.power} л.с.`;
-      btn.innerHTML = `
-        <span class="preset-name">${p.name}</span>
-        <span class="preset-meta">${p.cc ? (p.cc / 1000).toFixed(1) + ' л · ' : ''}${pText}</span>
-        <span class="preset-status ${p.comm ? 'comm' : ''}">${p.tag}</span>
-      `;
-      btn.onclick = () => {
-        state.activePreset = p.id;
-        loadVehicleIntoCalc(p);
-        renderPresets();
-      };
-      grid.appendChild(btn);
-    }
-  }
-
-  function renderCatalog() {
-    const body = document.getElementById('catalogBody');
-    const q = state.catQuery.trim().toLowerCase();
-    const list = PASSABLE_CATALOG.filter((item) => {
-      if (state.catFilter !== 'all' && item.country !== state.catFilter) return false;
-      if (q && !item.name.toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    const countryNames = { cn: 'CN Китай', kr: 'KR Корея', jp: 'JP Япония' };
-    body.innerHTML = '';
-    for (const item of list) {
-      const tr = document.createElement('tr');
-      const est = estimateRowTotal(item);
-      tr.innerHTML = `
-        <td class="cat-model">${item.name}</td>
-        <td><span class="cat-badge">${countryNames[item.country]}</span></td>
-        <td>${(item.cc / 1000).toFixed(1)} л (${item.cc} см³)</td>
-        <td><strong>${item.kw} кВт</strong> / ${item.hp} л.с.</td>
-        <td>${item.price.toLocaleString('ru-RU')} ${item.cur}</td>
-        <td class="cat-est">~${rub(est)}</td>
-      `;
-      tr.onclick = () => {
-        state.activePreset = null;
-        loadVehicleIntoCalc({ ...item, unit: 'kw', power: item.kw, elecKw: 0 });
-        renderPresets();
-        document.getElementById('calcTop').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast(`Подставлено: ${item.name}`);
-      };
-      body.appendChild(tr);
-    }
-  }
-
-  function setSeg(containerId, key, val) {
-    state[key] = val;
-    document.querySelectorAll(`#${containerId} .seg-item`).forEach((b) => {
-      b.classList.toggle('active', b.dataset[key] === val);
-    });
-  }
-
+  /* ==========================================================================
+     LOADING VEHICLES & PRESETS
+     ========================================================================== */
   function applyCountry(code) {
     setSeg('countrySeg', 'country', code);
     const pr = COUNTRY_PRESETS[code];
@@ -447,58 +843,526 @@
   }
 
   function syncFuelUI() {
-    document.getElementById('ccWrap').classList.toggle('hidden', state.fuel === 'ev');
-    document.getElementById('hybridElecWrap').classList.toggle('hidden', state.fuel !== 'parallel');
+    const isEv = state.fuel === 'ev';
+    document.getElementById('ccWrap').classList.toggle('is-hidden', isEv);
+    document.getElementById('enginePowerGrid').classList.toggle('is-single', isEv);
+    document.getElementById('hybridElecWrap').classList.toggle('is-hidden', state.fuel !== 'parallel');
+
     const isEvLim = state.fuel === 'ev' || state.fuel === 'series';
     document.getElementById('powerMainLabel').textContent = state.fuel === 'parallel'
       ? 'Мощность ДВС'
-      : isEvLim ? '30-мин мощность электромотора' : 'Мощность двигателя';
-    document.getElementById('hpLimitHint').textContent = isEvLim ? 'лимит 58,84 кВт (80 л.с.)' : 'лимит 117,68 кВт (160 л.с.)';
+      : isEvLim ? '30-мин электромотор' : 'Мощность';
+    document.getElementById('hpLimitHint').textContent = isEvLim ? '≤ 58,84 кВт' : '≤ 117,68 кВт';
+  }
+
+  function loadVehicleIntoCalc(v, opts = {}) {
+    applyCountry(v.country);
+    document.getElementById('carPrice').value = v.price;
+    document.getElementById('currency').value = v.cur;
+    setSeg('ageSeg', 'age', v.age);
+    setSeg('fuelSeg', 'fuel', v.fuel);
+    if (v.cc) document.getElementById('engineCc').value = v.cc;
+    document.getElementById('powerUnit').value = v.unit || 'kw';
+    document.getElementById('powerVal').value = v.power ?? v.kw;
+    if (typeof v.elecKw === 'number') document.getElementById('elecKw').value = v.elecKw;
+    const rfVal = v.rfPrice || v.rf || '';
+    document.getElementById('rfMarketPrice').value = rfVal;
+    document.getElementById('drawerRfMarketPrice').value = rfVal;
+    setSeg('purposeSeg', 'purpose', v.purpose || 'personal');
+
+    state.activePresetId = v.id || null;
+    state.customLabel = v.id ? null : v.name;
+
+    if (v.img1600) {
+      setHeroVisual(v);
+    } else if (opts.fallbackVisualCountry) {
+      const match = CAR_PRESETS.find((p) => p.country === opts.fallbackVisualCountry) || CAR_PRESETS[0];
+      setHeroVisual(match);
+    }
+
+    syncFuelUI();
+    renderPresets();
+    calculate();
+  }
+
+  function renderPresets() {
+    const grid = document.getElementById('presetsGrid');
+    grid.innerHTML = '';
+    for (const p of CAR_PRESETS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      const isSelected = state.activePresetId === p.id;
+      btn.className = 'car-tab' + (isSelected ? ' is-active' : '');
+      btn.setAttribute('aria-selected', String(isSelected));
+      const pText = p.unit === 'kw' ? `${p.power} кВт` : `${p.power} л.с.`;
+      btn.innerHTML = `
+        <span class="car-tab-name">${p.name}</span>
+        <span class="car-tab-meta">${p.cc ? (p.cc / 1000).toFixed(1) + ' л · ' : ''}${pText}</span>
+      `;
+      btn.onclick = () => loadVehicleIntoCalc(p);
+      grid.appendChild(btn);
+    }
+  }
+
+  function stepHeroCar(delta) {
+    const nextIdx = (state.heroCarIndex + delta + CAR_PRESETS.length) % CAR_PRESETS.length;
+    loadVehicleIntoCalc(CAR_PRESETS[nextIdx]);
+  }
+
+  /* ==========================================================================
+     SCROLL EXPERIENCE — 4-SCENE CINEMATIC AUTOMOTIVE PRESENTATION
+     Zero scroll-jacking: native scrollY drives compositor clip-path & transforms
+     ========================================================================== */
+  let cinemaTitleTimer = null;
+
+  function updateCinemaHud(idx, force = false) {
+    if (!force && idx === state.activeCinemaIdx) return;
+    state.activeCinemaIdx = idx;
+    const scene = CINEMA_SCENES[idx];
+    if (!scene) return;
+
+    const est = computeVehicleEstimate(scene);
+    const safe = Math.max(1, est.total);
+    const pCar = (est.priceRub / safe) * 100;
+    const pDuty = ((est.dutyRub + est.clearance) / safe) * 100;
+    const pUtil = (est.util.amount / safe) * 100;
+    const pLog = (est.logisticsTotal / safe) * 100;
+
+    document.getElementById('cinemaChapterNum').textContent = `${String(idx + 1).padStart(2, '0')} / 04`;
+    document.getElementById('cinemaLocation').textContent = scene.sceneLoc;
+    document.getElementById('cinemaEyebrow').textContent = scene.sceneEyebrow;
+    document.getElementById('cinemaNote').textContent = scene.sceneNote;
+    document.getElementById('cinemaAccentRule').style.backgroundColor = scene.accent;
+    document.getElementById('cinemaAtmosphere').style.background =
+      `radial-gradient(circle at 18% 82%, ${scene.accent}, transparent 58%)`;
+
+    const titleEl = document.getElementById('cinemaTitle');
+    clearTimeout(cinemaTitleTimer);
+    if (force || prefersReducedMotion()) {
+      titleEl.textContent = scene.name;
+      titleEl.classList.remove('is-swapping');
+    } else {
+      titleEl.classList.add('is-swapping');
+      cinemaTitleTimer = setTimeout(() => {
+        titleEl.textContent = scene.name;
+        requestAnimationFrame(() => titleEl.classList.remove('is-swapping'));
+      }, 130);
+    }
+
+    document.getElementById('cSpecEngine').textContent =
+      scene.fuel === 'ev' ? 'Электропривод' : `${scene.cc.toLocaleString('ru-RU')} см³ · ${FUEL_LABELS[scene.fuel]}`;
+    document.getElementById('cSpecPower').textContent =
+      `${Math.round(est.totalHp)} л.с. · ${est.totalKw.toFixed(1)} кВт`;
+    document.getElementById('cSpecAge').textContent = AGE_LABELS[scene.age];
+    document.getElementById('cSpecUtil').textContent =
+      `${rub(est.util.amount)} (${est.util.isCommercial ? 'комм.' : 'льгота'})`;
+
+    document.getElementById('cBarCar').style.flexBasis = `${pCar.toFixed(1)}%`;
+    document.getElementById('cBarDuty').style.flexBasis = `${pDuty.toFixed(1)}%`;
+    document.getElementById('cBarUtil').style.flexBasis = `${pUtil.toFixed(1)}%`;
+    document.getElementById('cBarLog').style.flexBasis = `${pLog.toFixed(1)}%`;
+
+    document.getElementById('cStructureMeta').textContent =
+      `Авто ${Math.round(pCar)}% · Таможня ${Math.round(pDuty + pUtil)}% · Пригон ${Math.round(pLog)}%`;
+
+    document.getElementById('cValCar').textContent = rubCompact(est.priceRub);
+    document.getElementById('cValDuty').textContent = rubCompact(est.dutyRub + est.clearance);
+    document.getElementById('cValUtil').textContent = rubCompact(est.util.amount);
+    document.getElementById('cValLog').textContent = rubCompact(est.logisticsTotal);
+
+    document.getElementById('cinemaPriceShort').textContent = rubShortMln(est.total);
+    document.getElementById('cinemaPriceExact').textContent = rub(est.total);
+
+    document.querySelectorAll('.rail-btn').forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === idx);
+    });
+  }
+
+  function initScrollCinema() {
+    const track = document.getElementById('cinema');
+    const slides = Array.from(document.querySelectorAll('.cinema-slide'));
+    const railFill = document.getElementById('cinemaRailFill');
+    const header = document.getElementById('siteHeader');
+    const gallery = document.querySelector('.gallery-surface');
+    const heroBackdrop = document.querySelector('.hero-backdrop-type');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = ['calcTop', 'cinema', 'catalog', 'rules'].map((id) => document.getElementById(id));
+
+    let rafId = null;
+
+    function renderScrollFrame() {
+      rafId = null;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight || 900;
+      const reduce = prefersReducedMotion();
+
+      // Header scroll & light-gallery tone adaptation
+      header.classList.toggle('is-scrolled', scrollY > 40);
+      if (gallery) {
+        const gTop = gallery.getBoundingClientRect().top;
+        header.classList.toggle('is-light', gTop <= 62);
+      }
+
+      // Active navigation link sync
+      let currentSection = 'calcTop';
+      for (const sec of sections) {
+        if (!sec) continue;
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= vh * 0.38) currentSection = sec.id;
+      }
+      navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === currentSection));
+
+      // Subtle hero backdrop parallax (GPU translate3d only, zero layout)
+      if (heroBackdrop && !reduce && scrollY < vh * 1.1) {
+        const shift = Math.min(scrollY * 0.14, 90);
+        heroBackdrop.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      }
+
+      // Cinema Pinned Scene Progress (0..3 across 4 scenes)
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - vh);
+      const rawProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
+      const sceneFloat = rawProgress * (CINEMA_SCENES.length - 1);
+
+      if (railFill) {
+        railFill.style.transform = `scaleY(${Math.max(0.08, rawProgress).toFixed(4)})`;
+      }
+
+      const activeIdx = Math.min(CINEMA_SCENES.length - 1, Math.round(sceneFloat));
+      updateCinemaHud(activeIdx, false);
+
+      // Update per-slide clip-path wipe + gentle camera scale
+      slides.forEach((slide, i) => {
+        if (reduce) {
+          slide.style.clipPath = 'inset(0 0 0 0)';
+          slide.style.opacity = i === activeIdx ? '1' : '0';
+          slide.style.transform = 'none';
+          return;
+        }
+
+        if (i === 0) {
+          const outP = Math.max(0, Math.min(1, sceneFloat));
+          const scale = 1.03 - outP * 0.05;
+          slide.style.clipPath = 'inset(0 0 0 0)';
+          slide.style.opacity = (1 - outP * 0.55).toFixed(3);
+          slide.style.transform = `scale(${scale.toFixed(4)})`;
+        } else {
+          const enterP = Math.max(0, Math.min(1, sceneFloat - (i - 1)));
+          const outP = Math.max(0, Math.min(1, sceneFloat - i));
+          const insetTop = (1 - enterP) * 100;
+          const scale = 1.09 - enterP * 0.07 - outP * 0.04;
+          const opacity = enterP > 0 ? Math.max(0.45, 1 - outP * 0.55) : 0;
+
+          slide.style.clipPath = `inset(${insetTop.toFixed(2)}% 0 0 0)`;
+          slide.style.opacity = opacity.toFixed(3);
+          slide.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+      });
+    }
+
+    function requestScrollRender() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderScrollFrame);
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollRender, { passive: true });
+    window.addEventListener('resize', requestScrollRender, { passive: true });
+
+    // Clickable chapter jumps (native smooth scroll to exact scene offset)
+    document.querySelectorAll('.rail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.jumpScene);
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        const targetY = track.offsetTop + (idx / (CINEMA_SCENES.length - 1)) * scrollable;
+        window.scrollTo({ top: targetY, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      });
+    });
+
+    // Transfer current cinema car to calculator in one tap
+    document.getElementById('cinemaTransferBtn').addEventListener('click', () => {
+      const scene = CINEMA_SCENES[state.activeCinemaIdx];
+      if (!scene) return;
+      loadVehicleIntoCalc(scene);
+      document.getElementById('calcTop').scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start'
+      });
+      showToast(`Подставлено в калькулятор: ${scene.name}`);
+    });
+
+    updateCinemaHud(0, true);
+    renderScrollFrame();
+  }
+
+  /* ==========================================================================
+     DETAILED BREAKDOWN DRAWER (ACCESSIBLE + 1:1 POINTER SWIPE-TO-DISMISS)
+     ========================================================================== */
+  function openDrawer(triggerEl) {
+    lastDrawerTrigger = triggerEl || document.activeElement;
+    state.drawerOpen = true;
+    const root = document.getElementById('breakdownDrawer');
+    const sheet = document.getElementById('drawerSheet');
+    sheet.style.transform = '';
+    root.classList.add('is-open');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('drawerCloseBtn').focus({ preventScroll: true });
+  }
+
+  function closeDrawer() {
+    if (!state.drawerOpen) return;
+    state.drawerOpen = false;
+    const root = document.getElementById('breakdownDrawer');
+    const sheet = document.getElementById('drawerSheet');
+    sheet.classList.remove('is-dragging');
+    sheet.style.transform = '';
+    root.classList.remove('is-open');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+      lastDrawerTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  function initDrawerGestures() {
+    const handle = document.getElementById('drawerDragHandle');
+    const sheet = document.getElementById('drawerSheet');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (!handle || !sheet) return;
+
+    let dragging = false;
+    let startY = 0;
+    let currentY = 0;
+    let startTime = 0;
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (window.innerWidth > 767 || dragging) return;
+      dragging = true;
+      startY = e.clientY;
+      currentY = 0;
+      startTime = performance.now();
+      sheet.classList.add('is-dragging');
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dy = e.clientY - startY;
+      // Rubber-band resistance when pulling upward past top boundary
+      if (dy < 0) {
+        currentY = (dy * 120 * 0.35) / (120 + 0.35 * Math.abs(dy));
+      } else {
+        currentY = dy;
+      }
+      sheet.style.transform = `translate3d(0, ${currentY}px, 0)`;
+      const fade = Math.max(0.1, 1 - Math.max(0, currentY) / 360);
+      backdrop.style.opacity = String(fade);
+    });
+
+    function finishDrag() {
+      if (!dragging) return;
+      dragging = false;
+      sheet.classList.remove('is-dragging');
+      backdrop.style.opacity = '';
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = currentY / elapsed; // px/ms
+      // Velocity projection or distance threshold (Apple HIG & Emil gestures)
+      if (currentY > 110 || velocity > 0.45) {
+        closeDrawer();
+      } else {
+        sheet.style.transform = '';
+      }
+    }
+
+    handle.addEventListener('pointerup', finishDrag);
+    handle.addEventListener('pointercancel', finishDrag);
+  }
+
+  /* ==========================================================================
+     HERO HORIZONTAL SWIPE SUPPORT (TOUCH CAROUSEL GESTURE)
+     ========================================================================== */
+  function initHeroSwipe() {
+    const media = document.getElementById('heroMedia');
+    const editorial = document.querySelector('.hero-editorial');
+    const targets = [media, editorial].filter(Boolean);
+    let sx = 0;
+    let sy = 0;
+    let tracking = false;
+
+    targets.forEach((el) => {
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      el.addEventListener('touchend', (e) => {
+        if (!tracking || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepHeroCar(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    });
+  }
+
+  /* ==========================================================================
+     CATALOG & SAVED HISTORY
+     ========================================================================== */
+  function renderCatalog() {
+    const body = document.getElementById('catalogBody');
+    const emptyEl = document.getElementById('catalogEmpty');
+    const q = state.catQuery.trim().toLowerCase();
+    const list = PASSABLE_CATALOG.filter((item) => {
+      if (state.catFilter !== 'all' && item.country !== state.catFilter) return false;
+      if (q && !item.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const countryNames = { cn: 'CN Китай', kr: 'KR Корея', jp: 'JP Япония' };
+    body.innerHTML = '';
+    emptyEl.classList.toggle('is-hidden', list.length > 0);
+
+    for (const item of list) {
+      const tr = document.createElement('tr');
+      tr.tabIndex = 0;
+      const est = estimateRowTotal(item);
+      tr.innerHTML = `
+        <td class="cat-model">${item.name}</td>
+        <td><span class="cat-country">${countryNames[item.country]}</span></td>
+        <td>${(item.cc / 1000).toFixed(1)} л (${item.cc} см³)</td>
+        <td><strong>${item.kw} кВт</strong> · ${item.hp} л.с.</td>
+        <td>${item.price.toLocaleString('ru-RU')} ${item.cur}</td>
+        <td class="cat-est col-right">~${rub(est)}</td>
+      `;
+      const pick = () => {
+        loadVehicleIntoCalc(
+          { ...item, unit: 'kw', power: item.kw, elecKw: 0 },
+          { fallbackVisualCountry: item.country }
+        );
+        document.getElementById('calcTop').scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        showToast(`Подставлено: ${item.name}`);
+      };
+      tr.addEventListener('click', pick);
+      tr.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick();
+        }
+      });
+      body.appendChild(tr);
+    }
   }
 
   function renderHistory() {
     const wrap = document.getElementById('historyList');
     const sec = document.getElementById('historySection');
     if (!history.length) {
-      sec.classList.add('hidden');
+      sec.classList.add('is-hidden');
       return;
     }
-    sec.classList.remove('hidden');
-    wrap.innerHTML = history.map((h) => `
+    sec.classList.remove('is-hidden');
+    wrap.innerHTML = history.map((h, idx) => `
       <div class="comp-card">
-        <div class="comp-title">${h.label}</div>
+        <div class="comp-card-top">
+          <div class="comp-title">${h.label}</div>
+          <button type="button" class="comp-remove" data-remove-idx="${idx}" aria-label="Удалить из сравнения">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
         <div class="comp-price">${rub(h.total)}</div>
         <div class="comp-meta">Авто ${rub(h.priceRub)} · Пошлина ${rub(h.dutyRub)} · Утиль ${rub(h.util)}</div>
       </div>
     `).join('');
+
+    wrap.querySelectorAll('.comp-remove').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.removeIdx);
+        history.splice(idx, 1);
+        try { localStorage.setItem('customs2026_hist', JSON.stringify(history)); } catch (e) {}
+        renderHistory();
+      });
+    });
   }
 
+  function saveCurrentToHistory() {
+    if (!lastCalc) return;
+    const c = lastCalc;
+    const activePreset = CAR_PRESETS.find((p) => p.id === state.activePresetId);
+    const prefix = activePreset ? activePreset.name : (state.customLabel || (c.fuel === 'ev' ? 'Электро' : (c.cc / 1000).toFixed(1) + ' л'));
+    const label = `${prefix} · ${c.kw.toFixed(1)} кВт · ${c.rawPrice.toLocaleString('ru-RU')} ${c.cur}`;
+    history.unshift({ label, total: c.total, priceRub: c.priceRub, dutyRub: c.dutyRub, util: c.util.amount });
+    history = history.slice(0, 6);
+    try { localStorage.setItem('customs2026_hist', JSON.stringify(history)); } catch (e) {}
+    renderHistory();
+    showToast('Добавлено в сравнение');
+  }
+
+  /* ==========================================================================
+     EVENT BINDINGS
+     ========================================================================== */
   function bindEvents() {
-    document.querySelectorAll('#countrySeg .seg-item').forEach((b) => {
-      b.onclick = () => { state.activePreset = null; applyCountry(b.dataset.country); renderPresets(); calculate(); };
-    });
-    document.querySelectorAll('#ageSeg .seg-item').forEach((b) => {
-      b.onclick = () => { state.activePreset = null; setSeg('ageSeg', 'age', b.dataset.age); renderPresets(); calculate(); };
-    });
-    document.querySelectorAll('#fuelSeg .seg-item').forEach((b) => {
-      b.onclick = () => { state.activePreset = null; setSeg('fuelSeg', 'fuel', b.dataset.fuel); syncFuelUI(); renderPresets(); calculate(); };
-    });
-    document.querySelectorAll('#purposeSeg .seg-item').forEach((b) => {
-      b.onclick = () => { setSeg('purposeSeg', 'purpose', b.dataset.purpose); calculate(); };
+    // Segmented controls
+    document.querySelectorAll('#countrySeg .seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activePresetId = null;
+        state.customLabel = null;
+        applyCountry(b.dataset.country);
+        renderPresets();
+        calculate();
+      });
     });
 
-    document.querySelectorAll('#catFilterSeg .seg-item').forEach((b) => {
-      b.onclick = () => {
-        state.catFilter = b.dataset.cat;
-        document.querySelectorAll('#catFilterSeg .seg-item').forEach((x) => x.classList.toggle('active', x === b));
-        renderCatalog();
-      };
+    document.querySelectorAll('#ageSeg .seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activePresetId = null;
+        setSeg('ageSeg', 'age', b.dataset.age);
+        renderPresets();
+        calculate();
+      });
     });
+
+    document.querySelectorAll('#fuelSeg .seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activePresetId = null;
+        setSeg('fuelSeg', 'fuel', b.dataset.fuel);
+        syncFuelUI();
+        renderPresets();
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('#purposeSeg .seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        setSeg('purposeSeg', 'purpose', b.dataset.purpose);
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('#catFilterSeg .seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.catFilter = b.dataset.cat;
+        document.querySelectorAll('#catFilterSeg .seg-btn').forEach((x) => x.classList.toggle('is-active', x === b));
+        updateSegThumb('catFilterSeg');
+        renderCatalog();
+      });
+    });
+
     document.getElementById('catSearch').addEventListener('input', (e) => {
       state.catQuery = e.target.value;
       renderCatalog();
     });
 
+    // Power unit toggle (preserves exact numeric conversion)
     document.getElementById('powerUnit').addEventListener('change', (e) => {
       const el = document.getElementById('powerVal');
       const cur = Number(el.value) || 150;
@@ -507,15 +1371,63 @@
       calculate();
     });
 
-    ['carPrice', 'currency', 'engineCc', 'powerVal', 'elecKw', 'includeExtras', 'bankSpreadPct', 'costDelivery', 'costBroker', 'costCommission', 'rfMarketPrice'].forEach((id) => {
+    // Sync RF Market Price between inline advanced panel & drawer
+    const rfMain = document.getElementById('rfMarketPrice');
+    const rfDrawer = document.getElementById('drawerRfMarketPrice');
+    rfMain.addEventListener('input', () => {
+      rfDrawer.value = rfMain.value;
+      calculate();
+    });
+    rfDrawer.addEventListener('input', () => {
+      rfMain.value = rfDrawer.value;
+      calculate();
+    });
+
+    ['carPrice', 'currency', 'engineCc', 'powerVal', 'elecKw', 'includeExtras', 'bankSpreadPct', 'costDelivery', 'costBroker', 'costCommission'].forEach((id) => {
       const el = document.getElementById(id);
-      el.addEventListener('input', () => { state.activePreset = null; calculate(); });
+      el.addEventListener('input', () => {
+        state.activePresetId = null;
+        renderPresets();
+        calculate();
+      });
       el.addEventListener('change', calculate);
     });
 
-    document.getElementById('refreshRatesBtn').onclick = () => fetchCbrRates(true);
+    // Advanced parameters accordion (interruptible CSS transition)
+    const advBtn = document.getElementById('advancedToggleBtn');
+    const advPanel = document.getElementById('advancedPanel');
+    advBtn.addEventListener('click', () => {
+      state.advancedOpen = !state.advancedOpen;
+      advBtn.setAttribute('aria-expanded', String(state.advancedOpen));
+      advPanel.setAttribute('aria-hidden', String(!state.advancedOpen));
+      advPanel.classList.toggle('is-open', state.advancedOpen);
+      if (state.advancedOpen) {
+        updateSegThumb('fuelSeg');
+        updateSegThumb('purposeSeg');
+      }
+    });
 
-    document.getElementById('copyBtn').onclick = () => {
+    // Hero arrows
+    document.getElementById('heroPrevBtn').addEventListener('click', () => stepHeroCar(-1));
+    document.getElementById('heroNextBtn').addEventListener('click', () => stepHeroCar(1));
+
+    // Drawer open / close
+    document.getElementById('openBreakdownBtn').addEventListener('click', (e) => openDrawer(e.currentTarget));
+    document.getElementById('heroOpenBreakdownBtn').addEventListener('click', (e) => openDrawer(e.currentTarget));
+    document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.drawerOpen) {
+        closeDrawer();
+      }
+    });
+
+    // Refresh CBR rates
+    document.getElementById('refreshRatesBtn').addEventListener('click', () => fetchCbrRates(true));
+
+    // Copy breakdown
+    document.getElementById('copyBtn').addEventListener('click', () => {
       if (!lastCalc) return;
       const c = lastCalc;
       const text = [
@@ -536,31 +1448,36 @@
         showToast('Смета скопирована в буфер обмена');
         setTimeout(() => { labelEl.textContent = 'Скопировать смету'; }, 1800);
       }).catch(() => showToast('Не удалось скопировать'));
-    };
+    });
 
-    document.getElementById('saveHistoryBtn').onclick = () => {
-      if (!lastCalc) return;
-      const c = lastCalc;
-      const label = `${c.fuel === 'ev' ? 'Электро' : (c.cc / 1000).toFixed(1) + ' л'} · ${c.kw.toFixed(1)} кВт · ${c.rawPrice.toLocaleString('ru-RU')} ${c.cur}`;
-      history.unshift({ label, total: c.total, priceRub: c.priceRub, dutyRub: c.dutyRub, util: c.util.amount });
-      history = history.slice(0, 6);
-      try { localStorage.setItem('customs2026_hist', JSON.stringify(history)); } catch (e) {}
-      renderHistory();
-      showToast('Добавлено в сравнение');
-    };
+    // Save to comparison
+    document.getElementById('saveHistoryBtn').addEventListener('click', saveCurrentToHistory);
+    document.getElementById('quickSaveBtn').addEventListener('click', saveCurrentToHistory);
 
-    document.getElementById('clearHistoryBtn').onclick = () => {
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
       history = [];
       try { localStorage.removeItem('customs2026_hist'); } catch (e) {}
       renderHistory();
-    };
+    });
   }
 
-  renderPresets();
+  /* ==========================================================================
+     BOOTSTRAP (INSTANT INTERACTIVITY — ZERO LOADING GATE)
+     ========================================================================== */
+  const heroStage = document.getElementById('calcTop');
+  if (heroStage && !prefersReducedMotion()) {
+    heroStage.classList.add('is-entering');
+    setTimeout(() => heroStage.classList.remove('is-entering'), 900);
+  }
+
   renderRates();
   bindEvents();
-  loadVehicleIntoCalc(CAR_PRESETS[1]); // Default to Mazda CX-5 2.0 (clean real example with RF compare)
+  initDrawerGestures();
+  initHeroSwipe();
+  loadVehicleIntoCalc(CAR_PRESETS[0]); // Default: Mazda CX-5 2.0 (exact same default as original!)
+  updateSegThumb('catFilterSeg');
   renderCatalog();
   renderHistory();
+  initScrollCinema();
   fetchCbrRates(false);
 })();

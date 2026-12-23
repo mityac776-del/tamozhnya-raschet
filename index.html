@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>Таможня.Расчёт — Калькулятор растаможки и пригона авто 2026</title>
   <meta name="description" content="Точный расчёт растаможки и пригона авто в РФ в 2026 году: единая пошлина ЕТС, утильсбор строго по кВт (порог 117,68 кВт / 160 л.с.), параллельные гибриды, комиссия перевода и каталог проходных авто." />
   <meta property="og:type" content="website" />
@@ -13,21 +13,25 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#F6F6F3" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0B0D" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0A0B0D" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="canonical" href="https://mityac776-del.github.io/tamozhnya-raschet/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preload" as="image" href="assets/cars/cx5-1600.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/cars/cx5-900.webp" media="(max-width: 768px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Таможня.Расчёт — Калькулятор растаможки авто 2026",
     "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Web, Android",
+    "operatingSystem": "Web, iOS, Android",
     "inLanguage": "ru"
   }
   </script>
@@ -46,270 +50,626 @@
   <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Таможня.Расчёт</span>
+  <a href="#calcTop" class="skip-link">Перейти к калькулятору</a>
+
+  <!-- Persistent Architectural Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#calcTop" class="brand" aria-label="Таможня.Расчёт 2026">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-full">Таможня.Расчёт</span>
+        <span class="brand-short" aria-hidden="true">Т.Р</span>
         <span class="brand-year">2026</span>
-      </div>
-      <div class="topbar-rates">
-        <div id="ratesStrip" class="rates-inline"></div>
-        <button id="refreshRatesBtn" class="btn-ghost-sm" type="button" title="Обновить курсы ЦБ РФ">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      </a>
+
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#calcTop" class="nav-link is-active" data-nav="calcTop">Калькулятор</a>
+        <a href="#cinema" class="nav-link" data-nav="cinema">Обзор моделей</a>
+        <a href="#catalog" class="nav-link" data-nav="catalog">Проходные авто</a>
+        <a href="#rules" class="nav-link" data-nav="rules">Правила 2026</a>
+      </nav>
+
+      <div class="header-rates">
+        <div id="ratesStrip" class="rates-strip" aria-label="Курсы валют ЦБ РФ"></div>
+        <button id="refreshRatesBtn" class="rates-refresh" type="button" title="Обновить курсы ЦБ РФ" aria-label="Обновить курсы ЦБ РФ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           <span>ЦБ РФ</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap main-content">
-    <section class="intro" id="calcTop">
-      <div class="intro-copy">
-        <h1>Калькулятор растаможки и пригона авто</h1>
-        <p>Пошлина ЕТС, утильсбор строго по кВт (порог 117,68 кВт), параллельные гибриды, спред перевода и сравнение с рынком РФ.</p>
+  <main>
+    <!-- ================================================================
+         SCREEN 1: HERO SPATIAL COMPOSITION (VEHICLE STAGE + CALCULATOR)
+         ================================================================ -->
+    <section class="hero-stage" id="calcTop" aria-label="Калькулятор растаможки и витрина автомобилей">
+      <div class="hairline-grid hairline-grid--dark" aria-hidden="true">
+        <span></span><span></span><span></span>
       </div>
-      <div class="presets-bar">
-        <span class="micro-label">Быстрые примеры</span>
-        <div id="presetsGrid" class="presets-row"></div>
+
+      <!-- Full-bleed crossfade photographic canvas -->
+      <div class="hero-media" id="heroMedia">
+        <div class="hero-photo-layer is-active" id="heroPhotoA">
+          <img
+            src="assets/cars/cx5-1600.webp"
+            srcset="assets/cars/cx5-900.webp 900w, assets/cars/cx5-1600.webp 1344w"
+            sizes="100vw"
+            width="1344"
+            height="756"
+            alt="Mazda CX-5 2.0 у горного озера на рассвете"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </div>
+        <div class="hero-photo-layer" id="heroPhotoB" aria-hidden="true">
+          <img src="assets/cars/seltos-1600.webp" alt="" width="1344" height="756" decoding="async" />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Oversized background display wordmark behind horizon -->
+      <div class="hero-backdrop-type" aria-hidden="true">
+        <div class="mask-line">
+          <span class="backdrop-word" id="heroBackdropWord">MAZDA CX-5</span>
+        </div>
+      </div>
+
+      <!-- Spatial Layout Grid -->
+      <div class="hero-layout">
+        <!-- Left / Lower-Left Editorial Showcase -->
+        <div class="hero-editorial">
+          <div class="hero-kicker" id="heroKicker">
+            <span class="kicker-country" id="heroCountry">КИТАЙ · CNY</span>
+            <span class="kicker-sep" aria-hidden="true">/</span>
+            <span class="kicker-status" id="heroUtilBadge">Льготный утиль 5 200 ₽</span>
+          </div>
+
+          <div class="hero-heading-wrap">
+            <h1 class="hero-model-title" id="heroModelTitle">
+              <span class="mask-line"><span class="mask-inner" id="heroTitleInner">Mazda CX-5 2.0</span></span>
+            </h1>
+            <p class="hero-specs-line" id="heroSpecsLine">1 998 см³ · 155 л.с. (114,0 кВт) · 3–5 лет · ДВС</p>
+          </div>
+
+          <div class="hero-price-bar">
+            <div class="hero-turnkey">
+              <span class="micro-label">Под ключ в РФ</span>
+              <div class="hero-turnkey-val" id="heroTurnkeyShort">от 2,6 млн ₽</div>
+            </div>
+            <button type="button" class="hero-detail-link" id="heroOpenBreakdownBtn">
+              <span>Подробная смета</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Aesthetic Vehicle Switcher (supports swipe & keyboard) -->
+          <div class="hero-switcher" aria-label="Выбор модели для примера">
+            <div class="switcher-head">
+              <span class="micro-label">Примеры расчёта</span>
+              <div class="switcher-arrows">
+                <button type="button" class="icon-btn" id="heroPrevBtn" aria-label="Предыдущий автомобиль">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="switcher-counter" id="heroCounter">01 / 06</span>
+                <button type="button" class="icon-btn" id="heroNextBtn" aria-label="Следующий автомобиль">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="switcher-track" id="presetsGrid" role="tablist" aria-label="Модели автомобилей"></div>
+          </div>
+        </div>
+
+        <!-- Right Floating Minimalist Calculator Monolith -->
+        <aside class="calc-monolith" aria-label="Калькулятор растаможки">
+          <div class="calc-header">
+            <span class="calc-title">Калькулятор растаможки</span>
+            <span class="calc-rate-date" id="calcRateDate">ЦБ РФ</span>
+          </div>
+
+          <div class="calc-body">
+            <!-- Country Segmented Control -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <span class="field-label">Страна покупки</span>
+                <span class="field-hint">валюта и логистика</span>
+              </div>
+              <div class="seg-track cols-4" id="countrySeg" role="group" aria-label="Страна покупки">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-active" data-country="cn"><span class="seg-iso">CN</span><span>Китай</span></button>
+                <button type="button" class="seg-btn" data-country="kr"><span class="seg-iso">KR</span><span>Корея</span></button>
+                <button type="button" class="seg-btn" data-country="jp"><span class="seg-iso">JP</span><span>Япония</span></button>
+                <button type="button" class="seg-btn" data-country="eu"><span class="seg-iso">EU</span><span>Европа</span></button>
+              </div>
+            </div>
+
+            <!-- Invoice Price & Currency -->
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="carPrice">Стоимость по инвойсу</label>
+                <span class="field-hint" id="priceRubHint">≈ 1 587 100 ₽</span>
+              </div>
+              <div class="input-combo" id="priceCombo">
+                <input id="carPrice" type="number" min="100" step="1000" value="118000" inputmode="numeric" autocomplete="off" />
+                <select id="currency" aria-label="Валюта">
+                  <option value="CNY">CNY</option>
+                  <option value="KRW">KRW</option>
+                  <option value="JPY">JPY</option>
+                  <option value="EUR">EUR</option>
+                  <option value="USD">USD</option>
+                  <option value="RUB">RUB</option>
+                </select>
+              </div>
+              <div class="field-error" id="priceError" aria-live="polite"></div>
+            </div>
+
+            <!-- Age Segmented Control -->
+            <div class="field-group">
+              <span class="field-label">Возраст автомобиля</span>
+              <div class="seg-track cols-3" id="ageSeg" role="group" aria-label="Возраст автомобиля">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn" data-age="new">До 3 лет</button>
+                <button type="button" class="seg-btn is-active" data-age="mid">3–5 лет</button>
+                <button type="button" class="seg-btn" data-age="old">5+ лет</button>
+              </div>
+            </div>
+
+            <!-- Engine CC & Power -->
+            <div class="field-grid-2" id="enginePowerGrid">
+              <div class="field-group" id="ccWrap">
+                <label class="field-label" for="engineCc">Объём, см³</label>
+                <input id="engineCc" class="input-plain" type="number" min="500" max="6500" step="100" value="1998" inputmode="numeric" autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="powerVal" id="powerMainLabel">Мощность</label>
+                  <span class="field-hint" id="hpLimitHint">≤ 117,68 кВт</span>
+                </div>
+                <div class="input-combo">
+                  <input id="powerVal" type="number" min="1" max="1500" step="0.1" value="155" inputmode="decimal" autocomplete="off" />
+                  <select id="powerUnit" aria-label="Единица мощности">
+                    <option value="hp">л.с.</option>
+                    <option value="kw">кВт</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="power-convert-line" id="powerConvertHint"></div>
+
+            <!-- Expandable Advanced Parameters Accordion -->
+            <div class="advanced-wrap">
+              <button
+                type="button"
+                class="advanced-toggle"
+                id="advancedToggleBtn"
+                aria-expanded="false"
+                aria-controls="advancedPanel"
+              >
+                <span class="advanced-toggle-label">Расширенные параметры</span>
+                <span class="advanced-summary" id="advancedSummary">ДВС · Для себя · с логистикой</span>
+                <svg class="advanced-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <div class="advanced-collapse" id="advancedPanel" aria-hidden="true">
+                <div class="advanced-inner">
+                  <!-- Fuel / Drivetrain -->
+                  <div class="field-group">
+                    <span class="field-label">Силовая установка</span>
+                    <div class="seg-track cols-4 seg-track--compact" id="fuelSeg" role="group" aria-label="Тип двигателя">
+                      <span class="seg-thumb" aria-hidden="true"></span>
+                      <button type="button" class="seg-btn is-active" data-fuel="ice">ДВС</button>
+                      <button type="button" class="seg-btn" data-fuel="parallel">Парал.</button>
+                      <button type="button" class="seg-btn" data-fuel="series">Посл.</button>
+                      <button type="button" class="seg-btn" data-fuel="ev">Электро</button>
+                    </div>
+                  </div>
+
+                  <!-- Parallel Hybrid Electric Motor 30-min Power -->
+                  <div class="field-group is-hidden" id="hybridElecWrap">
+                    <div class="field-label-row">
+                      <label class="field-label" for="elecKw">30-мин электромотор, кВт</label>
+                      <span class="field-hint">ФТС суммирует с ДВС</span>
+                    </div>
+                    <input id="elecKw" class="input-plain" type="number" min="0" max="400" step="1" value="35" inputmode="decimal" />
+                  </div>
+
+                  <!-- Import Purpose -->
+                  <div class="field-group">
+                    <span class="field-label">Статус ввоза</span>
+                    <div class="seg-track cols-2 seg-track--compact" id="purposeSeg" role="group" aria-label="Статус ввоза">
+                      <span class="seg-thumb" aria-hidden="true"></span>
+                      <button type="button" class="seg-btn is-active" data-purpose="personal">Для себя (12 мес.)</button>
+                      <button type="button" class="seg-btn" data-purpose="resale">Перепродажа / Юрлицо</button>
+                    </div>
+                  </div>
+
+                  <!-- Logistics & Bank Spread -->
+                  <div class="field-group">
+                    <div class="extras-head">
+                      <label class="field-label" for="includeExtras">Логистика, СБКТС и спред</label>
+                      <label class="switch">
+                        <input type="checkbox" id="includeExtras" checked />
+                        <span class="switch-track"></span>
+                      </label>
+                    </div>
+                    <div class="extras-grid" id="extrasInputs">
+                      <div class="mini-field">
+                        <label for="bankSpreadPct">Спред, %</label>
+                        <input id="bankSpreadPct" type="number" min="0" max="15" step="0.5" value="3" inputmode="decimal" />
+                      </div>
+                      <div class="mini-field">
+                        <label for="costDelivery">Доставка, ₽</label>
+                        <input id="costDelivery" type="number" step="10000" value="220000" inputmode="numeric" />
+                      </div>
+                      <div class="mini-field">
+                        <label for="costBroker">СБКТС/СВХ</label>
+                        <input id="costBroker" type="number" step="5000" value="115000" inputmode="numeric" />
+                      </div>
+                      <div class="mini-field">
+                        <label for="costCommission">Подбор, ₽</label>
+                        <input id="costCommission" type="number" step="5000" value="70000" inputmode="numeric" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Compare vs RF Market -->
+                  <div class="field-group">
+                    <label class="field-label" for="rfMarketPrice">Цена аналога в РФ (Авито / Авто.ру)</label>
+                    <input id="rfMarketPrice" class="input-plain" type="number" min="0" step="50000" placeholder="Например, 3 150 000" inputmode="numeric" />
+                    <div id="rfCompareInline" class="rf-inline is-hidden"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Readout + Primary Action -->
+          <div class="calc-footer">
+            <div class="calc-total-block">
+              <div class="calc-total-meta">
+                <span class="micro-label">Итого под ключ</span>
+                <span class="calc-util-pill" id="calcUtilPill">Утиль 5 200 ₽</span>
+              </div>
+              <div class="total-odometer" id="totalPrice" aria-live="polite">2 620 395 ₽</div>
+              <div class="calc-total-sub" id="totalSub">Таможня, перевод и пригон: +1 033 295 ₽</div>
+            </div>
+
+            <div class="calc-cta-row">
+              <button type="button" class="btn-solid-light" id="openBreakdownBtn">
+                <span>Подробный расчёт</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" class="btn-outline-dark" id="quickSaveBtn" title="Добавить в сравнение" aria-label="Добавить в сравнение">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Subtle Scroll Invitation -->
+      <a href="#cinema" class="scroll-cue" aria-label="Прокрутить к кинематографичному обзору моделей">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>4 модели в деталях</span>
+      </a>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: CINEMATIC SCROLL EXPERIENCE (4-SCENE AUTOMOTIVE FILM)
+         ================================================================ -->
+    <section class="cinema-track" id="cinema" aria-label="Кинематографичный обзор автомобилей с расчётом">
+      <div class="cinema-sticky" id="cinemaSticky">
+        <div class="hairline-grid hairline-grid--dark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Stacked Scene Photographic Layers (wiped via clip-path on scroll) -->
+        <div class="cinema-stage-media" id="cinemaMedia">
+          <figure class="cinema-slide" data-scene-idx="0">
+            <img
+              src="assets/cars/cx5-1600.webp"
+              srcset="assets/cars/cx5-900.webp 900w, assets/cars/cx5-1600.webp 1344w"
+              sizes="100vw"
+              width="1344"
+              height="756"
+              alt="Красная Mazda CX-5 среди гор на берегу озера"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="cinema-slide" data-scene-idx="1">
+            <img
+              src="assets/cars/seltos-1600.webp"
+              srcset="assets/cars/seltos-900.webp 900w, assets/cars/seltos-1600.webp 1344w"
+              sizes="100vw"
+              width="1344"
+              height="756"
+              alt="Тёмно-синяя Kia Seltos на прибрежной дороге на закате"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="cinema-slide" data-scene-idx="2">
+            <img
+              src="assets/cars/rav4-1600.webp"
+              srcset="assets/cars/rav4-900.webp 900w, assets/cars/rav4-1600.webp 1344w"
+              sizes="100vw"
+              width="1344"
+              height="756"
+              alt="Графитовая Toyota RAV4 на влажном горном перевале"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="cinema-slide" data-scene-idx="3">
+            <img
+              src="assets/cars/zeekr-1600.webp"
+              srcset="assets/cars/zeekr-900.webp 900w, assets/cars/zeekr-1600.webp 1344w"
+              sizes="100vw"
+              width="1344"
+              height="756"
+              alt="Белый Zeekr 001 возле минималистичной бетонной архитектуры"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="cinema-atmosphere" id="cinemaAtmosphere" aria-hidden="true"></div>
+          <div class="cinema-scrim" aria-hidden="true"></div>
+        </div>
+
+        <!-- Foreground Editorial HUD -->
+        <div class="cinema-hud">
+          <!-- Top Bar inside Sticky Stage -->
+          <div class="cinema-top">
+            <div class="cinema-chapter-meta">
+              <span class="chapter-num" id="cinemaChapterNum">01 / 04</span>
+              <span class="chapter-loc" id="cinemaLocation">КИТАЙ · ГОРНОЕ ОЗЕРО</span>
+            </div>
+            <div class="cinema-accent-rule" id="cinemaAccentRule" aria-hidden="true"></div>
+          </div>
+
+          <!-- Center Kinetic Title -->
+          <div class="cinema-title-area">
+            <div class="cinema-eyebrow" id="cinemaEyebrow">Проходной атмосферник · льготный утиль</div>
+            <div class="cinema-title-window">
+              <h2 class="cinema-title" id="cinemaTitle">Mazda CX-5 2.0</h2>
+            </div>
+            <p class="cinema-note" id="cinemaNote">114,0 кВт — проходит в лимит ФТС 117,68 кВт с запасом. Утильсбор 5 200 ₽ вместо 1,49 млн ₽.</p>
+          </div>
+
+          <!-- Bottom Telemetry + Live Structure + Action -->
+          <div class="cinema-bottom">
+            <div class="cinema-specs" id="cinemaSpecs">
+              <div class="cspec"><span class="cspec-k">Двигатель</span><span class="cspec-v" id="cSpecEngine">1 998 см³ · ДВС</span></div>
+              <div class="cspec"><span class="cspec-k">Мощность</span><span class="cspec-v" id="cSpecPower">155 л.с. · 114,0 кВт</span></div>
+              <div class="cspec"><span class="cspec-k">Возраст</span><span class="cspec-v" id="cSpecAge">3–5 лет</span></div>
+              <div class="cspec"><span class="cspec-k">Утильсбор</span><span class="cspec-v" id="cSpecUtil">5 200 ₽ (льгота)</span></div>
+            </div>
+
+            <div class="cinema-finance">
+              <div class="cinema-bar-wrap">
+                <div class="cinema-bar-labels">
+                  <span>Структура</span>
+                  <span id="cStructureMeta">Авто 61% · Таможня 22% · Пригон 17%</span>
+                </div>
+                <div class="cinema-bar" id="cinemaBar" aria-hidden="true">
+                  <span class="cbar-seg cbar-car" id="cBarCar"></span>
+                  <span class="cbar-seg cbar-duty" id="cBarDuty"></span>
+                  <span class="cbar-seg cbar-util" id="cBarUtil"></span>
+                  <span class="cbar-seg cbar-log" id="cBarLog"></span>
+                </div>
+                <div class="cinema-bar-legend">
+                  <span><i class="dot-car"></i>Авто <b id="cValCar">—</b></span>
+                  <span><i class="dot-duty"></i>Пошлина <b id="cValDuty">—</b></span>
+                  <span><i class="dot-util"></i>Утиль <b id="cValUtil">—</b></span>
+                  <span><i class="dot-log"></i>Логистика <b id="cValLog">—</b></span>
+                </div>
+              </div>
+
+              <div class="cinema-action-block">
+                <div class="cinema-price-col">
+                  <span class="micro-label">Под ключ в РФ</span>
+                  <div class="cinema-price-main" id="cinemaPriceShort">от 2,6 млн ₽</div>
+                  <div class="cinema-price-exact" id="cinemaPriceExact">2 620 395 ₽</div>
+                </div>
+                <button type="button" class="btn-solid-light cinema-transfer-btn" id="cinemaTransferBtn">
+                  <span>В калькулятор</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right-Edge Vertical Progress Rail -->
+          <div class="cinema-rail" role="tablist" aria-label="Сцены обзора">
+            <div class="rail-track" aria-hidden="true"><span class="rail-fill" id="cinemaRailFill"></span></div>
+            <button type="button" class="rail-btn is-active" data-jump-scene="0" aria-label="Сцена 1: Mazda CX-5"><span>01</span></button>
+            <button type="button" class="rail-btn" data-jump-scene="1" aria-label="Сцена 2: Kia Seltos"><span>02</span></button>
+            <button type="button" class="rail-btn" data-jump-scene="2" aria-label="Сцена 3: Toyota RAV4"><span>03</span></button>
+            <button type="button" class="rail-btn" data-jump-scene="3" aria-label="Сцена 4: Zeekr 001"><span>04</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="workspace" aria-label="Расчёт стоимости">
-      <!-- Left: Parameters -->
-      <div class="surface form-panel">
-        <div class="block">
-          <div class="field-head">
-            <span class="field-label">Страна покупки</span>
-            <span class="field-meta">подставит валюту и типовую логистику</span>
-          </div>
-          <div class="seg-control cols-4" id="countrySeg" role="group" aria-label="Страна покупки">
-            <button type="button" class="seg-item active" data-country="cn"><span class="iso">CN</span> Китай</button>
-            <button type="button" class="seg-item" data-country="kr"><span class="iso">KR</span> Корея</button>
-            <button type="button" class="seg-item" data-country="jp"><span class="iso">JP</span> Япония</button>
-            <button type="button" class="seg-item" data-country="eu"><span class="iso">EU</span> Европа</button>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="grid-2">
-          <div class="block">
-            <label class="field-label" for="carPrice">Стоимость авто по инвойсу</label>
-            <div class="currency-input">
-              <input id="carPrice" type="number" min="100" step="1000" value="118000" inputmode="numeric" />
-              <select id="currency" aria-label="Валюта">
-                <option value="CNY">CNY</option>
-                <option value="KRW">KRW</option>
-                <option value="JPY">JPY</option>
-                <option value="EUR">EUR</option>
-                <option value="USD">USD</option>
-                <option value="RUB">RUB</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="block">
-            <span class="field-label">Возраст автомобиля</span>
-            <div class="seg-control cols-3" id="ageSeg" role="group" aria-label="Возраст">
-              <button type="button" class="seg-item" data-age="new">До 3 лет</button>
-              <button type="button" class="seg-item active" data-age="mid">3–5 лет</button>
-              <button type="button" class="seg-item" data-age="old">5+ лет</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="block">
-          <span class="field-label">Силовая установка</span>
-          <div class="seg-control cols-4" id="fuelSeg" role="group" aria-label="Тип двигателя">
-            <button type="button" class="seg-item active" data-fuel="ice">ДВС</button>
-            <button type="button" class="seg-item" data-fuel="parallel">Парал. гибрид</button>
-            <button type="button" class="seg-item" data-fuel="series">Посл. гибрид</button>
-            <button type="button" class="seg-item" data-fuel="ev">Электро</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="block" id="ccWrap">
-            <label class="field-label" for="engineCc">Объём двигателя, см³</label>
-            <input id="engineCc" type="number" min="500" max="6500" step="100" value="1998" inputmode="numeric" />
-          </div>
-          <div class="block">
-            <div class="field-head">
-              <label class="field-label" for="powerVal" id="powerMainLabel">Мощность двигателя</label>
-              <span class="field-meta" id="hpLimitHint">лимит 117,68 кВт</span>
-            </div>
-            <div class="currency-input">
-              <input id="powerVal" type="number" min="1" max="1500" step="0.1" value="155" inputmode="decimal" />
-              <select id="powerUnit" aria-label="Единица мощности">
-                <option value="hp">л.с.</option>
-                <option value="kw">кВт</option>
-              </select>
-            </div>
-            <div class="field-meta" id="powerConvertHint"></div>
-          </div>
-        </div>
-
-        <!-- Extra electric motor 30-min power field (shown only for Parallel Hybrid!) -->
-        <div class="block hidden" id="hybridElecWrap">
-          <div class="field-head">
-            <label class="field-label" for="elecKw">30-минутная мощность электромотора, кВт</label>
-            <span class="field-meta">ФТС суммирует ДВС + электромотор</span>
-          </div>
-          <input id="elecKw" type="number" min="0" max="400" step="1" value="35" inputmode="decimal" />
-        </div>
-
-        <div class="block">
-          <span class="field-label">Статус ввоза</span>
-          <div class="seg-control cols-2" id="purposeSeg" role="group" aria-label="Статус ввоза">
-            <button type="button" class="seg-item active" data-purpose="personal">Для себя (12 мес. без продажи)</button>
-            <button type="button" class="seg-item" data-purpose="resale">Перепродажа / Юрлицо</button>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="block">
-          <div class="extras-header">
-            <div>
-              <span class="field-label">Логистика, оформление и перевод</span>
-              <div class="field-meta">Автовоз, СВХ, СБКТС, ЭПТС и банковский спред оплаты инвойса</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="includeExtras" checked />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
-          <div class="grid-4 extras-fields" id="extrasInputs">
-            <div class="sub-field">
-              <label for="bankSpreadPct">Перевод / спред, %</label>
-              <input id="bankSpreadPct" type="number" min="0" max="15" step="0.5" value="3" inputmode="decimal" />
-            </div>
-            <div class="sub-field">
-              <label for="costDelivery">Доставка, ₽</label>
-              <input id="costDelivery" type="number" step="10000" value="220000" inputmode="numeric" />
-            </div>
-            <div class="sub-field">
-              <label for="costBroker">СБКТС / СВХ, ₽</label>
-              <input id="costBroker" type="number" step="5000" value="115000" inputmode="numeric" />
-            </div>
-            <div class="sub-field">
-              <label for="costCommission">Подбор, ₽</label>
-              <input id="costCommission" type="number" step="5000" value="70000" inputmode="numeric" />
-            </div>
-          </div>
-        </div>
+    <!-- ================================================================
+         LIGHT SWISS GALLERY: COMPARISONS, CATALOG & METHODOLOGY
+         ================================================================ -->
+    <div class="gallery-surface">
+      <div class="hairline-grid hairline-grid--light" aria-hidden="true">
+        <span></span><span></span><span></span>
       </div>
 
-      <!-- Right: Sticky Receipt / Summary -->
-      <aside class="surface receipt-panel">
-        <div class="receipt-top">
-          <span class="micro-label">Итоговая стоимость в РФ</span>
-          <div id="totalPrice" class="total-figure">0 ₽</div>
-          <div id="totalSub" class="total-caption"></div>
+      <!-- YANDEX_RTB_SLOT_1: сюда вставляется нативный блок РСЯ -->
+
+      <!-- Saved Comparisons -->
+      <section id="historySection" class="gallery-section is-hidden" aria-label="Сохранённые расчёты">
+        <div class="gallery-wrap">
+          <div class="section-header">
+            <div>
+              <span class="section-index">СРАВНЕНИЕ</span>
+              <h2 class="section-title">Сохранённые расчёты</h2>
+            </div>
+            <button id="clearHistoryBtn" class="btn-text-light" type="button">Очистить список</button>
+          </div>
+          <div id="historyList" class="comparison-grid"></div>
+        </div>
+      </section>
+
+      <!-- Catalog of 18 Passable Cars <= 117.68 kW -->
+      <section id="catalog" class="gallery-section" aria-label="Каталог проходных автомобилей">
+        <div class="gallery-wrap">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="section-index">БАЗА ФТС · 18 МОДЕЛЕЙ</span>
+              <h2 class="section-title">Проходные авто до 117,68 кВт</h2>
+              <p class="section-lead">Реальные импортные моторы с льготным утильсбором 5 200 ₽ (3–5 лет). Нажмите на любую строку, чтобы загрузить параметры в калькулятор.</p>
+            </div>
+            <div class="catalog-controls">
+              <div class="seg-track seg-track--light cols-4" id="catFilterSeg" role="group" aria-label="Фильтр по стране">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-active" data-cat="all">Все</button>
+                <button type="button" class="seg-btn" data-cat="cn">CN</button>
+                <button type="button" class="seg-btn" data-cat="kr">KR</button>
+                <button type="button" class="seg-btn" data-cat="jp">JP</button>
+              </div>
+              <div class="search-field">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="catSearch" type="search" placeholder="Поиск модели..." enterkeyhint="search" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-table-shell">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>Модель</th>
+                  <th>Страна</th>
+                  <th>Двигатель</th>
+                  <th>Мощность</th>
+                  <th>Инвойс</th>
+                  <th class="col-right">Под ключ (оценка)</th>
+                </tr>
+              </thead>
+              <tbody id="catalogBody"></tbody>
+            </table>
+            <div id="catalogEmpty" class="catalog-empty is-hidden">По этому запросу моделей не найдено.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- YANDEX_RTB_SLOT_2: сюда вставляется второй блок РСЯ -->
+
+      <!-- Rules & Methodology Reference -->
+      <section id="rules" class="gallery-section gallery-section--rules" aria-label="Правила расчёта 2026">
+        <div class="gallery-wrap">
+          <div class="rules-grid">
+            <div class="rules-intro">
+              <span class="section-index">МЕТОДИКА 2026</span>
+              <h2 class="section-title">Как складывается таможенная стоимость</h2>
+              <p class="section-lead">Все формулы привязаны к действующей сетке ЕТС, таблице сборов за оформление и порогам утилизационного сбора строго в киловаттах.</p>
+            </div>
+            <div class="rules-columns">
+              <article class="rule-item">
+                <h3>Единая пошлина и банковский спред</h3>
+                <p>Для автомобилей 3–5 лет ставка фиксирована по рабочему объёму двигателя — от 1,5 до 3,6 €/см³. Для машин младше 3 лет действует комбинированная ставка (48–54% от стоимости, но не ниже порога €/см³). В реальный бюджет заложен спред и комиссия за перевод валюты по инвойсу — обычно 2–5% к курсу ЦБ РФ.</p>
+              </article>
+              <article class="rule-item">
+                <h3>Утильсбор строго по кВт и гибриды</h3>
+                <p>ФТС проверяет мощность <strong>строго в киловаттах</strong> по инвойсу, заводскому сертификату и каталогам: льгота 3 400 / 5 200 ₽ действует ровно <strong>до 117,68 кВт включительно</strong> (58,84 кВт для электромобилей и последовательных гибридов). У <strong>параллельных гибридов</strong> суммируется ДВС и 30-минутная мощность электромотора, а VAG 1.5 TSI (118 кВт) превышает лимит на 0,32 кВт и попадает на коммерческий сбор.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="gallery-wrap footer-inner">
+          <div class="footer-left">
+            <span class="footer-brand">Таможня.Расчёт</span>
+            <span class="footer-note">Справочный расчёт по ставкам ФТС и курсам ЦБ РФ на 2026 год</span>
+          </div>
+          <div class="footer-right">Итоговая сумма уточняется на дату подачи ПТД</div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ================================================================
+       DETAILED BREAKDOWN DRAWER (SLIDE-OVER DESKTOP / SWIPE SHEET MOBILE)
+       ================================================================ -->
+  <div class="drawer-root" id="breakdownDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div
+      class="drawer-sheet"
+      id="drawerSheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+    >
+      <div class="drawer-handle-area" id="drawerDragHandle" aria-hidden="true">
+        <span class="drawer-handle"></span>
+      </div>
+
+      <div class="drawer-head">
+        <div>
+          <span class="micro-label">Подробная смета</span>
+          <h2 class="drawer-title" id="drawerTitle">Расчёт под ключ</h2>
+        </div>
+        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Закрыть смету">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="drawer-total-box">
+          <div class="drawer-total-figure" id="drawerTotalPrice">0 ₽</div>
+          <div class="drawer-total-sub" id="drawerTotalSub"></div>
         </div>
 
-        <div id="utilAlert" class="status-note"></div>
+        <div id="utilAlert" class="status-banner"></div>
 
-        <div class="composition">
+        <!-- Animated Cost Distribution Chart -->
+        <div class="drawer-chart">
+          <div class="drawer-chart-head">
+            <span class="micro-label">Распределение расходов</span>
+            <span class="drawer-chart-pcts" id="drawerChartPcts"></span>
+          </div>
           <div id="stackBar" class="comp-bar" aria-hidden="true"></div>
           <div class="comp-legend">
             <span><i class="sw sw-car"></i>Авто</span>
             <span><i class="sw sw-duty"></i>Пошлина</span>
             <span><i class="sw sw-util"></i>Утильсбор</span>
-            <span><i class="sw sw-log"></i>Перевод/Доставка</span>
+            <span><i class="sw sw-log"></i>Перевод и доставка</span>
           </div>
         </div>
 
-        <div id="breakdown" class="receipt-rows"></div>
+        <!-- Itemized Rows -->
+        <div id="breakdown" class="breakdown-list"></div>
 
-        <!-- Compare vs RF Market -->
-        <div class="rf-compare">
-          <label class="field-meta" for="rfMarketPrice">Сравнить с ценой аналога в РФ (Авито / Авто.ру)</label>
-          <input id="rfMarketPrice" type="number" min="0" step="50000" placeholder="Например, 3 200 000 ₽" inputmode="numeric" />
-          <div id="rfCompareOut" class="rf-compare-out hidden"></div>
-        </div>
-
-        <div class="receipt-actions">
-          <button id="copyBtn" class="btn-primary" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            <span id="copyBtnText">Скопировать смету</span>
-          </button>
-          <button id="saveHistoryBtn" class="btn-secondary" type="button">В сравнение</button>
-        </div>
-      </aside>
-    </section>
-
-    <!-- YANDEX_RTB_SLOT_1: сюда вставляется нативный блок РСЯ -->
-
-    <!-- Saved Comparisons -->
-    <section id="historySection" class="surface comparison-panel hidden">
-      <div class="section-head">
-        <h2>Сохранённые расчёты</h2>
-        <button id="clearHistoryBtn" class="btn-link" type="button">Очистить список</button>
-      </div>
-      <div id="historyList" class="comparison-grid"></div>
-    </section>
-
-    <!-- Catalog of Eligible <= 117.68 kW Cars (SEO Magnet + Real Utility) -->
-    <section class="surface catalog-panel" id="catalog">
-      <div class="catalog-head">
-        <div>
-          <h2>Проходные авто до 117,68 кВт (160 л.с.) под льготный утиль 2026</h2>
-          <p class="field-meta">Реальные импортные моторы с утильсбором 5 200 ₽ (3–5 лет) — нажмите на строку, чтобы подставить в расчёт</p>
-        </div>
-        <div class="catalog-tools">
-          <div class="seg-control cols-4 compact-seg" id="catFilterSeg">
-            <button type="button" class="seg-item active" data-cat="all">Все</button>
-            <button type="button" class="seg-item" data-cat="cn">CN</button>
-            <button type="button" class="seg-item" data-cat="kr">KR</button>
-            <button type="button" class="seg-item" data-cat="jp">JP</button>
-          </div>
-          <input id="catSearch" class="cat-search" type="search" placeholder="Поиск модели..." />
+        <!-- Compare vs RF Market inside Drawer -->
+        <div class="drawer-rf">
+          <label class="field-label" for="drawerRfMarketPrice">Сравнить с ценой аналога в РФ</label>
+          <input id="drawerRfMarketPrice" class="input-plain" type="number" min="0" step="50000" placeholder="Например, 3 150 000 ₽" inputmode="numeric" />
+          <div id="rfCompareOut" class="rf-compare-out is-hidden"></div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table class="cat-table">
-          <thead>
-            <tr>
-              <th>Модель</th>
-              <th>Страна</th>
-              <th>Двигатель</th>
-              <th>Мощность</th>
-              <th>Ориентир цены</th>
-              <th>Под ключ (оценка)</th>
-            </tr>
-          </thead>
-          <tbody id="catalogBody"></tbody>
-        </table>
+      <div class="drawer-actions">
+        <button id="copyBtn" class="btn-solid-light" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span id="copyBtnText">Скопировать смету</span>
+        </button>
+        <button id="saveHistoryBtn" class="btn-outline-dark" type="button">В сравнение</button>
       </div>
-    </section>
-
-    <!-- YANDEX_RTB_SLOT_2: сюда вставляется второй блок РСЯ -->
-
-    <!-- Rules Reference -->
-    <section class="rules-section">
-      <div class="rule-col">
-        <h3>Единая пошлина и банковский перевод</h3>
-        <p>Для авто 3–5 лет ставка фиксирована по объёму (1,5–3,6 €/см³). В реальном бюджете важно закладывать банковский спред и комиссию за перевод валюты по инвойсу (обычно 2–5% к курсу ЦБ РФ).</p>
-      </div>
-      <div class="rule-col">
-        <h3>Утильсбор 2026: кВт и гибриды</h3>
-        <p>ФТС смотрит мощность <strong>строго в киловаттах</strong> по инвойсу, заводскому сертификату и каталогам: льгота действует ровно <strong>до 117,68 кВт включительно</strong> (58,84 кВт для EV и посл. гибридов). У <strong>параллельных гибридов</strong> суммируется ДВС + 30-мин мощность электромотора, а VAG 1.5 TSI (118 кВт) превышает лимит на 0,32 кВт.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>Таможня.Расчёт · Справочный расчёт по ставкам ФТС и ЦБ РФ на 2026 год</span>
-      <span>Итоговая сумма уточняется на дату подачи ПТД</span>
     </div>
-  </footer>
+  </div>
 
-  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

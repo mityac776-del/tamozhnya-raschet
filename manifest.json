@@ -1,9 +1,9 @@
 {
-  "name": "Калькулятор растаможки авто 2026",
-  "short_name": "Растаможка 2026",
-  "start_url": "./index.html",
+  "name": "Таможня.Расчёт — Калькулятор растаможки авто 2026",
+  "short_name": "Таможня 2026",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#080d1a",
-  "theme_color": "#0b1020",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
   "lang": "ru"
 }
