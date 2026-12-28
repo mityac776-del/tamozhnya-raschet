@@ -3355,3 +3355,124 @@ input[type="number"] {
     transition: opacity 200ms ease !important;
   }
 }
+
+/* ---------- Ecosystem Tools Hub & Share Action (v9) ---------- */
+.nav-link--accent {
+  color: var(--ok-dark) !important;
+  font-weight: 600;
+}
+
+.tools-hub-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tool-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--gallery-surface);
+  border: 1px solid var(--gallery-border);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
+}
+
+.tool-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: 0 12px 30px rgba(17, 18, 21, 0.08);
+}
+
+.tool-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tool-hub-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  border-radius: var(--r-xs);
+}
+
+.tool-hub-badge.is-ok {
+  background: rgba(30, 122, 70, 0.1);
+  color: var(--ok-light);
+}
+
+.tool-hub-badge.is-warn {
+  background: rgba(184, 51, 40, 0.1);
+  color: var(--warn-light);
+}
+
+.tool-hub-arrow {
+  font-size: 18px;
+  color: var(--ink-3);
+  transition: transform var(--dur-hover) var(--ease-out), color var(--dur-hover) ease;
+}
+
+.tool-hub-card:hover .tool-hub-arrow {
+  transform: translateX(4px);
+  color: var(--ink);
+}
+
+.tool-hub-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.tool-hub-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.drawer-actions--three {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .tools-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .drawer-actions--three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .drawer-actions--three #copyBtn {
+    grid-column: 1 / -1;
+  }
+}

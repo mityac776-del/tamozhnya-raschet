@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Генератор ДКП авто 2026 онлайн в PDF (с Актом и ЭПТС) — Таможня.Расчёт</title>
+  <meta name="description" content="Бесплатный генератор договора купли-продажи автомобиля (ДКП) и Акта приёма-передачи в PDF для ГИБДД 2026. Работает 100% локально в браузере без отправки паспортных данных, с суммой прописью и поддержкой ЭПТС." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mityac776-del.github.io/tamozhnya-raschet/dkp.html" />
+  <meta property="og:title" content="Генератор ДКП авто 2026 в PDF за 30 секунд — без регистрации и сервера" />
+  <meta property="og:description" content="Заполните ДКП и Акт приёма-передачи для ГИБДД: авто-сумма прописью, поддержка бумажного ПТС и ЭПТС (15 цифр), печать в 3 экземплярах. Данные не покидают ваш браузер." />
+  <meta property="og:image" content="https://mityac776-del.github.io/tamozhnya-raschet/og-share.png" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="canonical" href="https://mityac776-del.github.io/tamozhnya-raschet/dkp.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tools.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Генератор ДКП автомобиля и Акта приёма-передачи в PDF (2026)",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, Android",
+    "inLanguage": "ru",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+  }
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115068645', 'ym');
+      ym(115068645, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115068645" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="tool-header no-print">
+    <div class="tool-header-inner">
+      <a href="index.html?skipIntro=1" class="t-brand">
+        <span class="t-brand-dot" aria-hidden="true"></span>
+        <span class="t-brand-text">Таможня.Расчёт</span>
+        <span class="t-brand-year">2026</span>
+      </a>
+      <nav class="t-nav" aria-label="Навигация портала">
+        <a href="index.html?skipIntro=1" class="t-nav-link">Калькулятор</a>
+        <a href="index.html#catalog" class="t-nav-link">Каталог 50</a>
+        <a href="motors.html" class="t-nav-link">База кВт</a>
+        <a href="dkp.html" class="t-nav-link is-active">ДКП → PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="tool-hero no-print">
+    <div class="tool-wrap">
+      <span class="tool-kicker">100% ЛОКАЛЬНО В БРАУЗЕРЕ · ПАСПОРТНЫЕ ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ НА СЕРВЕР</span>
+      <h1 class="tool-title">Генератор ДКП авто и Акта в PDF</h1>
+      <p class="tool-lead">
+        Актуальная форма Договора купли-продажи ТС для ГИБДД РФ на 2026 год: автоматическая сумма прописью, поддержка бумажного ПТС и электронного ЭПТС (15 цифр), печать в 1 или 3 экземплярах плюс Акт приёма-передачи.
+      </p>
+    </div>
+  </section>
+
+  <main class="tool-workspace no-print">
+    <div class="tool-wrap">
+      <div class="dkp-layout">
+        <!-- LEFT: FORM -->
+        <div class="dkp-form-col">
+          <div class="dkp-card">
+            <div class="dkp-card-head">
+              <h2 class="dkp-card-title">1. Сделка, дата и цена</h2>
+              <div class="dkp-toolbar">
+                <button type="button" id="fillDemoBtn" class="dkp-btn dkp-btn-secondary" style="height:34px;padding:0 12px;font-size:12.5px">Заполнить пример</button>
+                <button type="button" id="clearDkpBtn" class="dkp-btn dkp-btn-danger" style="height:34px;padding:0 12px;font-size:12.5px">Очистить</button>
+              </div>
+            </div>
+
+            <div class="dkp-grid-3">
+              <div class="dkp-field">
+                <label for="dealCity">Город составления</label>
+                <input id="dealCity" type="text" placeholder="г. Москва" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="dealDate">Дата договора</label>
+                <input id="dealDate" type="date" />
+              </div>
+              <div class="dkp-field">
+                <label for="dealPrice">Цена автомобиля, ₽</label>
+                <input id="dealPrice" type="number" min="0" step="1000" placeholder="1850000" inputmode="numeric" />
+              </div>
+            </div>
+            <div id="priceWordsHint" class="dkp-hint is-ok">Сумма прописью появится автоматически после ввода цены.</div>
+          </div>
+
+          <!-- SELLER -->
+          <div class="dkp-card">
+            <h2 class="dkp-card-title">2. Продавец</h2>
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="sellerName">ФИО полностью</label>
+                <input id="sellerName" type="text" placeholder="Иванов Иван Иванович" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="sellerDob">Дата рождения</label>
+                <input id="sellerDob" type="text" placeholder="15.04.1988" autocomplete="off" />
+              </div>
+            </div>
+            <div class="dkp-grid-3">
+              <div class="dkp-field">
+                <label for="sellerPassNum">Паспорт (серия и номер)</label>
+                <input id="sellerPassNum" type="text" placeholder="4512 345678" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="sellerPassDate">Дата выдачи</label>
+                <input id="sellerPassDate" type="text" placeholder="20.05.2015" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="sellerPhone">Телефон (опц.)</label>
+                <input id="sellerPhone" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="off" />
+              </div>
+            </div>
+            <div class="dkp-field">
+              <label for="sellerPassBy">Кем выдан паспорт</label>
+              <input id="sellerPassBy" type="text" placeholder="ГУ МВД России по г. Москве" autocomplete="off" />
+            </div>
+            <div class="dkp-field">
+              <label for="sellerAddr">Адрес регистрации (по прописке)</label>
+              <input id="sellerAddr" type="text" placeholder="г. Москва, ул. Профсоюзная, д. 24, кв. 15" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- BUYER -->
+          <div class="dkp-card">
+            <h2 class="dkp-card-title">3. Покупатель</h2>
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="buyerName">ФИО полностью</label>
+                <input id="buyerName" type="text" placeholder="Петров Алексей Сергеевич" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="buyerDob">Дата рождения</label>
+                <input id="buyerDob" type="text" placeholder="03.11.1993" autocomplete="off" />
+              </div>
+            </div>
+            <div class="dkp-grid-3">
+              <div class="dkp-field">
+                <label for="buyerPassNum">Паспорт (серия и номер)</label>
+                <input id="buyerPassNum" type="text" placeholder="4618 901234" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="buyerPassDate">Дата выдачи</label>
+                <input id="buyerPassDate" type="text" placeholder="11.12.2018" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="buyerPhone">Телефон (опц.)</label>
+                <input id="buyerPhone" type="tel" placeholder="+7 (916) 765-43-21" autocomplete="off" />
+              </div>
+            </div>
+            <div class="dkp-field">
+              <label for="buyerPassBy">Кем выдан паспорт</label>
+              <input id="buyerPassBy" type="text" placeholder="ОВД по району Хамовники г. Москвы" autocomplete="off" />
+            </div>
+            <div class="dkp-field">
+              <label for="buyerAddr">Адрес регистрации (по прописке)</label>
+              <input id="buyerAddr" type="text" placeholder="Московская обл., г. Химки, ул. Ленинградская, д. 10, кв. 42" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- VEHICLE -->
+          <div class="dkp-card">
+            <h2 class="dkp-card-title">4. Данные автомобиля</h2>
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="carMakeModel">Марка и модель</label>
+                <input id="carMakeModel" type="text" placeholder="Mazda CX-5" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="carVin">VIN / Номер кузова</label>
+                <input id="carVin" type="text" placeholder="JMZKF6W7A00123456" style="text-transform:uppercase" autocomplete="off" />
+                <span id="vinHint" class="dkp-hint">Стандартный VIN — 17 символов (или номер кузова для правого руля JP)</span>
+              </div>
+            </div>
+
+            <div class="dkp-grid-3">
+              <div class="dkp-field">
+                <label for="carYear">Год выпуска</label>
+                <input id="carYear" type="text" placeholder="2022" inputmode="numeric" />
+              </div>
+              <div class="dkp-field">
+                <label for="carColor">Цвет кузова</label>
+                <input id="carColor" type="text" placeholder="Белый перламутр" />
+              </div>
+              <div class="dkp-field">
+                <label for="carPlate">Госномер (если есть)</label>
+                <input id="carPlate" type="text" placeholder="А123ВС799 или отсутствует" style="text-transform:uppercase" />
+              </div>
+            </div>
+
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="carEngine">Модель и № двигателя</label>
+                <input id="carEngine" type="text" placeholder="PE 31204589" />
+              </div>
+              <div class="dkp-field">
+                <label for="carBodyType">Тип и категория ТС</label>
+                <input id="carBodyType" type="text" value="Легковой, категория B" />
+              </div>
+            </div>
+
+            <div class="dkp-grid-3">
+              <div class="dkp-field">
+                <label for="ptsType">Тип паспорта ТС</label>
+                <select id="ptsType">
+                  <option value="epts">ЭПТС (Электронный — 15 цифр)</option>
+                  <option value="pts">Бумажный ПТС</option>
+                </select>
+              </div>
+              <div class="dkp-field">
+                <label for="carPtsNum">Номер ПТС / ЭПТС</label>
+                <input id="carPtsNum" type="text" placeholder="164302012345678" autocomplete="off" />
+              </div>
+              <div class="dkp-field">
+                <label for="carPtsDate">Дата выдачи ПТС / ЭПТС</label>
+                <input id="carPtsDate" type="text" placeholder="14.11.2026" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="carPtsBy">Кем выдан ПТС / ЭПТС</label>
+                <input id="carPtsBy" type="text" placeholder="АО «Электронный паспорт» / ЦАТ" />
+              </div>
+              <div class="dkp-field">
+                <label for="carSts">СТС (серия, номер, дата — если есть)</label>
+                <input id="carSts" type="text" placeholder="99 12 № 456789 от 20.11.2026" />
+              </div>
+            </div>
+
+            <div class="dkp-grid-2">
+              <div class="dkp-field">
+                <label for="carMileage">Пробег на одометре, км (для Акта)</label>
+                <input id="carMileage" type="text" placeholder="38 400" />
+              </div>
+              <div class="dkp-field">
+                <label for="carKeys">Комплект ключей и доп. имущество</label>
+                <input id="carKeys" type="text" value="2 ключа, комплект зимней резины" />
+              </div>
+            </div>
+          </div>
+
+          <!-- PRINT OPTIONS -->
+          <div class="dkp-card">
+            <h2 class="dkp-card-title">5. Параметры выгрузки PDF</h2>
+            <div class="dkp-checkbox-row">
+              <label>
+                <input type="checkbox" id="optThreeCopies" checked />
+                <span>3 экземпляра ДКП (ГИБДД + Продавец + Покупатель)</span>
+              </label>
+              <label>
+                <input type="checkbox" id="optIncludeAct" checked />
+                <span>Добавить Акт приёма-передачи и расписку</span>
+              </label>
+            </div>
+            <div class="dkp-toolbar">
+              <button type="button" id="printPdfBtn" class="dkp-btn dkp-btn-primary" style="flex:1">
+                Сохранить PDF / Распечатать комплект
+              </button>
+            </div>
+            <div class="dkp-hint">
+              В окне печати выберите <strong>«Сохранить как PDF»</strong> — документ отформатирован строго под чистый лист A4 без лишних элементов сайта. У Покупателя есть <strong>10 календарных дней</strong> на постановку авто на учёт в ГИБДД и оформление ОСАГО.
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE A4 PREVIEW -->
+        <div class="dkp-preview-col">
+          <div class="dkp-preview-bar">
+            <span style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-2)">
+              Живой предпросмотр листа A4
+            </span>
+            <button type="button" id="printPdfBtnTop" class="dkp-btn dkp-btn-primary" style="height:36px;padding:0 14px;font-size:13px">
+              Скачать PDF / Печать
+            </button>
+          </div>
+          <div id="livePreview" class="paper-sheet" aria-label="Предпросмотр ДКП"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-footer no-print">
+    <div class="tool-footer-inner">
+      <span>Таможня.Расчёт 2026 · Локальный генератор ДКП (данные хранятся только в вашем браузере)</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="index.html?skipIntro=1">Калькулятор растаможки</a>
+        <a href="index.html#catalog">Каталог 50 авто</a>
+        <a href="motors.html">Справочник кВт</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRINT-ONLY A4 BUNDLE -->
+  <div id="printBundle" aria-hidden="true"></div>
+
+  <script src="dkp.js?v=1"></script>
+</body>
+</html>

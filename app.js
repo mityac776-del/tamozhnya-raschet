@@ -1929,6 +1929,32 @@
       }).catch(() => showToast('Не удалось скопировать'));
     });
 
+    // Share calculation link (encodes exact inputs into query string)
+    const shareBtn = document.getElementById('shareCalcBtn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        if (!lastCalc) return;
+        const params = new URLSearchParams({
+          country: state.country,
+          price: String(document.getElementById('carPrice').value || ''),
+          cur: String(document.getElementById('currency').value || 'CNY'),
+          age: state.age,
+          fuel: state.fuel,
+          cc: String(document.getElementById('engineCc').value || ''),
+          power: String(document.getElementById('powerVal').value || ''),
+          unit: String(document.getElementById('powerUnit').value || 'kw'),
+          elecKw: String(document.getElementById('elecKw').value || '0'),
+          purpose: state.purpose,
+          rf: String(document.getElementById('rfMarketPrice').value || '')
+        });
+        if (state.customLabel) params.set('name', state.customLabel);
+        const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+        navigator.clipboard?.writeText(url).then(() => {
+          showToast('Ссылка на расчёт скопирована — можно кидать в чат');
+        }).catch(() => showToast('Не удалось скопировать ссылку'));
+      });
+    }
+
     // Save to comparison
     document.getElementById('saveHistoryBtn').addEventListener('click', saveCurrentToHistory);
     document.getElementById('quickSaveBtn').addEventListener('click', saveCurrentToHistory);
@@ -1940,6 +1966,34 @@
     });
   }
 
+  function applyUrlParamsIfPresent() {
+    const sp = new URLSearchParams(window.location.search);
+    if (!sp.has('country') && !sp.has('kw') && !sp.has('power') && !sp.has('price')) return false;
+    const country = (sp.get('country') || 'cn').toLowerCase();
+    const validCountry = COUNTRY_PRESETS[country] ? country : 'cn';
+    const cp = COUNTRY_PRESETS[validCountry];
+    const fuelRaw = sp.get('fuel') || 'ice';
+    const fuelMap = { parallel_hybrid: 'parallel', series_hybrid: 'series', ice: 'ice', parallel: 'parallel', series: 'series', ev: 'ev' };
+    const fuel = fuelMap[fuelRaw] || 'ice';
+    const ageRaw = sp.get('age') || 'mid';
+    const ageMap = { under3: 'new', '3to5': 'mid', over5: 'old', new: 'new', mid: 'mid', old: 'old' };
+    const age = ageMap[ageRaw] || 'mid';
+    const power = Number(sp.get('power') || sp.get('kw')) || 114;
+    const unit = sp.get('unit') || (sp.has('kw') ? 'kw' : 'hp');
+    const cc = sp.has('cc') ? Number(sp.get('cc')) : 1998;
+    const price = Number(sp.get('price')) || (validCountry === 'kr' ? 18500000 : validCountry === 'jp' ? 1850000 : 118000);
+    const cur = sp.get('cur') || cp.cur;
+    const elecKw = Number(sp.get('elecKw')) || 0;
+    const rfPrice = sp.get('rf') ? Number(sp.get('rf')) : '';
+    const name = sp.get('name') || 'Расчёт по ссылке';
+
+    loadVehicleIntoCalc(
+      { country: validCountry, price, cur, age, fuel, cc, power, unit, elecKw, rfPrice, purpose: sp.get('purpose') || 'personal', name },
+      { fallbackVisualCountry: validCountry }
+    );
+    return true;
+  }
+
   /* ==========================================================================
      BOOTSTRAP
      ========================================================================== */
@@ -1947,7 +2001,10 @@
   bindEvents();
   initDrawerGestures();
   initHeroSwipe();
-  loadVehicleIntoCalc(CAR_PRESETS[0]); // Default: Mazda CX-5 2.0 (exact same default as original!)
+  const loadedFromUrl = applyUrlParamsIfPresent();
+  if (!loadedFromUrl) {
+    loadVehicleIntoCalc(CAR_PRESETS[0]); // Default: Mazda CX-5 2.0 (exact same default as original!)
+  }
   updateSegThumb('catFilterSeg');
   renderCatalog();
   renderHistory();
@@ -1965,5 +2022,10 @@
     }
   });
 
-  runWelcomeIntro();
+  if (loadedFromUrl || window.location.hash === '#catalog' || new URLSearchParams(window.location.search).get('skipIntro') === '1') {
+    const ov = document.getElementById('introOverlay');
+    if (ov) ov.classList.add('is-done');
+  } else {
+    runWelcomeIntro();
+  }
 })();

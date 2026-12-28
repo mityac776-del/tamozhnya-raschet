@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,8 +102,10 @@
         </button>
       </div>
 
-      <nav class="site-nav" aria-label="Разделы главной">
+      <nav class="site-nav" aria-label="Разделы портала">
         <a href="#cinema" class="nav-link" data-nav="cinema">Обзор моделей</a>
+        <a href="motors.html" class="nav-link">База кВт</a>
+        <a href="dkp.html" class="nav-link nav-link--accent">ДКП → PDF</a>
         <a href="#rules" class="nav-link" data-nav="rules">Правила 2026</a>
       </nav>
 
@@ -526,6 +528,26 @@
               </button>
             </div>
           </div>
+
+          <!-- Two Ecosystem Tools Cards: kW Motor Directory & Local PDF DKP Generator -->
+          <div class="tools-hub-grid">
+            <a href="motors.html" class="tool-hub-card">
+              <div class="tool-hub-top">
+                <span class="tool-hub-badge is-warn">ПРОВЕРКА ДО ОПЛАТЫ ИНВОЙСА</span>
+                <span class="tool-hub-arrow" aria-hidden="true">→</span>
+              </div>
+              <h3 class="tool-hub-title">Справочник моторов и кВт-ловушек 2026</h3>
+              <p class="tool-hub-desc">32+ реальных мотора из Китая, Кореи и Японии: кто проходит под льготу 5 200 ₽, где пограничные 116–117,68 кВт, а где ловушки вроде VAG 1.5 TSI (118 кВт) и Camry Hybrid.</p>
+            </a>
+            <a href="dkp.html" class="tool-hub-card">
+              <div class="tool-hub-top">
+                <span class="tool-hub-badge is-ok">100% ЛОКАЛЬНО В БРАУЗЕРЕ · PDF A4</span>
+                <span class="tool-hub-arrow" aria-hidden="true">→</span>
+              </div>
+              <h3 class="tool-hub-title">Генератор ДКП авто и Акта приёма-передачи</h3>
+              <p class="tool-hub-desc">Готовый договор для ГИБДД за 30 секунд: автоматическая сумма прописью, поддержка бумажного ПТС и электронного ЭПТС (15 цифр), печать в 1 или 3 экземплярах без отправки данных на сервер.</p>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -560,6 +582,11 @@
           <div class="footer-left">
             <span class="footer-brand">Таможня.Расчёт</span>
             <span class="footer-note">Справочный расчёт по ставкам ФТС и курсам ЦБ РФ на 2026 год</span>
+          </div>
+          <div class="footer-links">
+            <a href="motors.html">Справочник кВт</a>
+            <a href="dkp.html">Генератор ДКП → PDF</a>
+            <a href="#catalog">Каталог 50 авто</a>
           </div>
           <div class="footer-right">Итоговая сумма уточняется на дату подачи ПТД</div>
         </div>
@@ -724,10 +751,14 @@
         </div>
       </div>
 
-      <div class="drawer-actions">
+      <div class="drawer-actions drawer-actions--three">
         <button id="copyBtn" class="btn-solid-light" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span id="copyBtnText">Скопировать смету</span>
+        </button>
+        <button id="shareCalcBtn" class="btn-outline-dark" type="button" title="Скопировать прямую ссылку на этот расчёт">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Ссылка</span>
         </button>
         <button id="saveHistoryBtn" class="btn-outline-dark" type="button">В сравнение</button>
       </div>
@@ -736,6 +767,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

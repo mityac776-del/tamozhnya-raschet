@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Справочник моторов и кВт-ловушек 2026 (Китай, Корея, Япония) — Таможня.Расчёт</title>
+  <meta name="description" content="База 32 реальных импортных моторов для ввоза в РФ в 2026 году: кто проходит под льготный утильсбор 5 200 ₽ (≤117,68 кВт), где пограничные 116–117,68 кВт, а где ловушки (VAG 1.5 TSI 118 кВт, Camry Hybrid)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mityac776-del.github.io/tamozhnya-raschet/motors.html" />
+  <meta property="og:title" content="Справочник импортных моторов и кВт-ловушек 2026 — Таможня.Расчёт" />
+  <meta property="og:description" content="Проверьте точные заводские киловатты до оплаты инвойса: порог 117,68 кВт, параллельные гибриды и реальные моторы CN / KR / JP." />
+  <meta property="og:image" content="https://mityac776-del.github.io/tamozhnya-raschet/og-share.png" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="canonical" href="https://mityac776-del.github.io/tamozhnya-raschet/motors.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tools.css?v=1" />
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115068645', 'ym');
+      ym(115068645, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115068645" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header class="tool-header">
+    <div class="tool-header-inner">
+      <a href="index.html?skipIntro=1" class="t-brand">
+        <span class="t-brand-dot" aria-hidden="true"></span>
+        <span class="t-brand-text">Таможня.Расчёт</span>
+        <span class="t-brand-year">2026</span>
+      </a>
+      <nav class="t-nav" aria-label="Навигация портала">
+        <a href="index.html?skipIntro=1" class="t-nav-link">Калькулятор</a>
+        <a href="index.html#catalog" class="t-nav-link">Каталог 50</a>
+        <a href="motors.html" class="t-nav-link is-active">База кВт</a>
+        <a href="dkp.html" class="t-nav-link">ДКП → PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="tool-hero">
+    <div class="tool-wrap">
+      <span class="tool-kicker">ПРОВЕРКА ДО ОПЛАТЫ ИНВОЙСА · ПОРОГ 117,68 кВт</span>
+      <h1 class="tool-title">Справочник моторов и кВт-ловушек 2026</h1>
+      <p class="tool-lead">
+        ФТС проверяет мощность <strong>строго в киловаттах</strong> по инвойсу и заводскому сертификату (117,68 кВт для ДВС и параллельных гибридов, 58,84 кВт для EV). Проверьте реальную мощность мотора до покупки и перейдите в калькулятор в один клик.
+      </p>
+    </div>
+  </section>
+
+  <main class="tool-workspace">
+    <div class="tool-wrap">
+      <div class="motors-controls">
+        <input id="motorSearch" class="m-search" type="search" placeholder="Поиск: VW 1.5 TSI, RAV4, Seltos, L15B, G4NH, Camry..." autocomplete="off" />
+        <div class="m-pills" id="marketPills" role="group" aria-label="Страна">
+          <button type="button" class="m-pill is-active" data-market="all">Все</button>
+          <button type="button" class="m-pill" data-market="cn">Китай</button>
+          <button type="button" class="m-pill" data-market="kr">Корея</button>
+          <button type="button" class="m-pill" data-market="jp">Япония</button>
+        </div>
+        <div class="m-pills" id="statusPills" role="group" aria-label="Статус">
+          <button type="button" class="m-pill is-active" data-status="all">Все (<span id="cntAll">0</span>)</button>
+          <button type="button" class="m-pill" data-status="pass">Льгота (<span id="cntPass">0</span>)</button>
+          <button type="button" class="m-pill" data-status="caution">На грани (<span id="cntCaution">0</span>)</button>
+          <button type="button" class="m-pill" data-status="trap">Ловушки (<span id="cntTrap">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="motorsGrid" class="motors-grid"></div>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="tool-footer-inner">
+      <span>Таможня.Расчёт 2026 · Справочник заводских кВт для льготного утильсбора</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="index.html?skipIntro=1">Калькулятор</a>
+        <a href="index.html#catalog">Каталог 50 авто</a>
+        <a href="dkp.html">Генератор ДКП → PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="motors.js?v=1"></script>
+</body>
+</html>
