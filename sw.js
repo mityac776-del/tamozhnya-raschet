@@ -1,5 +1,5 @@
 // Таможня.Расчёт 2026 — Offline PWA Service Worker (Network-First with Cache Fallback)
-const CACHE_NAME = 'tamozhnya-2026-v12';
+const CACHE_NAME = 'tamozhnya-2026-v13';
 
 const CORE_ASSETS = [
   './',
@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   './style.css?v=11',
   './tools.css?v=1',
   './app.js?v=12',
-  './features.js?v=1',
+  './features.js?v=2',
   './motors.js?v=1',
   './dkp.js?v=2',
   './favicon.svg',

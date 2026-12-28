@@ -40,7 +40,7 @@
       });
       // Adjust logistics/spread to exact user inputs
       const priceRub = foreignPrice * rate;
-      const baseLog = est.delivery + est.broker + est.commission + est.bankFee;
+      const baseLog = est.logisticsTotal || 0;
       const userLog = delivery + broker + commission + Math.round(priceRub * (spreadPct / 100));
       return est.total - baseLog + userLog;
     };
