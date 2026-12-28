@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,20 +92,25 @@
         <span class="brand-year">2026</span>
       </a>
 
-      <!-- Primary View Tabs (visible on desktop AND mobile) -->
-      <div class="view-tabs" id="mainViewTabs" role="tablist" aria-label="Режим работы">
-        <span class="view-tabs-thumb" aria-hidden="true"></span>
-        <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view="main">Калькулятор</button>
-        <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="catalog">
-          <span>Каталог</span>
-          <span class="view-tab-count">50</span>
-        </button>
+      <!-- Primary View Tabs + DKP Shortcut (visible on desktop AND mobile) -->
+      <div class="header-primary-cluster">
+        <div class="view-tabs" id="mainViewTabs" role="tablist" aria-label="Режим работы">
+          <span class="view-tabs-thumb" aria-hidden="true"></span>
+          <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view="main">Калькулятор</button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="catalog">
+            <span>Каталог</span>
+            <span class="view-tab-count" id="headerCatalogCount">50+</span>
+          </button>
+        </div>
+        <a href="dkp.html" class="header-dkp-pill" title="Генератор ДКП и Акта в PDF (100% локально)">
+          <span>ДКП</span>
+          <span class="header-dkp-tag">PDF</span>
+        </a>
       </div>
 
       <nav class="site-nav" aria-label="Разделы портала">
         <a href="#cinema" class="nav-link" data-nav="cinema">Обзор моделей</a>
         <a href="motors.html" class="nav-link">База кВт</a>
-        <a href="dkp.html" class="nav-link nav-link--accent">ДКП → PDF</a>
         <a href="#rules" class="nav-link" data-nav="rules">Правила 2026</a>
       </nav>
 
@@ -605,14 +610,14 @@
       <div class="catalog-dark-wrap">
         <header class="dark-cat-hero">
           <div class="dark-cat-head-left">
-            <span class="dark-cat-kicker">ОТОБРАННАЯ БАЗА 2026 · ЖИВОЙ ПЕРЕСЧЁТ ПО КУРСАМ ЦБ РФ</span>
-            <h1 class="dark-cat-title">Каталог из 50 авто</h1>
-            <p class="dark-cat-lead">В приоритете интересные модели строго до 117,68 кВт с льготным утильсбором 5 200 ₽ — от европейского премиума и японских родстеров до практичных кроссоверов и минивэнов. Нажмите на любую карточку, чтобы перенести её в калькулятор.</p>
+            <span class="dark-cat-kicker">ПОИСК ПО ВСЕМ СТРАНАМ · ЖИВОЙ ПЕРЕСЧЁТ ПО КУРСАМ ЦБ РФ 2026</span>
+            <h1 class="dark-cat-title">Каталог авто под ключ</h1>
+            <p class="dark-cat-lead">Выбирайте характеристики и нужные опции (например, вентиляцию сидений, камеру 360° или полный привод) — система покажет подходящие авто сразу из Китая, Кореи, Японии и Европы с точным расчётом утильсбора по кВт.</p>
           </div>
           <div class="dark-cat-stats" aria-label="Сводка каталога">
             <div class="dstat">
-              <span class="dstat-val" id="catStatTotal">50</span>
-              <span class="dstat-lbl">моделей в базе</span>
+              <span class="dstat-val" id="catStatTotal">50+</span>
+              <span class="dstat-lbl">авто в ленте</span>
             </div>
             <div class="dstat">
               <span class="dstat-val is-ok" id="catStatPref">46</span>
@@ -664,6 +669,10 @@
             </div>
 
             <div class="dock-right-controls">
+              <button type="button" class="ext-filter-toggle" id="catExtToggleBtn" aria-expanded="false">
+                <span>Параметры и опции</span>
+                <span class="ext-filter-badge is-hidden" id="catExtCount">0</span>
+              </button>
               <label class="pref-toggle-label">
                 <span class="switch">
                   <input type="checkbox" id="catOnlyPref" />
@@ -671,13 +680,80 @@
                 </span>
                 <span>Только льготный утиль</span>
               </label>
-              <span class="dock-count" id="catResultsCount">50 из 50</span>
+              <span class="dock-count" id="catResultsCount">50</span>
+            </div>
+          </div>
+
+          <!-- Extended Auto.ru-Style Parameters & Specific Options Drawer inside Filter Dock -->
+          <div class="dock-extended" id="catExtendedPanel" hidden>
+            <div class="dock-specs-grid">
+              <label class="dock-spec-field">
+                <span>Привод</span>
+                <select id="catDrive">
+                  <option value="all">Любой привод</option>
+                  <option value="FWD">Передний (FWD)</option>
+                  <option value="AWD">Полный (AWD / 4WD)</option>
+                  <option value="RWD">Задний (RWD)</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Коробка передач</span>
+                <select id="catTrans">
+                  <option value="all">Любая КПП</option>
+                  <option value="AT">Автомат (AT)</option>
+                  <option value="CVT">Вариатор (CVT)</option>
+                  <option value="DCT">Робот (DCT / DSG)</option>
+                  <option value="MT">Механика (MT)</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Бюджет под ключ в РФ</span>
+                <select id="catMaxBudget">
+                  <option value="0">Любой бюджет</option>
+                  <option value="1800000">До 1 800 000 ₽</option>
+                  <option value="2300000">До 2 300 000 ₽</option>
+                  <option value="2800000">До 2 800 000 ₽</option>
+                  <option value="3500000">До 3 500 000 ₽</option>
+                  <option value="4500000">До 4 500 000 ₽</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Силовая установка</span>
+                <select id="catFuel">
+                  <option value="all">Любая</option>
+                  <option value="ice">ДВС (бензин / дизель)</option>
+                  <option value="ev">Электро (EV)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="dock-options-block">
+              <div class="dock-options-head">
+                <span>Опции комплектации (поиск по всем странам одновременно)</span>
+                <button type="button" class="dock-options-clear" id="catClearExtBtn">Сбросить опции</button>
+              </div>
+              <div class="options-chip-strip" id="catOptionsStrip" role="group" aria-label="Опции автомобиля">
+                <button type="button" class="opt-chip" data-opt="vent_seats">Вентиляция сидений</button>
+                <button type="button" class="opt-chip" data-opt="cam360">Камера 360°</button>
+                <button type="button" class="opt-chip" data-opt="panoramic">Панорама / люк</button>
+                <button type="button" class="opt-chip" data-opt="acc">Адаптивный круиз</button>
+                <button type="button" class="opt-chip" data-opt="heated_wheel">Подогрев руля</button>
+                <button type="button" class="opt-chip" data-opt="hud">Проекция HUD</button>
+                <button type="button" class="opt-chip" data-opt="tailgate">Электробагажник</button>
+                <button type="button" class="opt-chip" data-opt="leather">Кожаный салон</button>
+                <button type="button" class="opt-chip" data-opt="seats7">7 мест</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 50-Car Architectural Dark Grid -->
+        <!-- Infinite-Scroll Architectural Dark Grid -->
         <div class="dark-catalog-grid" id="catalogGrid"></div>
+        <div class="catalog-load-more" id="catalogLoadMore">
+          <button type="button" class="btn-outline-dark is-hidden" id="catalogMoreBtn">Показать ещё авто</button>
+          <span class="catalog-feed-status" id="catalogFeedStatus"></span>
+        </div>
+        <div id="catalogScrollSentinel" aria-hidden="true" style="height:1px"></div>
         <div id="catalogEmpty" class="dark-catalog-empty is-hidden">
           <p>По выбранным фильтрам моделей не найдено.</p>
           <button type="button" class="btn-outline-dark" id="resetCatFiltersBtn">Сбросить фильтры</button>
@@ -767,6 +843,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

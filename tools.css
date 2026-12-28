@@ -130,6 +130,22 @@ html, body {
   font-weight: 600;
 }
 
+.t-nav-link--catalog {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t-tab-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-dark);
+}
+
 /* ---------- Obsidian Hero Banner ---------- */
 .tool-hero {
   background: var(--obsidian);

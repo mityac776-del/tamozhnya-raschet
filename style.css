@@ -3476,3 +3476,241 @@ input[type="number"] {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- Header DKP Pill & Auto.ru-Style Extended Catalog (v10) ---------- */
+.header-primary-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-dkp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(84, 196, 132, 0.32);
+  background: rgba(84, 196, 132, 0.11);
+  color: var(--ink-on-dark);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+
+.header-dkp-pill:hover {
+  background: rgba(84, 196, 132, 0.2);
+  border-color: rgba(84, 196, 132, 0.55);
+}
+
+.header-dkp-pill:active { transform: scale(0.97); }
+
+.header-dkp-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(84, 196, 132, 0.24);
+  color: var(--ok-dark);
+}
+
+.site-header.is-light .header-dkp-pill {
+  background: rgba(30, 122, 70, 0.08);
+  border-color: rgba(30, 122, 70, 0.25);
+  color: var(--ink);
+}
+
+.site-header.is-light .header-dkp-tag {
+  background: rgba(30, 122, 70, 0.14);
+  color: var(--ok-light);
+}
+
+/* Extended Filter Toggle & Panel */
+.ext-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--obsidian-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-on-dark);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ext-filter-toggle:hover,
+.ext-filter-toggle.is-open {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ext-filter-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--ok-dark);
+  color: var(--obsidian);
+}
+
+.dock-extended {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--obsidian-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dock-extended[hidden] { display: none; }
+
+.dock-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dock-spec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-on-dark-3);
+}
+
+.dock-spec-field select {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--obsidian-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-on-dark);
+  font-size: 13px;
+  outline: none;
+}
+
+.dock-spec-field select option {
+  background: #111318;
+  color: #F4F3EF;
+}
+
+.dock-options-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dock-options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-on-dark-2);
+}
+
+.dock-options-clear {
+  background: none;
+  border: none;
+  color: var(--ink-on-dark-3);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.dock-options-clear:hover { color: var(--ink-on-dark); }
+
+.options-chip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.opt-chip {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--obsidian-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-on-dark-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 110ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.opt-chip:hover {
+  border-color: var(--obsidian-border-strong);
+  color: var(--ink-on-dark);
+}
+
+.opt-chip:active { transform: scale(0.97); }
+
+.opt-chip.is-active {
+  background: rgba(84, 196, 132, 0.16);
+  border-color: rgba(84, 196, 132, 0.55);
+  color: var(--ok-dark);
+  font-weight: 600;
+}
+
+/* Option Tags inside Dark Vehicle Cards */
+.v-card-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.v-opt-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink-on-dark-2);
+}
+
+.v-opt-tag.is-matched {
+  background: rgba(84, 196, 132, 0.16);
+  border-color: rgba(84, 196, 132, 0.45);
+  color: var(--ok-dark);
+  font-weight: 600;
+}
+
+.catalog-load-more {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-feed-status {
+  font-size: 12px;
+  color: var(--ink-on-dark-3);
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .dock-specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .header-dkp-tag { display: none; }
+  .header-dkp-pill { padding: 0 8px; height: 32px; font-size: 12px; }
+  .header-primary-cluster { gap: 5px; }
+  .dock-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}

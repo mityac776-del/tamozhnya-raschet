@@ -369,6 +369,83 @@
     { slug: 'zeekr-001', name: 'Zeekr 001 EV (272 л.с.)', country: 'cn', body: 'fun', age: 'new', fuel: 'ev', cc: 0, kw: 200.1, hp: 272, price: 225000, cur: 'CNY', rf: 6100000, note: 'Электромобиль свыше 58,84 кВт: пошлина 15% + акциз + НДС 20% + коммерческий утиль.' }
   ];
 
+  const OPTION_LABELS = {
+    vent_seats: 'Вентиляция сидений',
+    cam360: 'Камера 360°',
+    panoramic: 'Панорама / люк',
+    acc: 'Адаптивный круиз',
+    heated_wheel: 'Подогрев руля',
+    hud: 'Проекция HUD',
+    tailgate: 'Электробагажник',
+    leather: 'Кожа',
+    seats7: '7 мест'
+  };
+
+  // Заводские характеристики (привод, КПП) и доступные опции комплектаций для поиска по всем странам
+  const CATALOG_SPECS = {
+    'kia-seltos': { drive: 'AWD', trans: 'CVT', opts: ['vent_seats', 'cam360', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'hyundai-elantra': { drive: 'FWD', trans: 'CVT', opts: ['vent_seats', 'acc', 'heated_wheel', 'leather'] },
+    'kia-k3': { drive: 'FWD', trans: 'CVT', opts: ['vent_seats', 'acc', 'heated_wheel', 'leather'] },
+    'hyundai-kona': { drive: 'AWD', trans: 'AT', opts: ['vent_seats', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'kia-soul': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'heated_wheel', 'hud', 'leather'] },
+    'hyundai-sonata': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'kia-k5': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'hyundai-tucson': { drive: 'AWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'tailgate', 'leather'] },
+    'kia-sportage': { drive: 'AWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'tailgate', 'leather'] },
+    'hyundai-venue': { drive: 'FWD', trans: 'CVT', opts: ['heated_wheel', 'leather'] },
+    'kia-morning': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'heated_wheel', 'leather'] },
+    'hyundai-casper': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'acc', 'heated_wheel', 'leather'] },
+
+    'mazda-cx5': { drive: 'AWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'hud', 'tailgate', 'leather'] },
+    'mazda-3': { drive: 'FWD', trans: 'AT', opts: ['cam360', 'acc', 'hud', 'leather'] },
+    'mazda-cx30': { drive: 'FWD', trans: 'AT', opts: ['cam360', 'acc', 'hud', 'tailgate', 'leather'] },
+    'toyota-corolla': { drive: 'FWD', trans: 'CVT', opts: ['acc', 'leather'] },
+    'skoda-karoq': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'leather'] },
+    'audi-a3l': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'leather'] },
+    'audi-q2l': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'tailgate', 'leather'] },
+    'audi-q3': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'cam360', 'acc', 'tailgate', 'leather'] },
+    'vw-troc': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'tailgate', 'leather'] },
+    'vw-lavida': { drive: 'FWD', trans: 'AT', opts: ['panoramic', 'leather'] },
+    'geely-coolray': { drive: 'FWD', trans: 'CVT', opts: ['cam360', 'panoramic', 'leather'] },
+    'honda-civic': { drive: 'FWD', trans: 'CVT', opts: ['panoramic', 'acc', 'leather'] },
+
+    'mazda-mx5': { drive: 'RWD', trans: 'MT', opts: ['leather'] },
+    'suzuki-jimny': { drive: 'AWD', trans: 'AT', opts: ['acc'] },
+    'suzuki-swift-sport': { drive: 'FWD', trans: 'MT', opts: ['acc'] },
+    'honda-stepwgn': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'cam360', 'seats7'] },
+    'honda-freed': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'seats7'] },
+    'honda-vezel': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'heated_wheel', 'tailgate'] },
+    'honda-fit': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'heated_wheel'] },
+    'toyota-yaris-cross': { drive: 'AWD', trans: 'CVT', opts: ['cam360', 'acc', 'hud', 'tailgate'] },
+    'subaru-impreza': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'heated_wheel'] },
+    'toyota-chr': { drive: 'AWD', trans: 'CVT', opts: ['acc', 'leather'] },
+    'toyota-corolla-touring': { drive: 'FWD', trans: 'CVT', opts: ['acc', 'heated_wheel'] },
+    'toyota-sienta': { drive: 'AWD', trans: 'CVT', opts: ['cam360', 'acc', 'seats7'] },
+    'toyota-voxy': { drive: 'AWD', trans: 'CVT', opts: ['cam360', 'acc', 'tailgate', 'seats7'] },
+    'mitsubishi-delica-mini': { drive: 'AWD', trans: 'CVT', opts: ['cam360', 'acc', 'heated_wheel'] },
+
+    'bmw-118i': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'bmw-x1': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'heated_wheel', 'hud', 'tailgate', 'leather'] },
+    'mercedes-a180': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'cam360', 'acc', 'leather'] },
+    'mercedes-cla180': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'cam360', 'acc', 'leather'] },
+    'mini-cooper': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'hud', 'leather'] },
+    'volvo-xc40': { drive: 'FWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'tailgate', 'leather'] },
+    'vw-golf8': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'heated_wheel', 'hud'] },
+    'skoda-octavia': { drive: 'FWD', trans: 'DCT', opts: ['cam360', 'acc', 'heated_wheel', 'hud', 'tailgate', 'leather'] },
+
+    'vw-15tsi-cn': { drive: 'FWD', trans: 'DCT', opts: ['panoramic', 'acc', 'leather'] },
+    'toyota-rav4': { drive: 'AWD', trans: 'CVT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'tailgate', 'leather'] },
+    'bmw-320i': { drive: 'RWD', trans: 'AT', opts: ['cam360', 'panoramic', 'acc', 'heated_wheel', 'hud', 'leather'] },
+    'zeekr-001': { drive: 'RWD', trans: 'AT', opts: ['vent_seats', 'cam360', 'panoramic', 'acc', 'heated_wheel', 'hud', 'tailgate', 'leather'] }
+  };
+
+  // Слой живых лотов: сюда подгружаются страницы из внешнего API (Encar / CHE168 / USS), когда задан window.TAMOZHNYA_LIVE_API
+  let liveExternalItems = [];
+  let liveApiPage = 1;
+  let liveApiExhausted = false;
+  let liveApiLoading = false;
+  let catalogObserver = null;
+
   const state = {
     activeView: 'main',
     country: 'cn',
@@ -381,6 +458,13 @@
     catFilter: 'all',
     catBody: 'all',
     catOnlyPref: false,
+    catDrive: 'all',
+    catTrans: 'all',
+    catMaxBudget: 0,
+    catFuel: 'all',
+    catOptions: new Set(),
+    catExtOpen: false,
+    catVisibleCount: 12,
     catSort: 'priority',
     catQuery: '',
     advancedOpen: false,
@@ -1522,38 +1606,106 @@
   /* ==========================================================================
      DARK 50-CAR CATALOG & SAVED HISTORY
      ========================================================================== */
-  function renderCatalog() {
+  function getCatalogPool() {
+    return [...CATALOG_50, ...liveExternalItems];
+  }
+
+  async function loadNextLiveFeedPage() {
+    const apiBase = window.TAMOZHNYA_LIVE_API || (() => { try { return localStorage.getItem('tamozhnya_live_api'); } catch { return null; } })();
+    if (!apiBase || liveApiLoading || liveApiExhausted) return false;
+    liveApiLoading = true;
+    try {
+      const qs = new URLSearchParams({
+        page: String(liveApiPage),
+        country: state.catFilter,
+        drive: state.catDrive,
+        trans: state.catTrans,
+        options: Array.from(state.catOptions).join(',')
+      });
+      const res = await fetch(`${apiBase.replace(/\/$/, '')}/api/listings?${qs.toString()}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const rows = Array.isArray(data?.listings) ? data.listings : [];
+      if (!rows.length) {
+        liveApiExhausted = true;
+        return false;
+      }
+      liveExternalItems = liveExternalItems.concat(rows);
+      liveApiPage += 1;
+      return true;
+    } catch {
+      liveApiExhausted = true;
+      return false;
+    } finally {
+      liveApiLoading = false;
+    }
+  }
+
+  function updateExtFilterBadge() {
+    const count =
+      (state.catDrive !== 'all' ? 1 : 0) +
+      (state.catTrans !== 'all' ? 1 : 0) +
+      (state.catMaxBudget > 0 ? 1 : 0) +
+      (state.catFuel !== 'all' ? 1 : 0) +
+      state.catOptions.size;
+    const badge = document.getElementById('catExtCount');
+    if (badge) {
+      badge.textContent = String(count);
+      badge.classList.toggle('is-hidden', count === 0);
+    }
+  }
+
+  function renderCatalog(resetVisible = true) {
     const grid = document.getElementById('catalogGrid');
     const emptyEl = document.getElementById('catalogEmpty');
     if (!grid) return;
 
-    const q = state.catQuery.trim().toLowerCase();
+    if (resetVisible) {
+      state.catVisibleCount = 12;
+    }
 
-    // Compute live estimate for each vehicle using exact calculator formulas
-    const enriched = CATALOG_50.map((item) => {
+    updateExtFilterBadge();
+    const q = state.catQuery.trim().toLowerCase();
+    const pool = getCatalogPool();
+
+    // Compute live estimate + attach specs/options for every vehicle
+    const enriched = pool.map((item) => {
+      const spec = item.opts ? { drive: item.drive || 'FWD', trans: item.trans || 'AT', opts: item.opts } : (CATALOG_SPECS[item.slug] || { drive: 'FWD', trans: 'AT', opts: [] });
       const est = computeVehicleEstimate({
         ...item,
         unit: 'kw',
         power: item.kw,
-        elecKw: 0,
+        elecKw: item.elecKw || 0,
         purpose: 'personal'
       });
       const savings = (item.rf || 0) - est.total;
-      return { item, est, savings, isComm: est.util.isCommercial };
+      return { item, spec, est, savings, isComm: est.util.isCommercial };
     });
 
     const totalPref = enriched.filter((x) => !x.isComm).length;
     const statTotal = document.getElementById('catStatTotal');
     const statPref = document.getElementById('catStatPref');
-    if (statTotal) statTotal.textContent = String(enriched.length);
+    const headCount = document.getElementById('headerCatalogCount');
+    if (statTotal) statTotal.textContent = `${enriched.length}+`;
     if (statPref) statPref.textContent = String(totalPref);
+    if (headCount) headCount.textContent = `${enriched.length}+`;
 
-    let list = enriched.filter(({ item, isComm }) => {
+    let list = enriched.filter(({ item, spec, est, isComm }) => {
       if (state.catFilter !== 'all' && item.country !== state.catFilter) return false;
       if (state.catBody !== 'all' && item.body !== state.catBody) return false;
       if (state.catOnlyPref && isComm) return false;
+      if (state.catDrive !== 'all' && spec.drive !== state.catDrive) return false;
+      if (state.catTrans !== 'all' && spec.trans !== state.catTrans) return false;
+      if (state.catFuel !== 'all' && item.fuel !== state.catFuel) return false;
+      if (state.catMaxBudget > 0 && est.total > state.catMaxBudget) return false;
+      if (state.catOptions.size > 0) {
+        for (const reqOpt of state.catOptions) {
+          if (!spec.opts.includes(reqOpt)) return false;
+        }
+      }
       if (q) {
-        const hay = `${item.name} ${item.note} ${COUNTRY_PRESETS[item.country]?.name || ''} ${BODY_LABELS[item.body] || ''}`.toLowerCase();
+        const optText = spec.opts.map((o) => OPTION_LABELS[o] || '').join(' ');
+        const hay = `${item.name} ${item.note} ${spec.drive} ${spec.trans} ${optText} ${COUNTRY_PRESETS[item.country]?.name || ''} ${BODY_LABELS[item.body] || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1578,14 +1730,17 @@
       }
     });
 
+    const visibleList = list.slice(0, state.catVisibleCount);
+    const hasMoreLocal = list.length > visibleList.length;
+
     const countEl = document.getElementById('catResultsCount');
-    if (countEl) countEl.textContent = `${list.length} из ${enriched.length}`;
+    if (countEl) countEl.textContent = `Найдено: ${list.length}`;
 
     grid.innerHTML = '';
     emptyEl.classList.toggle('is-hidden', list.length > 0);
 
     const frag = document.createDocumentFragment();
-    for (const { item, est, savings, isComm } of list) {
+    for (const { item, spec, est, savings, isComm } of visibleList) {
       const card = document.createElement('button');
       card.type = 'button';
       const isBorder = est.util.isBorderline;
@@ -1603,10 +1758,20 @@
         ? `Выгода ~${rubCompact(savings)} vs РФ`
         : `Выше РФ на ~${rubCompact(Math.abs(savings))}`;
 
+      // Show drive/trans + up to 3 option chips (prioritizing active selected options)
+      const sortedOpts = [...spec.opts].sort((a, b) => (state.catOptions.has(b) ? 1 : 0) - (state.catOptions.has(a) ? 1 : 0));
+      const shownOpts = sortedOpts.slice(0, 3);
+      const optChipsHtml = [
+        `<span class="v-opt-tag">${spec.drive} · ${spec.trans}</span>`,
+        ...shownOpts.map((o) => `<span class="v-opt-tag${state.catOptions.has(o) ? ' is-matched' : ''}">${OPTION_LABELS[o] || o}</span>`)
+      ].join('');
+
+      const imgSrc = item.image_url || `assets/catalog/${item.slug}.webp`;
+
       card.innerHTML = `
         <div class="v-card-media">
           <img
-            src="assets/catalog/${item.slug}.webp"
+            src="${imgSrc}"
             width="640"
             height="400"
             alt="${item.name}"
@@ -1624,6 +1789,7 @@
           <div>
             <h3 class="v-card-name">${item.name}</h3>
             <p class="v-card-note">${item.note}</p>
+            <div class="v-card-opts">${optChipsHtml}</div>
           </div>
 
           <div class="v-kw-meter">
@@ -1651,7 +1817,6 @@
       `;
 
       card.addEventListener('click', () => {
-        // Match hero photo if available, otherwise fallback by country
         const presetMatch = CAR_PRESETS.find((p) => item.name.toLowerCase().includes(p.shortName.toLowerCase().split(' ')[0]) && p.country === item.country);
         loadVehicleIntoCalc(
           {
@@ -1663,7 +1828,7 @@
             accent: presetMatch ? presetMatch.accent : undefined,
             unit: 'kw',
             power: item.kw,
-            elecKw: 0
+            elecKw: item.elecKw || 0
           },
           { fallbackVisualCountry: item.country }
         );
@@ -1675,6 +1840,40 @@
     }
 
     grid.appendChild(frag);
+
+    // Update Infinite Scroll / Load More controls
+    const moreBtn = document.getElementById('catalogMoreBtn');
+    const feedStatus = document.getElementById('catalogFeedStatus');
+    if (moreBtn) {
+      moreBtn.classList.toggle('is-hidden', !hasMoreLocal);
+      moreBtn.textContent = `Показать ещё (${Math.min(12, list.length - visibleList.length)} из оставшихся ${list.length - visibleList.length})`;
+    }
+    if (feedStatus) {
+      feedStatus.textContent = list.length
+        ? `Показано ${visibleList.length} из ${list.length} · Бесконечная лента (готов к подключению live-фидов Encar / CHE168 / USS)`
+        : '';
+    }
+  }
+
+  function initCatalogInfiniteScroll() {
+    const sentinel = document.getElementById('catalogScrollSentinel');
+    if (!sentinel || !('IntersectionObserver' in window)) return;
+    if (catalogObserver) catalogObserver.disconnect();
+    catalogObserver = new IntersectionObserver(async (entries) => {
+      if (!entries[0]?.isIntersecting || state.activeView !== 'catalog') return;
+      const moreBtn = document.getElementById('catalogMoreBtn');
+      if (moreBtn && !moreBtn.classList.contains('is-hidden')) {
+        state.catVisibleCount += 12;
+        renderCatalog(false);
+      } else {
+        const fetched = await loadNextLiveFeedPage();
+        if (fetched) {
+          state.catVisibleCount += 12;
+          renderCatalog(false);
+        }
+      }
+    }, { rootMargin: '320px 0px' });
+    catalogObserver.observe(sentinel);
   }
 
   function renderHistory() {
@@ -1812,19 +2011,80 @@
       renderCatalog();
     });
 
+    // Extended parameters & options toggle
+    const extBtn = document.getElementById('catExtToggleBtn');
+    const extPanel = document.getElementById('catExtendedPanel');
+    extBtn?.addEventListener('click', () => {
+      state.catExtOpen = !state.catExtOpen;
+      extBtn.setAttribute('aria-expanded', String(state.catExtOpen));
+      extBtn.classList.toggle('is-open', state.catExtOpen);
+      if (extPanel) extPanel.hidden = !state.catExtOpen;
+    });
+
+    document.getElementById('catDrive')?.addEventListener('change', (e) => {
+      state.catDrive = e.target.value;
+      renderCatalog(true);
+    });
+    document.getElementById('catTrans')?.addEventListener('change', (e) => {
+      state.catTrans = e.target.value;
+      renderCatalog(true);
+    });
+    document.getElementById('catMaxBudget')?.addEventListener('change', (e) => {
+      state.catMaxBudget = Number(e.target.value) || 0;
+      renderCatalog(true);
+    });
+    document.getElementById('catFuel')?.addEventListener('change', (e) => {
+      state.catFuel = e.target.value;
+      renderCatalog(true);
+    });
+
+    document.querySelectorAll('#catOptionsStrip .opt-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.opt;
+        if (state.catOptions.has(key)) state.catOptions.delete(key);
+        else state.catOptions.add(key);
+        chip.classList.toggle('is-active', state.catOptions.has(key));
+        renderCatalog(true);
+      });
+    });
+
+    const resetExtended = () => {
+      state.catDrive = 'all';
+      state.catTrans = 'all';
+      state.catMaxBudget = 0;
+      state.catFuel = 'all';
+      state.catOptions.clear();
+      const d = document.getElementById('catDrive'); if (d) d.value = 'all';
+      const t = document.getElementById('catTrans'); if (t) t.value = 'all';
+      const b = document.getElementById('catMaxBudget'); if (b) b.value = '0';
+      const f = document.getElementById('catFuel'); if (f) f.value = 'all';
+      document.querySelectorAll('#catOptionsStrip .opt-chip').forEach((c) => c.classList.remove('is-active'));
+    };
+
+    document.getElementById('catClearExtBtn')?.addEventListener('click', () => {
+      resetExtended();
+      renderCatalog(true);
+    });
+
+    document.getElementById('catalogMoreBtn')?.addEventListener('click', () => {
+      state.catVisibleCount += 12;
+      renderCatalog(false);
+    });
+
     document.getElementById('resetCatFiltersBtn')?.addEventListener('click', () => {
       state.catFilter = 'all';
       state.catBody = 'all';
       state.catOnlyPref = false;
       state.catQuery = '';
       state.catSort = 'priority';
+      resetExtended();
       document.getElementById('catSearch').value = '';
       document.getElementById('catOnlyPref').checked = false;
       document.getElementById('catSort').value = 'priority';
       document.querySelectorAll('#catFilterSeg .seg-btn').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === 'all'));
       document.querySelectorAll('#catBodyFilter .body-chip').forEach((x) => x.classList.toggle('is-active', x.dataset.body === 'all'));
       updateSegThumb('catFilterSeg');
-      renderCatalog();
+      renderCatalog(true);
     });
 
     document.querySelectorAll('#catFilterSeg .seg-btn').forEach((b) => {
@@ -2006,7 +2266,8 @@
     loadVehicleIntoCalc(CAR_PRESETS[0]); // Default: Mazda CX-5 2.0 (exact same default as original!)
   }
   updateSegThumb('catFilterSeg');
-  renderCatalog();
+  renderCatalog(true);
+  initCatalogInfiniteScroll();
   renderHistory();
   initScrollCinema();
   fetchCbrRates(false);
