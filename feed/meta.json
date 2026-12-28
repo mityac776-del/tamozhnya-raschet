@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-28T12:19:46.504Z",
+  "totalItems": 94,
+  "pageSize": 20,
+  "totalPages": 5,
+  "byCountry": {
+    "cn": 28,
+    "kr": 50,
+    "jp": 14,
+    "eu": 2
+  },
+  "sources": {
+    "telegramChannels": 6,
+    "encarEnabled": false
+  }
+}
