@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -230,8 +230,27 @@
               </div>
             </div>
 
-            <!-- Invoice Price & Currency -->
+            <!-- Mode Switcher: From Invoice vs Reverse From RUB Budget -->
             <div class="field-group">
+              <div class="seg-track cols-2 seg-track--compact" id="calcModeSeg" role="group" aria-label="Режим расчёта">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-active" data-mode="forward">От цены инвойса</button>
+                <button type="button" class="seg-btn" data-mode="reverse">От бюджета в ₽</button>
+              </div>
+            </div>
+
+            <!-- Reverse Budget Input (visible only in reverse mode) -->
+            <div class="field-group is-hidden" id="reverseBudgetGroup">
+              <div class="field-label-row">
+                <label class="field-label" for="targetBudgetRub">Мой бюджет под ключ, ₽</label>
+                <span class="field-hint" id="reverseCeilingHint">Потолок инвойса</span>
+              </div>
+              <input id="targetBudgetRub" class="input-plain" type="number" min="500000" max="30000000" step="50000" value="2300000" inputmode="numeric" autocomplete="off" />
+              <div class="reverse-result-box" id="reverseResultBox"></div>
+            </div>
+
+            <!-- Invoice Price & Currency -->
+            <div class="field-group" id="invoicePriceGroup">
               <div class="field-label-row">
                 <label class="field-label" for="carPrice">Стоимость по инвойсу</label>
                 <span class="field-hint" id="priceRubHint">≈ 1 587 100 ₽</span>
@@ -549,9 +568,75 @@
                 <span class="tool-hub-badge is-ok">100% ЛОКАЛЬНО В БРАУЗЕРЕ · PDF A4</span>
                 <span class="tool-hub-arrow" aria-hidden="true">→</span>
               </div>
-              <h3 class="tool-hub-title">Генератор ДКП авто и Акта приёма-передачи</h3>
-              <p class="tool-hub-desc">Готовый договор для ГИБДД за 30 секунд: автоматическая сумма прописью, поддержка бумажного ПТС и электронного ЭПТС (15 цифр), печать в 1 или 3 экземплярах без отправки данных на сервер.</p>
+              <h3 class="tool-hub-title">Комбайн авто-документов: ДКП, Задаток, Расписка</h3>
+              <p class="tool-hub-desc">Готовые бланки для ГИБДД за 30 секунд: ДКП + Акт, Соглашение о задатке (ст. 380 ГК РФ), Расписка, сумма прописью и поддержка ЭПТС (15 цифр) без отправки данных на сервер.</p>
             </a>
+          </div>
+
+          <!-- Passable Date, Delivery Window & VIN Auditor 2026 -->
+          <div class="auditor-box" id="auditor">
+            <div class="auditor-head">
+              <div>
+                <span class="section-index">АУДИТОР РИСКОВ 2026</span>
+                <h2 class="auditor-title">Успеет ли авто в проходное окно 3–5 лет + проверка VIN</h2>
+                <p class="auditor-sub">Укажите месяц и год производства с шильдика/аукционного листа — система учтёт реальный срок доставки до таможни и предупредит, если пошлина успеет взлететь на +400–600 тыс. ₽.</p>
+              </div>
+            </div>
+
+            <div class="auditor-grid">
+              <div class="aud-field">
+                <label for="audMonth">Месяц выпуска</label>
+                <select id="audMonth">
+                  <option value="1">01 · Январь</option>
+                  <option value="2">02 · Февраль</option>
+                  <option value="3" selected>03 · Март</option>
+                  <option value="4">04 · Апрель</option>
+                  <option value="5">05 · Май</option>
+                  <option value="6">06 · Июнь</option>
+                  <option value="7">07 · Июль</option>
+                  <option value="8">08 · Август</option>
+                  <option value="9">09 · Сентябрь</option>
+                  <option value="10">10 · Октябрь</option>
+                  <option value="11">11 · Ноябрь</option>
+                  <option value="12">12 · Декабрь</option>
+                </select>
+              </div>
+              <div class="aud-field">
+                <label for="audYear">Год выпуска</label>
+                <select id="audYear">
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022" selected>2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="2019">2019</option>
+                </select>
+              </div>
+              <div class="aud-field">
+                <label for="audCountry">Откуда везём (срок до ПТД)</label>
+                <select id="audCountry">
+                  <option value="kr">Корея (~30 дней)</option>
+                  <option value="cn" selected>Китай (~38 дней)</option>
+                  <option value="jp">Япония (~42 дня)</option>
+                  <option value="eu">Европа (~55 дней)</option>
+                </select>
+              </div>
+              <div class="aud-field">
+                <label for="audCc">Объём, см³</label>
+                <input id="audCc" type="number" value="1998" min="0" max="6000" step="100" inputmode="numeric" />
+              </div>
+              <div class="aud-field">
+                <label for="audKw">Мощность, кВт</label>
+                <input id="audKw" type="number" value="114" min="1" max="600" step="0.1" inputmode="decimal" />
+              </div>
+              <div class="aud-field aud-field--vin">
+                <label for="audVin">VIN (опционально, 17 символов)</label>
+                <input id="audVin" type="text" placeholder="JMZKF6W7A00548291" style="text-transform:uppercase" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="auditor-results" id="auditorResults"></div>
           </div>
         </div>
       </section>
@@ -669,6 +754,10 @@
             </div>
 
             <div class="dock-right-controls">
+              <button type="button" class="ext-filter-toggle" id="catFavOnlyBtn" aria-pressed="false" title="Показать избранные авто">
+                <span>♥ Избранное</span>
+                <span class="ext-filter-badge is-hidden" id="catFavCount">0</span>
+              </button>
               <button type="button" class="ext-filter-toggle" id="catExtToggleBtn" aria-expanded="false">
                 <span>Параметры и опции</span>
                 <span class="ext-filter-badge is-hidden" id="catExtCount">0</span>
@@ -722,7 +811,39 @@
                 <select id="catFuel">
                   <option value="all">Любая</option>
                   <option value="ice">ДВС (бензин / дизель)</option>
+                  <option value="parallel">Гибрид (параллельный)</option>
                   <option value="ev">Электро (EV)</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Бюджет от, ₽</span>
+                <input id="catMinBudget" type="number" min="0" step="100000" placeholder="Например, 1 200 000" inputmode="numeric" />
+              </label>
+              <label class="dock-spec-field">
+                <span>Макс. пробег, км (живые)</span>
+                <select id="catMaxMileage">
+                  <option value="0">Любой пробег</option>
+                  <option value="30000">До 30 000 км</option>
+                  <option value="50000">До 50 000 км</option>
+                  <option value="80000">До 80 000 км</option>
+                  <option value="120000">До 120 000 км</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Возраст</span>
+                <select id="catAgeFilter">
+                  <option value="all">Любой возраст</option>
+                  <option value="new">До 3 лет (новые)</option>
+                  <option value="mid">3–5 лет (проходные)</option>
+                  <option value="old">5+ лет</option>
+                </select>
+              </label>
+              <label class="dock-spec-field">
+                <span>Источник объявлений</span>
+                <select id="catSourceFilter">
+                  <option value="all">Все источники</option>
+                  <option value="live">Только живые лоты (LIVE)</option>
+                  <option value="curated">Отобранная база моделей</option>
                 </select>
               </label>
             </div>
@@ -825,6 +946,21 @@
           <input id="drawerRfMarketPrice" class="input-plain" type="number" min="0" step="50000" placeholder="Например, 3 150 000 ₽" inputmode="numeric" />
           <div id="rfCompareOut" class="rf-compare-out is-hidden"></div>
         </div>
+
+        <!-- Annual Transport Tax Estimator (RF Regions) -->
+        <div class="drawer-tax">
+          <div class="drawer-tax-head">
+            <label class="field-label" for="taxRegionSelect">Транспортный налог в РФ / год</label>
+            <select id="taxRegionSelect" class="tax-region-select" aria-label="Регион РФ">
+              <option value="msk">Москва</option>
+              <option value="mo">Московская обл.</option>
+              <option value="spb">Санкт-Петербург</option>
+              <option value="vl">Приморье / Владивосток</option>
+              <option value="reg">Регионы (средняя)</option>
+            </select>
+          </div>
+          <div id="taxOutLine" class="drawer-tax-out"></div>
+        </div>
       </div>
 
       <div class="drawer-actions drawer-actions--three">
@@ -841,8 +977,41 @@
     </div>
   </div>
 
+  <!-- ================================================================
+       CATALOG LOT DETAIL MODAL + STICKY COMPARE DOCK + COMPARE TABLE MODAL
+       ================================================================ -->
+  <div class="modal-root" id="lotModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="lotModal"></div>
+    <div class="modal-dialog modal-dialog--lot" role="dialog" aria-modal="true" aria-labelledby="lotModalTitle">
+      <button type="button" class="modal-close-btn" data-close-modal="lotModal" aria-label="Закрыть карточку">✕</button>
+      <div id="lotModalBody"></div>
+    </div>
+  </div>
+
+  <div class="compare-dock is-hidden" id="compareDock" role="region" aria-label="Сравнение выбранных авто">
+    <div class="compare-dock-inner">
+      <div class="compare-dock-items" id="compareDockItems"></div>
+      <div class="compare-dock-actions">
+        <button type="button" class="btn-solid-light" id="openCompareModalBtn">Сравнить (<span id="compareDockCount">0</span>)</button>
+        <button type="button" class="btn-outline-dark" id="clearCompareDockBtn">Очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-root" id="compareModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="compareModal"></div>
+    <div class="modal-dialog modal-dialog--compare" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <div class="compare-modal-head">
+        <h2 id="compareModalTitle">Сравнение автомобилей под ключ</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="compareModal" aria-label="Закрыть сравнение">✕</button>
+      </div>
+      <div id="compareTableWrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
+  <script src="features.js?v=1"></script>
 </body>
 </html>

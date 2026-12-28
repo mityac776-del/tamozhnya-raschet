@@ -455,6 +455,20 @@
     fun: 'assets/catalog/mazda-mx5.webp'
   };
 
+  let favSlugs = new Set();
+  let compareSlugs = [];
+  try {
+    favSlugs = new Set(JSON.parse(localStorage.getItem('tamozhnya_favs') || '[]'));
+    compareSlugs = JSON.parse(localStorage.getItem('tamozhnya_compare') || '[]').slice(0, 4);
+  } catch (e) {}
+
+  function persistFavsAndCompare() {
+    try {
+      localStorage.setItem('tamozhnya_favs', JSON.stringify(Array.from(favSlugs)));
+      localStorage.setItem('tamozhnya_compare', JSON.stringify(compareSlugs));
+    } catch (e) {}
+  }
+
   const state = {
     activeView: 'main',
     country: 'cn',
@@ -467,9 +481,14 @@
     catFilter: 'all',
     catBody: 'all',
     catOnlyPref: false,
+    catFavOnly: false,
     catDrive: 'all',
     catTrans: 'all',
+    catMinBudget: 0,
     catMaxBudget: 0,
+    catMaxMileage: 0,
+    catAge: 'all',
+    catSource: 'all',
     catFuel: 'all',
     catOptions: new Set(),
     catExtOpen: false,
@@ -1008,6 +1027,7 @@
 
     // Sync Detailed Breakdown Drawer
     renderDrawerContent(lastCalc, formattedTotal, subText);
+    window.dispatchEvent(new CustomEvent('tamozhnya:calc', { detail: lastCalc }));
   }
 
   function renderDrawerContent(c, formattedTotal, subText) {
@@ -1696,7 +1716,11 @@
     const count =
       (state.catDrive !== 'all' ? 1 : 0) +
       (state.catTrans !== 'all' ? 1 : 0) +
+      (state.catMinBudget > 0 ? 1 : 0) +
       (state.catMaxBudget > 0 ? 1 : 0) +
+      (state.catMaxMileage > 0 ? 1 : 0) +
+      (state.catAge !== 'all' ? 1 : 0) +
+      (state.catSource !== 'all' ? 1 : 0) +
       (state.catFuel !== 'all' ? 1 : 0) +
       state.catOptions.size;
     const badge = document.getElementById('catExtCount');
@@ -1704,6 +1728,50 @@
       badge.textContent = String(count);
       badge.classList.toggle('is-hidden', count === 0);
     }
+    const favBadge = document.getElementById('catFavCount');
+    if (favBadge) {
+      favBadge.textContent = String(favSlugs.size);
+      favBadge.classList.toggle('is-hidden', favSlugs.size === 0);
+    }
+  }
+
+  function buildEnrichedCatalogEntries() {
+    return getCatalogPool().map((item) => {
+      const spec = item.opts ? { drive: item.drive || 'FWD', trans: item.trans || 'AT', opts: item.opts } : (CATALOG_SPECS[item.slug] || { drive: 'FWD', trans: 'AT', opts: [] });
+      const est = computeVehicleEstimate({
+        ...item,
+        unit: 'kw',
+        power: item.kw,
+        elecKw: item.elecKw || 0,
+        purpose: 'personal'
+      });
+      const effectiveTotal = item.turnkeyRub ? item.turnkeyRub : est.total;
+      const savings = (item.rf || 0) - effectiveTotal;
+      return { item, spec, est, effectiveTotal, savings, isComm: est.util.isCommercial };
+    });
+  }
+
+  function toggleCompare(slug) {
+    const idx = compareSlugs.indexOf(slug);
+    if (idx >= 0) {
+      compareSlugs.splice(idx, 1);
+    } else {
+      if (compareSlugs.length >= 4) {
+        showToast('В сравнении максимум 4 автомобиля — уберите один');
+        return;
+      }
+      compareSlugs.push(slug);
+    }
+    persistFavsAndCompare();
+    renderCatalog(false);
+    window.dispatchEvent(new CustomEvent('tamozhnya:compare'));
+  }
+
+  function clearCompare() {
+    compareSlugs = [];
+    persistFavsAndCompare();
+    renderCatalog(false);
+    window.dispatchEvent(new CustomEvent('tamozhnya:compare'));
   }
 
   function renderCatalog(resetVisible = true) {
@@ -1717,21 +1785,9 @@
 
     updateExtFilterBadge();
     const q = state.catQuery.trim().toLowerCase();
-    const pool = getCatalogPool();
 
     // Compute live estimate + attach specs/options for every vehicle
-    const enriched = pool.map((item) => {
-      const spec = item.opts ? { drive: item.drive || 'FWD', trans: item.trans || 'AT', opts: item.opts } : (CATALOG_SPECS[item.slug] || { drive: 'FWD', trans: 'AT', opts: [] });
-      const est = computeVehicleEstimate({
-        ...item,
-        unit: 'kw',
-        power: item.kw,
-        elecKw: item.elecKw || 0,
-        purpose: 'personal'
-      });
-      const savings = (item.rf || 0) - est.total;
-      return { item, spec, est, savings, isComm: est.util.isCommercial };
-    });
+    const enriched = buildEnrichedCatalogEntries();
 
     const totalPoolDisplay = CATALOG_50.length + (liveFeedMeta?.totalItems || liveExternalItems.length);
     const totalPref = enriched.filter((x) => !x.isComm).length;
@@ -1742,14 +1798,20 @@
     if (statPref) statPref.textContent = String(totalPref);
     if (headCount) headCount.textContent = `${totalPoolDisplay}+`;
 
-    let list = enriched.filter(({ item, spec, est, isComm }) => {
+    let list = enriched.filter(({ item, spec, effectiveTotal, isComm }) => {
+      if (state.catFavOnly && !favSlugs.has(item.slug)) return false;
       if (state.catFilter !== 'all' && item.country !== state.catFilter) return false;
       if (state.catBody !== 'all' && item.body !== state.catBody) return false;
       if (state.catOnlyPref && isComm) return false;
       if (state.catDrive !== 'all' && spec.drive !== state.catDrive) return false;
       if (state.catTrans !== 'all' && spec.trans !== state.catTrans) return false;
       if (state.catFuel !== 'all' && item.fuel !== state.catFuel) return false;
-      if (state.catMaxBudget > 0 && est.total > state.catMaxBudget) return false;
+      if (state.catAge !== 'all' && item.age !== state.catAge) return false;
+      if (state.catSource === 'live' && !item.isLive) return false;
+      if (state.catSource === 'curated' && item.isLive) return false;
+      if (state.catMinBudget > 0 && effectiveTotal < state.catMinBudget) return false;
+      if (state.catMaxBudget > 0 && effectiveTotal > state.catMaxBudget) return false;
+      if (state.catMaxMileage > 0 && item.mileageKm && item.mileageKm > state.catMaxMileage) return false;
       if (state.catOptions.size > 0) {
         for (const reqOpt of state.catOptions) {
           if (!spec.opts.includes(reqOpt)) return false;
@@ -1767,9 +1829,9 @@
     list.sort((a, b) => {
       switch (state.catSort) {
         case 'price_asc':
-          return a.est.total - b.est.total;
+          return a.effectiveTotal - b.effectiveTotal;
         case 'price_desc':
-          return b.est.total - a.est.total;
+          return b.effectiveTotal - a.effectiveTotal;
         case 'savings':
           return b.savings - a.savings;
         case 'power_desc':
@@ -1778,7 +1840,7 @@
         case 'priority':
         default:
           if (a.isComm !== b.isComm) return a.isComm ? 1 : -1;
-          return a.est.total - b.est.total;
+          return a.effectiveTotal - b.effectiveTotal;
       }
     });
 
@@ -1792,10 +1854,14 @@
     emptyEl.classList.toggle('is-hidden', list.length > 0);
 
     const frag = document.createDocumentFragment();
-    for (const { item, spec, est, savings, isComm } of visibleList) {
-      const card = document.createElement('button');
-      card.type = 'button';
+    for (const entry of visibleList) {
+      const { item, spec, est, effectiveTotal, savings, isComm } = entry;
+      const card = document.createElement('article');
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
       const isBorder = est.util.isBorderline;
+      const isFav = favSlugs.has(item.slug);
+      const isCmp = compareSlugs.includes(item.slug);
       card.className = 'v-card' + (isComm ? ' is-comm' : '');
 
       const kwLim = est.util.kwLimit;
@@ -1810,7 +1876,6 @@
         ? `Выгода ~${rubCompact(savings)} vs РФ`
         : `Выше РФ на ~${rubCompact(Math.abs(savings))}`;
 
-      // Show drive/trans + up to 3 option chips (prioritizing active selected options)
       const sortedOpts = [...spec.opts].sort((a, b) => (state.catOptions.has(b) ? 1 : 0) - (state.catOptions.has(a) ? 1 : 0));
       const shownOpts = sortedOpts.slice(0, 3);
       const optChipsHtml = [
@@ -1820,7 +1885,6 @@
 
       const fallbackImg = BODY_FALLBACK_IMG[item.body] || 'assets/catalog/mazda-cx5.webp';
       const imgSrc = item.image_url || (item.isLive ? fallbackImg : `assets/catalog/${item.slug}.webp`);
-      const displayTotal = item.turnkeyRub ? item.turnkeyRub : est.total;
       const invoiceLine = item.isLive
         ? `${item.sourceLabel || 'Live'}${item.mileageKm ? ' · ' + Math.round(item.mileageKm / 1000) + ' тыс. км' : ''}`
         : `${item.price.toLocaleString('ru-RU')} ${item.cur}`;
@@ -1840,6 +1904,10 @@
           <div class="v-card-overlay-top">
             <span class="v-card-iso">${item.country.toUpperCase()} · ${item.isLive ? 'LIVE' : (BODY_LABELS[item.body] || '')}</span>
             <span class="v-card-util ${fillClass}">${utilLabel}</span>
+          </div>
+          <div class="v-card-quick-btns">
+            <button type="button" class="v-qbtn${isFav ? ' is-fav' : ''}" data-action="fav" title="В избранное" aria-label="В избранное">♥</button>
+            <button type="button" class="v-qbtn${isCmp ? ' is-cmp' : ''}" data-action="cmp" title="Сравнить авто" aria-label="Сравнить авто">⇄</button>
           </div>
         </div>
 
@@ -1863,35 +1931,65 @@
           <div class="v-card-bottom">
             <div class="v-card-price-block">
               <span class="v-card-invoice">${invoiceLine}</span>
-              <span class="v-card-total">~${rub(displayTotal)}</span>
-              <span class="v-card-savings ${savings < 0 ? 'is-loss' : ''}">${item.isLive && !item.rf ? 'Живой лот · нажмите для сметы' : savText}</span>
+              <span class="v-card-total">~${rub(effectiveTotal)}</span>
+              <span class="v-card-savings ${savings < 0 ? 'is-loss' : ''}">${item.isLive && !item.rf ? 'Живой лот · нажмите для карточки' : savText}</span>
             </div>
             <span class="v-card-go">
-              <span>В расчёт</span>
+              <span>Подробнее</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </span>
           </div>
         </div>
       `;
 
-      card.addEventListener('click', () => {
-        const presetMatch = CAR_PRESETS.find((p) => item.name.toLowerCase().includes(p.shortName.toLowerCase().split(' ')[0]) && p.country === item.country);
-        loadVehicleIntoCalc(
-          {
-            ...item,
-            id: presetMatch ? presetMatch.id : null,
-            img1600: presetMatch ? presetMatch.img1600 : undefined,
-            img900: presetMatch ? presetMatch.img900 : undefined,
-            shortName: presetMatch ? presetMatch.shortName : item.name.toUpperCase().slice(0, 14),
-            accent: presetMatch ? presetMatch.accent : undefined,
-            unit: 'kw',
-            power: item.kw,
-            elecKw: item.elecKw || 0
-          },
-          { fallbackVisualCountry: item.country }
-        );
-        switchView('main');
-        showToast(`Подставлено в калькулятор: ${item.name}`);
+      const openCard = () => {
+        if (window.TAMOZHNYA_FEATURES?.openLotModal) {
+          window.TAMOZHNYA_FEATURES.openLotModal(entry, imgSrc, fallbackImg);
+        } else {
+          const presetMatch = CAR_PRESETS.find((p) => item.name.toLowerCase().includes(p.shortName.toLowerCase().split(' ')[0]) && p.country === item.country);
+          loadVehicleIntoCalc(
+            {
+              ...item,
+              id: presetMatch ? presetMatch.id : null,
+              img1600: presetMatch ? presetMatch.img1600 : undefined,
+              img900: presetMatch ? presetMatch.img900 : undefined,
+              shortName: presetMatch ? presetMatch.shortName : item.name.toUpperCase().slice(0, 14),
+              accent: presetMatch ? presetMatch.accent : undefined,
+              unit: 'kw',
+              power: item.kw,
+              elecKw: item.elecKw || 0
+            },
+            { fallbackVisualCountry: item.country }
+          );
+          switchView('main');
+          showToast(`Подставлено в калькулятор: ${item.name}`);
+        }
+      };
+
+      card.addEventListener('click', (e) => {
+        const actBtn = e.target.closest('[data-action]');
+        if (actBtn) {
+          e.stopPropagation();
+          const act = actBtn.dataset.action;
+          if (act === 'fav') {
+            if (favSlugs.has(item.slug)) favSlugs.delete(item.slug);
+            else favSlugs.add(item.slug);
+            persistFavsAndCompare();
+            renderCatalog(false);
+            showToast(favSlugs.has(item.slug) ? 'Добавлено в избранное' : 'Убрано из избранного');
+          } else if (act === 'cmp') {
+            toggleCompare(item.slug);
+          }
+          return;
+        }
+        openCard();
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
       });
 
       frag.appendChild(card);
@@ -2111,16 +2209,51 @@
       });
     });
 
+    document.getElementById('catFavOnlyBtn')?.addEventListener('click', (e) => {
+      state.catFavOnly = !state.catFavOnly;
+      e.currentTarget.setAttribute('aria-pressed', String(state.catFavOnly));
+      e.currentTarget.classList.toggle('is-open', state.catFavOnly);
+      renderCatalog(true);
+    });
+
+    document.getElementById('catMinBudget')?.addEventListener('input', (e) => {
+      state.catMinBudget = Number(e.target.value) || 0;
+      renderCatalog(true);
+    });
+    document.getElementById('catMaxMileage')?.addEventListener('change', (e) => {
+      state.catMaxMileage = Number(e.target.value) || 0;
+      renderCatalog(true);
+    });
+    document.getElementById('catAgeFilter')?.addEventListener('change', (e) => {
+      state.catAge = e.target.value;
+      renderCatalog(true);
+    });
+    document.getElementById('catSourceFilter')?.addEventListener('change', (e) => {
+      state.catSource = e.target.value;
+      renderCatalog(true);
+    });
+
     const resetExtended = () => {
       state.catDrive = 'all';
       state.catTrans = 'all';
+      state.catMinBudget = 0;
       state.catMaxBudget = 0;
+      state.catMaxMileage = 0;
+      state.catAge = 'all';
+      state.catSource = 'all';
       state.catFuel = 'all';
+      state.catFavOnly = false;
       state.catOptions.clear();
       const d = document.getElementById('catDrive'); if (d) d.value = 'all';
       const t = document.getElementById('catTrans'); if (t) t.value = 'all';
+      const minB = document.getElementById('catMinBudget'); if (minB) minB.value = '';
       const b = document.getElementById('catMaxBudget'); if (b) b.value = '0';
+      const mil = document.getElementById('catMaxMileage'); if (mil) mil.value = '0';
+      const ageEl = document.getElementById('catAgeFilter'); if (ageEl) ageEl.value = 'all';
+      const srcEl = document.getElementById('catSourceFilter'); if (srcEl) srcEl.value = 'all';
       const f = document.getElementById('catFuel'); if (f) f.value = 'all';
+      const favBtn = document.getElementById('catFavOnlyBtn');
+      if (favBtn) { favBtn.classList.remove('is-open'); favBtn.setAttribute('aria-pressed', 'false'); }
       document.querySelectorAll('#catOptionsStrip .opt-chip').forEach((c) => c.classList.remove('is-active'));
     };
 
@@ -2349,6 +2482,42 @@
       switchView('main', { skipHash: true });
     }
   });
+
+  // Public bridge for modular features.js (reverse calc, VIN auditor, lot modal, compare table, tax)
+  window.TAMOZHNYA_APP = {
+    state,
+    rates,
+    COUNTRY_PRESETS,
+    OPTION_LABELS,
+    AGE_LABELS,
+    BODY_LABELS,
+    FUEL_LABELS,
+    CAR_PRESETS,
+    computeVehicleEstimate,
+    loadVehicleIntoCalc,
+    calculate,
+    switchView,
+    renderCatalog,
+    showToast,
+    rub,
+    rubCompact,
+    getLastCalc: () => lastCalc,
+    getCatalogEntries: buildEnrichedCatalogEntries,
+    getCompareSlugs: () => [...compareSlugs],
+    getCompareEntries: () => {
+      const all = buildEnrichedCatalogEntries();
+      return compareSlugs.map((slug) => all.find((x) => x.item.slug === slug)).filter(Boolean);
+    },
+    isFav: (slug) => favSlugs.has(slug),
+    toggleFav: (slug) => {
+      if (favSlugs.has(slug)) favSlugs.delete(slug);
+      else favSlugs.add(slug);
+      persistFavsAndCompare();
+      renderCatalog(false);
+    },
+    toggleCompare,
+    clearCompare
+  };
 
   if (loadedFromUrl || window.location.hash === '#catalog' || new URLSearchParams(window.location.search).get('skipIntro') === '1') {
     const ov = document.getElementById('introOverlay');

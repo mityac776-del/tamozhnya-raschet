@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Генератор ДКП авто 2026 онлайн в PDF (с Актом и ЭПТС) — Таможня.Расчёт</title>
+  <title>Комбайн авто-документов 2026: ДКП, Задаток, Расписка в PDF — Таможня.Расчёт</title>
   <meta name="description" content="Бесплатный генератор договора купли-продажи автомобиля (ДКП) и Акта приёма-передачи в PDF для ГИБДД 2026. Работает 100% локально в браузере без отправки паспортных данных, с суммой прописью и поддержкой ЭПТС." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mityac776-del.github.io/tamozhnya-raschet/dkp.html" />
@@ -64,9 +64,9 @@
   <section class="tool-hero no-print">
     <div class="tool-wrap">
       <span class="tool-kicker">100% ЛОКАЛЬНО В БРАУЗЕРЕ · ПАСПОРТНЫЕ ДАННЫЕ НЕ ОТПРАВЛЯЮТСЯ НА СЕРВЕР</span>
-      <h1 class="tool-title">Генератор ДКП авто и Акта в PDF</h1>
+      <h1 class="tool-title">Комбайн авто-документов в PDF</h1>
       <p class="tool-lead">
-        Актуальная форма Договора купли-продажи ТС для ГИБДД РФ на 2026 год: автоматическая сумма прописью, поддержка бумажного ПТС и электронного ЭПТС (15 цифр), печать в 1 или 3 экземплярах плюс Акт приёма-передачи.
+        Три главных документа при покупке и продаже авто (РФ 2026): <strong>ДКП + Акт приёма-передачи</strong> для ГИБДД, <strong>Соглашение о задатке</strong> (ст. 380–381 ГК РФ) и <strong>Расписка о получении денег</strong> — с авто-суммой прописью и поддержкой ЭПТС.
       </p>
     </div>
   </section>
@@ -78,11 +78,17 @@
         <div class="dkp-form-col">
           <div class="dkp-card">
             <div class="dkp-card-head">
-              <h2 class="dkp-card-title">1. Сделка, дата и цена</h2>
+              <h2 class="dkp-card-title">Выберите тип документа</h2>
               <div class="dkp-toolbar">
                 <button type="button" id="fillDemoBtn" class="dkp-btn dkp-btn-secondary" style="height:34px;padding:0 12px;font-size:12.5px">Заполнить пример</button>
                 <button type="button" id="clearDkpBtn" class="dkp-btn dkp-btn-danger" style="height:34px;padding:0 12px;font-size:12.5px">Очистить</button>
               </div>
+            </div>
+
+            <div class="m-pills" id="docModePills" role="tablist" aria-label="Тип документа">
+              <button type="button" class="m-pill is-active" data-doc="dkp">ДКП + Акт (ГИБДД)</button>
+              <button type="button" class="m-pill" data-doc="deposit">Соглашение о задатке</button>
+              <button type="button" class="m-pill" data-doc="receipt">Расписка о деньгах</button>
             </div>
 
             <div class="dkp-grid-3">
@@ -91,15 +97,28 @@
                 <input id="dealCity" type="text" placeholder="г. Москва" autocomplete="off" />
               </div>
               <div class="dkp-field">
-                <label for="dealDate">Дата договора</label>
+                <label for="dealDate">Дата документа</label>
                 <input id="dealDate" type="date" />
               </div>
               <div class="dkp-field">
-                <label for="dealPrice">Цена автомобиля, ₽</label>
+                <label for="dealPrice">Полная цена авто, ₽</label>
                 <input id="dealPrice" type="number" min="0" step="1000" placeholder="1850000" inputmode="numeric" />
               </div>
             </div>
             <div id="priceWordsHint" class="dkp-hint is-ok">Сумма прописью появится автоматически после ввода цены.</div>
+
+            <!-- Extra fields only for Deposit Agreement -->
+            <div id="depositExtraRow" class="dkp-grid-2" hidden>
+              <div class="dkp-field">
+                <label for="depositAmount">Сумма задатка (аванса), ₽</label>
+                <input id="depositAmount" type="number" min="0" step="5000" placeholder="50000" inputmode="numeric" />
+                <span id="depositWordsHint" class="dkp-hint is-ok"></span>
+              </div>
+              <div class="dkp-field">
+                <label for="depositDeadline">Крайний срок подписания ДКП</label>
+                <input id="depositDeadline" type="date" />
+              </div>
+            </div>
           </div>
 
           <!-- SELLER -->
@@ -312,6 +331,6 @@
   <!-- PRINT-ONLY A4 BUNDLE -->
   <div id="printBundle" aria-hidden="true"></div>
 
-  <script src="dkp.js?v=1"></script>
+  <script src="dkp.js?v=2"></script>
 </body>
 </html>

@@ -2,12 +2,14 @@
   const STORAGE_KEY = 'tamozhnya_dkp_draft_v1';
 
   const FIELD_IDS = [
-    'dealCity', 'dealDate', 'dealPrice',
+    'dealCity', 'dealDate', 'dealPrice', 'depositAmount', 'depositDeadline',
     'sellerName', 'sellerDob', 'sellerPassNum', 'sellerPassDate', 'sellerPhone', 'sellerPassBy', 'sellerAddr',
     'buyerName', 'buyerDob', 'buyerPassNum', 'buyerPassDate', 'buyerPhone', 'buyerPassBy', 'buyerAddr',
     'carMakeModel', 'carVin', 'carYear', 'carColor', 'carPlate', 'carEngine', 'carBodyType',
     'ptsType', 'carPtsNum', 'carPtsDate', 'carPtsBy', 'carSts', 'carMileage', 'carKeys'
   ];
+
+  let activeDocMode = 'dkp'; // 'dkp' | 'deposit' | 'receipt'
 
   // Russian integer-to-words converter for rubles (0 .. 999 999 999)
   function rubToWords(num) {
@@ -218,6 +220,105 @@
     `;
   }
 
+  function buildDepositHtml(s, copyLabel) {
+    const priceNum = Number(s.dealPrice) || 0;
+    const depNum = Number(s.depositAmount) || 0;
+    const restNum = Math.max(0, priceNum - depNum);
+    return `
+      <h2>Соглашение о задатке при покупке автомобиля</h2>
+      <div class="doc-sub">${copyLabel ? esc(copyLabel) : 'В соответствии со ст. 380–381 Гражданского кодекса РФ'}</div>
+      <div class="doc-meta">
+        <span>${valOrBlank(s.dealCity, 'г. _______________')}</span>
+        <span>${formatRuDate(s.dealDate)}</span>
+      </div>
+
+      <p>
+        <strong>Продавец:</strong> ${valOrBlank(s.sellerName, 'ФИО Продавца')}, паспорт ${valOrBlank(s.sellerPassNum, '____ ______')},
+        выдан ${valOrBlank(s.sellerPassBy, 'кем выдан')} ${s.sellerPassDate ? 'от ' + esc(s.sellerPassDate) : ''},
+        адрес: ${valOrBlank(s.sellerAddr, 'адрес регистрации')}, и
+        <strong>Покупатель:</strong> ${valOrBlank(s.buyerName, 'ФИО Покупателя')}, паспорт ${valOrBlank(s.buyerPassNum, '____ ______')},
+        выдан ${valOrBlank(s.buyerPassBy, 'кем выдан')} ${s.buyerPassDate ? 'от ' + esc(s.buyerPassDate) : ''},
+        адрес: ${valOrBlank(s.buyerAddr, 'адрес регистрации')}, заключили настоящее Соглашение:
+      </p>
+
+      <p><strong>1. Предмет и сумма задатка.</strong> В обеспечение обязательств по заключению основного Договора купли-продажи автомобиля
+      ${valOrBlank(s.carMakeModel)}, VIN / кузов ${valOrBlank((s.carVin || '').toUpperCase())}, ${valOrBlank(s.carYear, '____')} г.в.,
+      Покупатель передаёт, а Продавец получает задаток в размере
+      ${depNum > 0 ? `<strong>${depNum.toLocaleString('ru-RU')} руб. 00 коп.</strong> (${esc(rubToWords(depNum))})` : '<span class="blank-line">________________ руб.</span>'}.</p>
+
+      <p><strong>2. Общая стоимость и срок сделки.</strong> Согласованная сторонами окончательная стоимость автомобиля составляет
+      ${priceNum > 0 ? `<strong>${priceNum.toLocaleString('ru-RU')} руб. 00 коп.</strong> (${esc(rubToWords(priceNum))})` : '<span class="blank-line">________________ руб.</span>'}.
+      Оставшаяся сумма ${restNum > 0 ? `<strong>${restNum.toLocaleString('ru-RU')} руб. 00 коп.</strong>` : '______________'} подлежит оплате при подписании ДКП в срок до <strong>${formatRuDate(s.depositDeadline)}</strong>.</p>
+
+      <p><strong>3. Последствия неисполнения (ст. 381 ГК РФ).</strong> Если сделка не состоится по вине Покупателя, задаток остаётся у Продавца. Если сделка не состоится по вине Продавца (включая обнаружение скрытого залога, запрета ГИБДД или несоответствия документов/кВт), Продавец обязан вернуть Покупателю задаток в двойном размере (либо в полном объёме по соглашению сторон).</p>
+
+      <div class="doc-sigs">
+        <div class="sig-box">
+          <strong>Задаток получил (Продавец):</strong><br/>
+          ${valOrBlank(s.sellerName, 'ФИО Продавца')}
+          <div class="sig-line"></div>
+          <small>подпись / расшифровка</small>
+        </div>
+        <div class="sig-box">
+          <strong>Задаток передал (Покупатель):</strong><br/>
+          ${valOrBlank(s.buyerName, 'ФИО Покупателя')}
+          <div class="sig-line"></div>
+          <small>подпись / расшифровка</small>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildReceiptHtml(s) {
+    const priceNum = Number(s.dealPrice) || 0;
+    return `
+      <h2>Расписка в получении денежных средств</h2>
+      <div class="doc-sub">К Договору купли-продажи транспортного средства от ${formatRuDate(s.dealDate)}</div>
+      <div class="doc-meta">
+        <span>${valOrBlank(s.dealCity, 'г. _______________')}</span>
+        <span>${formatRuDate(s.dealDate)}</span>
+      </div>
+
+      <p>
+        Я, ${valOrBlank(s.sellerName, 'ФИО Продавца')}, дата рождения ${valOrBlank(s.sellerDob, '__.__.____')},
+        паспорт ${valOrBlank(s.sellerPassNum, '____ ______')}, выдан ${valOrBlank(s.sellerPassBy, 'кем выдан')}
+        ${s.sellerPassDate ? 'от <strong>' + esc(s.sellerPassDate) + '</strong>' : ''},
+        зарегистрированный(ая) по адресу: ${valOrBlank(s.sellerAddr, 'адрес регистрации')},
+      </p>
+
+      <p>
+        получил(а) от гражданина(ки) ${valOrBlank(s.buyerName, 'ФИО Покупателя')}, паспорт ${valOrBlank(s.buyerPassNum, '____ ______')},
+        денежные средства в размере ${priceNum > 0 ? `<strong>${priceNum.toLocaleString('ru-RU')} руб. 00 коп.</strong> (${esc(rubToWords(priceNum))})` : '<span class="blank-line">____________________</span>'}
+        в счёт полной оплаты за проданное транспортное средство:
+      </p>
+
+      <table class="doc-table">
+        <tr><td>Марка, модель / год / цвет</td><td>${valOrBlank(s.carMakeModel)} · ${valOrBlank(s.carYear, '____')} г. · ${valOrBlank(s.carColor, '______')}</td></tr>
+        <tr><td>VIN / Номер кузова</td><td>${valOrBlank((s.carVin || '').toUpperCase())}</td></tr>
+        <tr><td>ПТС / ЭПТС</td><td>${valOrBlank(s.carPtsNum)}</td></tr>
+      </table>
+
+      <p>
+        Денежные средства получены мной полностью, в момент подписания настоящей расписки. Финансовых претензий к Покупателю не имею. Настоящая расписка составлена добровольно, в здравом уме и твёрдой памяти.
+      </p>
+
+      <div class="doc-sigs">
+        <div class="sig-box">
+          <strong>Денежные средства получил(а) полностью:</strong><br/>
+          ${valOrBlank(s.sellerName, 'ФИО Продавца')}
+          <div class="sig-line"></div>
+          <small>подпись / расшифровка / дата</small>
+        </div>
+        <div class="sig-box">
+          <strong>Денежные средства передал(а):</strong><br/>
+          ${valOrBlank(s.buyerName, 'ФИО Покупателя')}
+          <div class="sig-line"></div>
+          <small>подпись / расшифровка / дата</small>
+        </div>
+      </div>
+    `;
+  }
+
   function update() {
     const s = readState();
 
@@ -231,6 +332,15 @@
       priceHint.textContent = 'Сумма прописью появится автоматически после ввода цены.';
       priceHint.className = 'dkp-hint';
     }
+
+    const depHint = document.getElementById('depositWordsHint');
+    const depNum = Number(s.depositAmount) || 0;
+    if (depHint) {
+      depHint.textContent = depNum > 0 ? `Прописью: ${rubToWords(depNum)}` : 'Введите сумму задатка (например, 50 000 ₽)';
+    }
+
+    const depRow = document.getElementById('depositExtraRow');
+    if (depRow) depRow.hidden = activeDocMode !== 'deposit';
 
     // Validate VIN
     const vin = (s.carVin || '').trim().toUpperCase();
@@ -249,20 +359,27 @@
       vinHint.className = 'dkp-hint';
     }
 
-    // Live single-page preview
-    document.getElementById('livePreview').innerHTML = buildContractHtml(s, 'Экземпляр №1 · Предпросмотр');
-
-    // Full print bundle
+    // Live single-page preview + full print bundle depending on activeDocMode
     const pages = [];
-    if (s.optThreeCopies) {
-      pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №1 — для ГИБДД')}</div>`);
-      pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №2 — для Покупателя')}</div>`);
-      pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №3 — для Продавца')}</div>`);
+    if (activeDocMode === 'deposit') {
+      document.getElementById('livePreview').innerHTML = buildDepositHtml(s, 'Соглашение о задатке · Предпросмотр');
+      pages.push(`<div class="print-page">${buildDepositHtml(s, 'Экземпляр №1 — для Покупателя')}</div>`);
+      pages.push(`<div class="print-page">${buildDepositHtml(s, 'Экземпляр №2 — для Продавца')}</div>`);
+    } else if (activeDocMode === 'receipt') {
+      document.getElementById('livePreview').innerHTML = buildReceiptHtml(s);
+      pages.push(`<div class="print-page">${buildReceiptHtml(s)}</div>`);
     } else {
-      pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр ДКП')}</div>`);
-    }
-    if (s.optIncludeAct) {
-      pages.push(`<div class="print-page">${buildActHtml(s)}</div>`);
+      document.getElementById('livePreview').innerHTML = buildContractHtml(s, 'Экземпляр №1 · Предпросмотр');
+      if (s.optThreeCopies) {
+        pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №1 — для ГИБДД')}</div>`);
+        pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №2 — для Покупателя')}</div>`);
+        pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр №3 — для Продавца')}</div>`);
+      } else {
+        pages.push(`<div class="print-page">${buildContractHtml(s, 'Экземпляр ДКП')}</div>`);
+      }
+      if (s.optIncludeAct) {
+        pages.push(`<div class="print-page">${buildActHtml(s)}</div>`);
+      }
     }
     document.getElementById('printBundle').innerHTML = pages.join('');
 
@@ -290,13 +407,24 @@
   document.getElementById('printPdfBtn').addEventListener('click', doPrint);
   document.getElementById('printPdfBtnTop').addEventListener('click', doPrint);
 
+  document.getElementById('docModePills')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.m-pill');
+    if (!btn) return;
+    activeDocMode = btn.dataset.doc || 'dkp';
+    document.querySelectorAll('#docModePills .m-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+    update();
+  });
+
   // Demo fill
   document.getElementById('fillDemoBtn').addEventListener('click', () => {
     const today = new Date().toISOString().slice(0, 10);
+    const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
     writeState({
       dealCity: 'г. Москва',
       dealDate: today,
       dealPrice: '2350000',
+      depositAmount: '50000',
+      depositDeadline: nextWeek,
       sellerName: 'Иванов Иван Иванович',
       sellerDob: '15.04.1988',
       sellerPassNum: '4512 345678',
@@ -353,5 +481,15 @@
     document.getElementById('dealDate').value = new Date().toISOString().slice(0, 10);
   }
 
+  // Prefill from catalog query string (?car=...&price=...&year=...)
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get('car')) document.getElementById('carMakeModel').value = sp.get('car');
+  if (sp.get('price')) document.getElementById('dealPrice').value = sp.get('price');
+  if (sp.get('year')) document.getElementById('carYear').value = sp.get('year');
+
   update();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 })();
